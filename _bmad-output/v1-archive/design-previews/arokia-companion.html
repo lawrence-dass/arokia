@@ -1,0 +1,471 @@
+<div id="arokia-companion-preview">
+  <div class="viz-carousel viz-dotted-background" aria-label="Arokia welcoming companion designs">
+    <section data-variant="Apricot & Plum" aria-label="Apricot and plum design"><div class="arokia-design" data-design="apricot"></div></section>
+    <section data-variant="Ivory & Blue" aria-label="Ivory and blue design" hidden><div class="arokia-design" data-design="blue"></div></section>
+    <section data-variant="Rose & Berry" aria-label="Rose and berry design" hidden><div class="arokia-design" data-design="rose"></div></section>
+  </div>
+</div>
+<style>
+  #arokia-companion-preview { color-scheme:light dark; }
+  #arokia-companion-preview * { box-sizing:border-box; }
+  #arokia-companion-preview .arokia-design {
+    color-scheme:light;
+    --paper:light-dark(#fff9f4,#211b23); --surface:light-dark(#fffefd,#302733);
+    --ink:light-dark(#34263d,#f9eef8); --quiet:light-dark(#756578,#c2b3c2);
+    --brand:light-dark(#67436c,#d7b1de); --on-brand:light-dark(#ffffff,#302136);
+    --wash:light-dark(#f4e5d9,#3c2c34); --accent:light-dark(#b66b49,#e8ac88);
+    --line:light-dark(#e9dcd5,#514250); --soft:light-dark(#f9f0e8,#352b30);
+    --hero:light-dark(#f5dfcf,#49313b); --radius:24px;
+    font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink); padding:20px 12px 12px; min-height:1000px;
+  }
+  #arokia-companion-preview [data-design="blue"] {
+    --paper:light-dark(#f8fafb,#17232b); --surface:light-dark(#ffffff,#22333e);
+    --ink:light-dark(#233b4b,#edf5fa); --quiet:light-dark(#5c7382,#b2c6d2);
+    --brand:light-dark(#315f7b,#a2cbe7); --on-brand:light-dark(#ffffff,#162e3d);
+    --wash:light-dark(#e6eff3,#2a4351); --accent:light-dark(#a16643,#e4b394);
+    --line:light-dark(#dce6eb,#3b5363); --soft:light-dark(#f0f5f7,#243945);
+    --hero:light-dark(#e3edf1,#294352); --radius:14px;
+  }
+  #arokia-companion-preview [data-design="rose"] {
+    --paper:light-dark(#fff8f8,#2a1d24); --surface:light-dark(#fffdfd,#39272f);
+    --ink:light-dark(#452e38,#faedf2); --quiet:light-dark(#7c626e,#cdb4bf);
+    --brand:light-dark(#88445f,#e5b0c4); --on-brand:light-dark(#ffffff,#3d2030);
+    --wash:light-dark(#f2e3e9,#4a2e3b); --accent:light-dark(#926346,#e8b995);
+    --line:light-dark(#eddde3,#5b3f4b); --soft:light-dark(#fbf0f3,#3c2932);
+    --hero:light-dark(#f4dfe7,#52313f); --radius:30px;
+  }
+  #arokia-companion-preview button,#arokia-companion-preview select { font:inherit; }
+  #arokia-companion-preview button { color:inherit; }
+  #arokia-companion-preview button:disabled { opacity:.5; }
+  #arokia-companion-preview .review-bar { max-width:410px; margin:0 auto 14px; display:flex; gap:5px; flex-wrap:wrap; }
+  #arokia-companion-preview .review-bar button { border:0; padding:10px 13px; border-radius:99px; background:var(--soft); font-size:12px; font-weight:600; min-height:40px; }
+  #arokia-companion-preview .review-bar button[aria-pressed="true"] { background:var(--brand);color:var(--on-brand); }
+  #arokia-companion-preview .phone { width:100%; max-width:410px; margin:auto; border:1px solid var(--line); border-radius:34px; background:var(--paper); box-shadow:0 14px 45px color-mix(in srgb,var(--ink) 9%,transparent); overflow:clip; }
+  #arokia-companion-preview .status { display:flex; justify-content:space-between; padding:15px 25px 6px;font-size:11px;font-weight:650; }
+  #arokia-companion-preview .status span:last-child { letter-spacing:2px; }
+  #arokia-companion-preview .app { min-height:790px; display:flex; flex-direction:column; }
+  #arokia-companion-preview .brandbar { display:flex; align-items:center; justify-content:space-between; padding:18px 23px;gap:12px; }
+  #arokia-companion-preview .wordmark { font:600 24px Georgia,"Times New Roman",serif; letter-spacing:-.7px; }
+  #arokia-companion-preview .brand-sub { font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--quiet);margin-top:4px; }
+  #arokia-companion-preview .round { display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:50%;font-size:13px; }
+  #arokia-companion-preview .app-main { padding:7px 23px 26px;flex:1; }
+  #arokia-companion-preview .eyebrow { font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand);font-weight:700; }
+  #arokia-companion-preview h2 { font:400 33px/1.15 Georgia,"Times New Roman",serif; letter-spacing:-.8px;margin:10px 0 12px; }
+  #arokia-companion-preview h3 { font:400 23px/1.22 Georgia,"Times New Roman",serif;letter-spacing:-.3px;margin:0; }
+  #arokia-companion-preview p { font-size:14px;line-height:1.6;margin:0; }
+  #arokia-companion-preview .muted { color:var(--quiet); }
+  #arokia-companion-preview .small { font-size:12px;line-height:1.5; }
+  #arokia-companion-preview .section-label { display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;gap:10px; }
+  #arokia-companion-preview .section-label strong { font-size:15px; font-weight:650; }
+  #arokia-companion-preview .text-button { border:0;background:transparent;color:var(--brand);font-size:12px;font-weight:650;padding:9px 0;min-height:40px; }
+  #arokia-companion-preview .primary { border:0;background:var(--brand);color:var(--on-brand);padding:15px 18px;border-radius:16px;min-height:50px;font-weight:650;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%; }
+  #arokia-companion-preview .secondary { border:1px solid var(--line);background:var(--surface);padding:13px 15px;border-radius:16px;min-height:48px;font-size:14px;font-weight:600; }
+  #arokia-companion-preview .hero { background:var(--hero); border-radius:var(--radius);padding:24px;margin-top:20px;position:relative; }
+  #arokia-companion-preview .hero h3 { font-size:28px;max-width:260px;margin:13px 0; }
+  #arokia-companion-preview .hero .primary { margin-top:20px; }
+  #arokia-companion-preview .hero-meta { display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--quiet); }
+  #arokia-companion-preview .art-mark { position:absolute;right:20px;top:20px; width:28px;height:28px;color:var(--brand);opacity:.55; }
+  #arokia-companion-preview .activity-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:23px; }
+  #arokia-companion-preview .activity { border:0;background:var(--surface);border-radius:18px;padding:14px 2px 11px;display:flex;align-items:center;flex-direction:column;gap:10px;min-height:82px;font-size:12px;box-shadow:0 2px 0 var(--line); }
+  #arokia-companion-preview .activity svg { color:var(--brand);width:21px;height:21px; }
+  #arokia-companion-preview .chips { display:flex;flex-wrap:wrap;gap:8px; }
+  #arokia-companion-preview .chip { background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:10px 13px;min-height:44px;font-size:12px;display:inline-flex;align-items:center;gap:6px; }
+  #arokia-companion-preview .chip[aria-pressed="true"] { background:var(--wash);border-color:var(--brand);color:var(--brand);font-weight:650; }
+  #arokia-companion-preview .suggestion { width:100%;text-align:left;display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 0; }
+  #arokia-companion-preview .suggestion .tile { flex:none;width:48px;height:56px;border-radius:14px;background:var(--wash);display:grid;place-items:center;color:var(--brand); }
+  #arokia-companion-preview .suggestion .tile svg { width:21px;height:21px; }
+  #arokia-companion-preview .suggestion strong { display:block;font-size:14px;font-weight:650;line-height:1.45; }
+  #arokia-companion-preview .suggestion .meta { display:block;font-size:11px;color:var(--quiet);margin-top:5px;line-height:1.4; }
+  #arokia-companion-preview .suggestion .chev { margin-left:auto;color:var(--quiet);width:14px;flex:none; }
+  #arokia-companion-preview .plan { padding:20px;border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;background:var(--surface); }
+  #arokia-companion-preview .plan h3 { font-size:22px;margin:8px 0; }
+  #arokia-companion-preview .plan .text-button { display:block; }
+  #arokia-companion-preview .collection-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+  #arokia-companion-preview .collection-cover { width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px;min-height:175px;display:flex;flex-direction:column;align-items:flex-start;gap:11px; }
+  #arokia-companion-preview .collection-cover .collection-mark { display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--wash);color:var(--brand); }
+  #arokia-companion-preview .collection-cover strong {font:400 20px/1.25 Georgia,serif;letter-spacing:-.2px;}
+  #arokia-companion-preview .collection-cover .small {margin-top:auto;}
+  #arokia-companion-preview .collection-summary {display:flex;gap:9px;flex-wrap:wrap;margin:18px 0;color:var(--quiet);font-size:12px;}
+  #arokia-companion-preview .collection-hero {margin-top:21px;background:var(--hero);padding:24px;border-radius:var(--radius);}
+  #arokia-companion-preview .collection-hero h3 {font-size:29px;margin:14px 0;}
+  #arokia-companion-preview .collection-hero .primary {margin-top:20px;}
+  #arokia-companion-preview .bottom-nav { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding:10px 18px 18px;background:var(--paper); }
+  #arokia-companion-preview .bottom-nav button { border:0;background:transparent;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--quiet);min-height:48px; }
+  #arokia-companion-preview .bottom-nav button[aria-current="page"] { color:var(--brand);font-weight:700; }
+  #arokia-companion-preview .bottom-nav svg { width:20px;height:20px; }
+  #arokia-companion-preview .wizard-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:10px; }
+  #arokia-companion-preview .chapters { display:flex;gap:5px;margin:4px 0 25px; }
+  #arokia-companion-preview .chapters span { height:4px;flex:1;background:var(--line);border-radius:9px; }
+  #arokia-companion-preview .chapters span.done { background:var(--brand); }
+  #arokia-companion-preview .choices { display:grid;gap:9px;margin:24px 0; }
+  #arokia-companion-preview .choice { border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:57px;width:100%;padding:15px 16px;text-align:left;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4; }
+  #arokia-companion-preview .choice .check { width:20px;height:20px;border:1px solid var(--line);border-radius:50%;margin-left:auto;flex:none;display:grid;place-items:center;font-size:12px; }
+  #arokia-companion-preview .choice[aria-pressed="true"] { border-color:var(--brand);background:var(--wash); }
+  #arokia-companion-preview .choice[aria-pressed="true"] .check { background:var(--brand);color:var(--on-brand);border-color:var(--brand); }
+  #arokia-companion-preview .wizard-footer { margin-top:25px; }
+  #arokia-companion-preview .wizard-footer .text-button { display:block;margin:auto; }
+  #arokia-companion-preview .context-note { background:var(--soft);border-radius:16px;padding:15px;margin-top:19px; }
+  #arokia-companion-preview .context-note strong { font-size:13px; }
+  #arokia-companion-preview .row { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+  #arokia-companion-preview .field-title { margin:23px 0 10px;font-size:13px;font-weight:650; }
+  #arokia-companion-preview blockquote { font:400 22px/1.5 Georgia,"Times New Roman",serif; padding:0;margin:20px 0 8px; }
+  #arokia-companion-preview blockquote[lang="ta"] { font-family:system-ui,sans-serif;font-size:17px;line-height:1.9; }
+  #arokia-companion-preview cite { font-size:12px; font-style:normal;color:var(--brand); }
+  #arokia-companion-preview .transcript { border-top:1px solid var(--line);padding-top:17px;margin-top:24px; }
+  #arokia-companion-preview .session-steps { display:grid;gap:16px;margin:27px 0; }
+  #arokia-companion-preview .session-step { display:flex;align-items:center;gap:13px;font-size:14px; }
+  #arokia-companion-preview .session-step span:first-child { width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--brand);font-size:12px; }
+  #arokia-companion-preview .session-step .muted { margin-left:auto;font-size:12px; }
+  #arokia-companion-preview .switch-label { display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px;margin:16px 0;min-height:44px; }
+  #arokia-companion-preview input[type="checkbox"] { accent-color:var(--brand);width:20px;height:20px; }
+  #arokia-companion-preview [data-design="blue"] h2,#arokia-companion-preview [data-design="blue"] h3 { font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-.9px;font-weight:500; }
+  #arokia-companion-preview [data-design="blue"] .activity-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #arokia-companion-preview [data-design="blue"] .activity { flex-direction:row;padding:13px 16px;min-height:56px;border-radius:12px;box-shadow:none;border:1px solid var(--line); }
+  #arokia-companion-preview [data-design="blue"] .hero { border-left:3px solid var(--brand); }
+  #arokia-companion-preview [data-design="rose"] .greeting { text-align:center;padding-top:13px; }
+  #arokia-companion-preview [data-design="rose"] .hero { padding:27px;text-align:center; }
+  #arokia-companion-preview [data-design="rose"] .hero h3 { margin:14px auto; }
+  #arokia-companion-preview [data-design="rose"] .hero-meta { justify-content:center; }
+  #arokia-companion-preview [data-design="rose"] .art-mark { position:static;display:block;margin:0 auto 12px; }
+  #arokia-companion-preview [data-design="rose"] .activity { background:transparent;border:1px solid var(--line);box-shadow:none;border-radius:99px; }
+  #arokia-companion-preview [data-large="true"] .choice,#arokia-companion-preview [data-large="true"] p,#arokia-companion-preview [data-large="true"] .suggestion strong {font-size:17px;}
+  #arokia-companion-preview [data-large="true"] .small,#arokia-companion-preview [data-large="true"] .chip {font-size:14px;}
+  #arokia-companion-preview .design-label { display:flex;align-items:center;justify-content:center;gap:8px;margin:20px auto 0;color:var(--quiet);font-size:12px;flex-wrap:wrap; }
+  #arokia-companion-preview .swatch { width:15px;height:15px;border-radius:50%;background:var(--brand); }
+  #arokia-companion-preview .swatch.soft { background:var(--hero);border:1px solid var(--line); }
+  #arokia-companion-preview .screen-title:focus { outline:none; }
+  @media(max-width:450px) {
+    #arokia-companion-preview .arokia-design { padding:12px 0;min-height:1070px; }
+    #arokia-companion-preview .phone {border-radius:25px;}
+    #arokia-companion-preview .app-main {padding-left:19px;padding-right:19px;}
+    #arokia-companion-preview .brandbar {padding-left:19px;padding-right:19px;}
+    #arokia-companion-preview .hero {padding:21px;}
+    #arokia-companion-preview h2 {font-size:30px;}
+    #arokia-companion-preview .chip {padding-left:11px;padding-right:11px;}
+  }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('arokia-companion-preview');
+  const icon = name => `<i data-lucide="${name}" aria-hidden="true"></i>`;
+  const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const topics = ['Health & disability','Family & relationships','Grief & loss','Work & studies','Anxiety & loneliness','Feeling low','Gratitude & good news','Growing in faith'];
+  const people = ['Myself','Someone else','My family','Other people or a community'];
+  const situations = ['Studying','Working','Parenting','Caring for someone','Living with a disability','A season of change'];
+  const details = {
+    'Health & disability':['Everyday life with a disability','An ongoing health condition','An appointment or treatment','Recovery','Caring for someone'],
+    'Family & relationships':['Feeling connected','Tension at home','Parenting','Living far apart','Supporting a friend'],
+    'Grief & loss':['A recent loss','Living with grief','Remembering someone','Supporting someone grieving'],
+    'Work & studies':['An exam or interview','Pressure at work','Looking for work','A new beginning'],
+    'Anxiety & loneliness':['Feeling worried','Feeling alone','Feeling overwhelmed','Looking for a quiet moment'],
+    'Gratitude & good news':['An answered prayer','A new baby','An achievement','Recovery','Everyday gratitude'],
+    'Growing in faith':['Beginning to pray','Returning to prayer','Understanding Scripture','Making space for God'],
+    'Feeling low':['Finding words to pray','Wanting a quiet moment','Looking for encouragement']
+  };
+  const tamil = {
+    'A quiet place with Jesus':'இயேசுவுடன் ஓர் அமைதியான நேரம்', 'Welcome. Come as you are.':'வரவேற்கிறோம்.',
+    'A little about you will help us find a place to begin.':'உங்களைப் பற்றி அறிந்து, உங்களுக்கேற்ற தொடக்கத்தைத் தேர்ந்தெடுப்போம்.',
+    'Choose your language':'உங்கள் மொழியைத் தேர்ந்தெடுங்கள்','Let’s begin':'தொடங்குவோம்','Explore first':'முதலில் பாருங்கள்',
+    'Larger text':'பெரிய எழுத்துகள்','Your life':'உங்கள் வாழ்க்கை','What you need':'உங்கள் தேவை','Your way of praying':'உங்கள் ஜெப நேரம்',
+    'What’s part of your life right now?':'இப்போது உங்கள் வாழ்க்கையில் எவை பொருந்தும்?',
+    'Choose any that fit. You can change these later.':'பொருந்துபவற்றைத் தேர்ந்தெடுங்கள். பின்னர் மாற்றலாம்.',
+    'What’s on your heart?':'உங்கள் உள்ளத்தில் இருப்பது என்ன?', 'There’s room for more than one thing.':'ஒன்றுக்கும் மேற்பட்டவற்றைத் தேர்ந்தெடுக்கலாம்.',
+    'Which shall we begin with?':'முதலில் எதற்காக ஜெபிப்போம்?', 'We’ll keep your other topics too.':'மற்ற தலைப்புகளும் உங்களுக்காக இருக்கும்.',
+    'A little more, if you’d like.':'விரும்பினால், இன்னும் கொஞ்சம் பகிருங்கள்.',
+    'Who would you like to pray for?':'யாருக்காக ஜெபிக்க விரும்புகிறீர்கள்?', 'Choose everyone this topic concerns.':'இந்தத் தலைப்பில் தொடர்புடையவர்களைத் தேர்ந்தெடுங்கள்.',
+    'What would you welcome today?':'இன்று உங்களுக்கு எது உதவியாக இருக்கும்?', 'Choose a starting point.':'ஒரு தொடக்கத்தைத் தேர்ந்தெடுங்கள்.',
+    'How familiar does prayer feel?':'உங்கள் ஜெப அனுபவம் எப்படி?', 'We can offer as much guidance as you’d like.':'உங்களுக்கு ஏற்ற வழிகாட்டுதலை வழங்குவோம்.',
+    'How would you like to begin?':'எப்படித் தொடங்க விரும்புகிறீர்கள்?', 'You can choose differently whenever you return.':'ஒவ்வொரு முறையும் மாற்றித் தேர்ந்தெடுக்கலாம்.',
+    'Next':'அடுத்து','Back':'பின்செல்','Skip for now':'இப்போது தவிர்','Make this my starting point':'இதிலிருந்து தொடங்குவோம்',
+    'Studying':'படிப்பு','Working':'வேலை','Parenting':'பெற்றோராக இருப்பது','Caring for someone':'ஒருவரைக் கவனிப்பது',
+    'Living with a disability':'மாற்றுத்திறனுடன் வாழ்வது','A season of change':'வாழ்க்கை மாற்றங்கள்',
+    'Health & disability':'உடல்நலம் மற்றும் மாற்றுத்திறன்','Family & relationships':'குடும்பம் மற்றும் உறவுகள்','Grief & loss':'துக்கம் மற்றும் இழப்பு',
+    'Work & studies':'வேலை மற்றும் படிப்பு','Anxiety & loneliness':'கவலை மற்றும் தனிமை','Gratitude & good news':'நன்றி மற்றும் நற்செய்தி','Growing in faith':'விசுவாசத்தில் வளர்வது',
+    'Myself':'எனக்காக','Someone else':'வேறொருவருக்காக','My family':'என் குடும்பத்திற்காக','Other people or a community':'மற்றவர்கள் அல்லது சமூகத்திற்காக',
+    'Parent':'பெற்றோர்','Child':'பிள்ளை','Spouse':'வாழ்க்கைத்துணை','Sibling':'சகோதரர் அல்லது சகோதரி','Friend':'நண்பர்','Another person':'மற்றொருவர்',
+    'Relationship, if you’d like':'உறவுமுறை — விரும்பினால்','No names needed.':'பெயர்கள் தேவையில்லை.',
+    'Everyday life with a disability':'மாற்றுத்திறனுடன் அன்றாட வாழ்க்கை','An ongoing health condition':'தொடரும் உடல்நலப் பிரச்சினை',
+    'An appointment or treatment':'மருத்துவ ஆலோசனை அல்லது சிகிச்சை','Recovery':'குணமடைதல்',
+    'Feeling connected':'உறவில் நெருக்கம்','Tension at home':'குடும்பத்தில் சிக்கல்கள்','Living far apart':'தொலைவில் வாழ்வது','Supporting a friend':'நண்பருக்கு உதவுவது',
+    'A recent loss':'சமீபத்திய இழப்பு','Living with grief':'துக்கத்துடன் வாழ்வது','Remembering someone':'ஒருவரை நினைவுகூர்வது','Supporting someone grieving':'துக்கத்தில் இருப்பவருக்கு உதவுவது',
+    'An exam or interview':'தேர்வு அல்லது நேர்முகத் தேர்வு','Pressure at work':'வேலை அழுத்தம்','Looking for work':'வேலை தேடுவது','A new beginning':'புதிய தொடக்கம்',
+    'Feeling worried':'கவலையாக இருப்பது','Feeling alone':'தனிமையாக இருப்பது','Feeling overwhelmed':'மனம் சோர்வாக இருப்பது','Looking for a quiet moment':'அமைதியை நாடுவது',
+    'An answered prayer':'பதிலளிக்கப்பட்ட ஜெபம்','A new baby':'குழந்தையின் பிறப்பு','An achievement':'ஒரு சாதனை','Everyday gratitude':'அன்றாட நன்றி',
+    'Beginning to pray':'ஜெபிக்கத் தொடங்குவது','Returning to prayer':'மீண்டும் ஜெபிப்பது','Understanding Scripture':'வேதத்தைப் புரிந்துகொள்வது','Making space for God':'தேவனுக்காக நேரம் ஒதுக்குவது',
+    'Encouragement':'ஊக்கம்','Space to grieve':'துக்கத்தைப் பகிர நேரம்','Giving thanks':'நன்றி செலுத்துவது','Bringing a concern to God':'கவலையை தேவனிடம் ஒப்படைப்பது','Time with Scripture':'வேதத்துடன் நேரம்',
+    'New to prayer':'ஜெபத்திற்குப் புதியவர்','Part of everyday life':'அன்றாட வாழ்க்கையின் பகுதி','Returning after some time':'இடைவேளைக்குப் பின் திரும்புவது','Unsure where to begin':'எங்கிருந்து தொடங்குவது எனத் தெரியவில்லை',
+    'Listening':'கேட்பது','Reading':'வாசிப்பது','Either':'இரண்டும்','A little time today':'இன்று சிறிது நேரம்','2 min':'2 நிமி','5 min':'5 நிமி','10 min':'10 நிமி','20 min':'20 நிமி',
+    'A place to begin':'தொடங்க ஓர் இடம்','Chosen with your answers in mind.':'உங்கள் பதில்களுக்கு ஏற்ற தேர்வுகள்.',
+    'See my suggestions':'எனக்கானவற்றைப் பார்','Edit my answers':'பதில்களை மாற்று','Your starting focus':'உங்கள் தொடக்கத் தலைப்பு',
+    'Good morning.':'காலை வணக்கம்.','There’s space for you here.':'உங்களுக்காக ஓர் அமைதியான நேரம்.',
+    'For you today':'இன்று உங்களுக்காக','A prayer for this moment':'இந்த நேரத்திற்கான ஜெபம்','Strength for the day ahead':'இன்றைய நாளுக்கான பெலன்',
+    'A moment of thanksgiving':'நன்றி செலுத்த ஓர் நேரம்','A quiet moment with Scripture':'வேதத்துடன் ஓர் அமைதியான நேரம்',
+    'Begin here':'இங்கே தொடங்குங்கள்','Preview session':'நேரத்தைப் பார்','Pray':'ஜெபம்','Meditate':'தியானம்','Listen':'கேளுங்கள்','Read':'வாசியுங்கள்',
+    'On your heart':'உங்கள் உள்ளத்தில்','Change':'மாற்று','For all your topics':'அனைத்துத் தலைப்புகளும்','All topics':'அனைத்தும்',
+    'Something for you':'உங்களுக்காக','Walk with this over time':'தொடர்ந்து ஜெபிக்க','Optional journey':'விருப்பப் பயணம்',
+    'Seven days of prayer':'ஏழு நாள் ஜெபம்','Drawing Near':'தேவனிடம் நெருங்குதல்','Begin a little at a time, at your own pace.':'உங்கள் நேரத்திற்கு ஏற்றபடி சிறிது சிறிதாகத் தொடங்குங்கள்.',
+    'View the plan':'திட்டத்தைப் பார்','Continue your plan':'திட்டத்தைத் தொடருங்கள்','Day 1 of 7':'7 நாட்களில் நாள் 1',
+    'Home':'முகப்பு','Explore':'தேடுங்கள்','Me':'நான்','Choose what you need today.':'இன்று உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள்.',
+    'Any length':'எந்த நேரமும்','Topic':'தலைப்பு','Format':'வகை','Time':'நேரம்','For you':'உங்களுக்காக','No matching sessions':'பொருத்தமானவை இல்லை',
+    'Try another length or topic.':'வேறு நேரம் அல்லது தலைப்பைத் தேர்ந்தெடுங்கள்.',
+    'A prayer for someone you care about':'நீங்கள் நேசிப்பவருக்கான ஜெபம்','Bringing your family to God':'குடும்பத்திற்காக தேவனிடம் ஜெபம்',
+    'Rest for the weary':'சோர்ந்தவர்களுக்கு இளைப்பாறுதல்','A reading for a new day':'புதிய நாளுக்கான வாசிப்பு','Giving thanks together':'சேர்ந்து நன்றி செலுத்துவோம்',
+    'Quiet prayer':'அமைதியான ஜெபம்','Guided reflection':'வழிநடத்தும் தியானம்','Scripture audio':'வேத ஒலி','Scripture reading':'வேத வாசிப்பு',
+    'Your preferences':'உங்கள் விருப்பங்கள்','Your answers can change as life changes.':'வாழ்க்கை மாறும்போது பதில்களையும் மாற்றலாம்.',
+    'Content language':'உள்ளடக்க மொழி','Revisit my answers':'என் பதில்களை மாற்று','Your topics':'உங்கள் தலைப்புகள்',
+    'Plan preview':'திட்ட முன்னோட்டம்','A short session each day. Return whenever you’re ready.':'ஒவ்வொரு நாளும் சிறிய நேரம். உங்களுக்கு ஏற்றபோது திரும்புங்கள்.',
+    'Start seven days':'ஏழு நாட்களைத் தொடங்கு','Browse without joining':'சேராமல் பாருங்கள்','Day':'நாள்','Begin with Scripture':'வேதத்துடன் தொடங்குதல்',
+    'Bring your concerns to God':'கவலைகளை தேவனிடம் ஒப்படைத்தல்','Make room for gratitude':'நன்றிக்கு நேரம் ஒதுக்குதல்','Keep walking in prayer':'ஜெபத்தில் தொடருதல்',
+    'Return to Home':'முகப்புக்குத் திரும்பு','Opening Scripture':'தொடக்க வசனம்','Reflection':'சிந்தனை','Guided prayer':'வழிநடத்தும் ஜெபம்','Silence':'அமைதி','Closing prayer':'நிறைவு ஜெபம்',
+    'A little about you':'உங்களைப் பற்றி','A prayer for today':'இன்றைக்கான ஜெபம்','A prayer for your family':'உங்கள் குடும்பத்திற்கான ஜெபம்',
+    'A prayer for a friend':'நண்பருக்கான ஜெபம்','A prayer for your community':'உங்கள் சமூகத்திற்கான ஜெபம்',
+    'A prayer in a time of grief':'துக்க நேரத்தில் ஜெபம்','A moment before the exam':'தேர்வுக்கு முன் ஓர் நேரம்',
+    'Bringing your worries to God':'கவலைகளை தேவனிடம் ஒப்படைத்தல்','Making room for prayer':'ஜெபத்திற்கு நேரம் ஒதுக்குதல்',
+    'A quiet reflection in grief':'துக்கத்தில் அமைதியான சிந்தனை','Courage for your next step':'அடுத்த அடிக்கான தைரியம்',
+    'A moment to be still':'அமைதியாக இருக்க ஓர் நேரம்','A reading for today':'இன்றைக்கான வாசிப்பு',
+    'Chosen for your starting focus':'உங்கள் தொடக்கத் தலைப்பிற்கு ஏற்றவை',
+    'Design preview · audio is not recorded.':'வடிவமைப்பு முன்னோட்டம் · ஒலி பதிவு செய்யப்படவில்லை.',
+    'Sample session · content awaits review.':'மாதிரி நேரம் · உள்ளடக்கம் மதிப்பாய்வுக்காக உள்ளது.',
+    'Saved on this preview only.':'இந்த முன்னோட்டத்தில் மட்டும்.', 'Current focus':'இப்போதைய தலைப்பு','Start here':'இங்கே தொடங்கு',
+    'Share only what feels comfortable.':'நீங்கள் விரும்புவதை மட்டும் பகிருங்கள்.',
+    'Feeling low':'மனம் சோர்வாக இருப்பது','Finding words to pray':'ஜெபிக்க வார்த்தைகளைத் தேடுவது','Wanting a quiet moment':'அமைதியான நேரத்தை விரும்புவது','Looking for encouragement':'ஊக்கத்தை நாடுவது',
+    'Ready-made for your day':'உங்கள் நாளுக்கான தேர்வுகள்','A place for what’s on your heart.':'உங்கள் உள்ளத்தில் இருப்பதற்கேற்ற தேர்வுகள்.',
+    'Collections chosen around what you shared.':'நீங்கள் பகிர்ந்தவற்றிற்கு ஏற்ற தொகுப்புகள்.',
+    'Chosen for you':'உங்களுக்கான தேர்வு','Open collection':'தொகுப்பைத் திற','Your collections':'உங்களுக்கான தொகுப்புகள்',
+    'Browse every theme':'அனைத்துத் தலைப்புகளும்','Find a specific session':'குறிப்பிட்ட ஒன்றைத் தேடு',
+    'When your heart feels heavy':'மனம் பாரமாக இருக்கும்போது','A moment to give thanks':'நன்றி செலுத்த ஓர் நேரம்',
+    'Praying for those you love':'நேசிப்பவர்களுக்காக ஜெபம்','When life feels uncertain':'வாழ்க்கையில் நிச்சயமின்மை',
+    'Comfort in grief':'துக்கத்தில் ஆறுதல்','Courage for what’s ahead':'எதிர்காலத்திற்கான தைரியம்','Time with Jesus':'இயேசுவுடன் நேரம்',
+    'For health and everyday strength':'உடல்நலத்திற்கும் அன்றாட பெலனுக்கும்',
+    'Prayers, reflections, listening and reading.':'ஜெபங்கள், தியானங்கள், ஒலி மற்றும் வாசிப்பு.',
+    'Choose one for today. Return to the others whenever you like.':'இன்றைக்கு ஒன்றைத் தேர்ந்தெடுங்கள். மற்றவற்றிற்கு எப்போது வேண்டுமானாலும் திரும்பலாம்.',
+    'No enrolment needed':'சேர்க்கை தேவையில்லை','Ready to begin':'தொடங்கத் தயார்','Browse sessions':'அனைத்தையும் பார்',
+    'Longer listening':'நீண்ட நேர ஒலி','Words of Jesus, read slowly':'இயேசுவின் வார்த்தைகள் — மெதுவான வாசிப்பு',
+    'Scripture for a quiet evening':'அமைதியான மாலைக்கான வேத வாசிப்பு','60 min':'60 நிமி','90 min':'90 நிமி','30 min':'30 நிமி','120 min':'120 நிமி',
+    'A prayer when words are hard to find':'வார்த்தைகள் கிடைக்காதபோது ஓர் ஜெபம்','A little time with Jesus':'இயேசுவுடன் சிறிது நேரம்',
+    'For all your days':'உங்கள் எல்லா நாட்களுக்கும்','Topic match':'தலைப்பின் அடிப்படையில்',
+    'Pray along':'சேர்ந்து ஜெபியுங்கள்','Your own prayer':'உங்கள் சொந்த ஜெபம்','Scripture readings':'வேத வாசிப்புகள்','Continuous listening':'தொடர்ச்சியான ஒலி',
+    'Read at your own pace':'உங்கள் நேரத்திற்கு ஏற்றபடி வாசியுங்கள்'
+  };
+  const catalogue = [
+    {title:'A prayer for someone you care about',kind:'Pray',description:'Quiet prayer',time:5,topic:'Health & disability',icon:'heart-handshake'},
+    {title:'Bringing your family to God',kind:'Pray',description:'Quiet prayer',time:5,topic:'Family & relationships',icon:'users'},
+    {title:'A moment of thanksgiving',kind:'Pray',description:'Quiet prayer',time:2,topic:'Gratitude & good news',icon:'sun'},
+    {title:'Strength for the day ahead',kind:'Meditate',description:'Guided reflection',time:10,topic:'Health & disability',icon:'sprout'},
+    {title:'Rest for the weary',kind:'Listen',description:'Scripture audio',time:5,topic:'Health & disability',icon:'headphones'},
+    {title:'A reading for a new day',kind:'Read',description:'Scripture reading',time:2,topic:'Growing in faith',icon:'book-open'},
+    {title:'Giving thanks together',kind:'Listen',description:'Scripture audio',time:5,topic:'Gratitude & good news',icon:'sun'},
+    {title:'A quiet moment with Scripture',kind:'Meditate',description:'Guided reflection',time:5,topic:'Growing in faith',icon:'leaf'},
+    {title:'A prayer in a time of grief',kind:'Pray',description:'Quiet prayer',time:5,topic:'Grief & loss',icon:'heart-handshake'},
+    {title:'A quiet reflection in grief',kind:'Meditate',description:'Guided reflection',time:10,topic:'Grief & loss',icon:'leaf'},
+    {title:'A moment before the exam',kind:'Pray',description:'Quiet prayer',time:2,topic:'Work & studies',icon:'book-open'},
+    {title:'Courage for your next step',kind:'Meditate',description:'Guided reflection',time:5,topic:'Work & studies',icon:'sprout'},
+    {title:'Bringing your worries to God',kind:'Pray',description:'Quiet prayer',time:5,topic:'Anxiety & loneliness',icon:'heart-handshake'},
+    {title:'A moment to be still',kind:'Meditate',description:'Guided reflection',time:10,topic:'Anxiety & loneliness',icon:'leaf'},
+    {title:'Making room for prayer',kind:'Pray',description:'Quiet prayer',time:5,topic:'Growing in faith',icon:'sprout'},
+    ...['Family & relationships','Grief & loss','Work & studies','Anxiety & loneliness'].flatMap(topic=>[
+      {title:'Rest for the weary',kind:'Listen',description:'Scripture audio',time:5,topic,icon:'headphones'},
+      {title:'A reading for today',kind:'Read',description:'Scripture reading',time:2,topic,icon:'book-open'}
+    ]),
+    {title:'A reading for today',kind:'Read',description:'Scripture reading',time:2,topic:'Health & disability',icon:'book-open'},
+    {title:'A moment of thanksgiving',kind:'Read',description:'Scripture reading',time:2,topic:'Gratitude & good news',icon:'book-open'},
+    {title:'Make room for gratitude',kind:'Meditate',description:'Guided reflection',time:5,topic:'Gratitude & good news',icon:'sun'},
+    {title:'Rest for the weary',kind:'Listen',description:'Scripture audio',time:5,topic:'Growing in faith',icon:'headphones'},
+    {title:'Bringing your family to God',kind:'Meditate',description:'Guided reflection',time:10,topic:'Family & relationships',icon:'users'},
+    {title:'A prayer when words are hard to find',kind:'Pray',description:'Guided prayer',time:2,topic:'Feeling low',icon:'heart-handshake'},
+    {title:'A little time with Jesus',kind:'Meditate',description:'Guided reflection',time:5,topic:'Feeling low',icon:'leaf'},
+    {title:'Rest for the weary',kind:'Listen',description:'Scripture audio',time:30,topic:'Feeling low',icon:'headphones'},
+    {title:'A reading for today',kind:'Read',description:'Scripture reading',time:2,topic:'Feeling low',icon:'book-open'},
+    {title:'Words of Jesus, read slowly',kind:'Listen',description:'Scripture audio',time:60,topic:'Growing in faith',icon:'headphones'},
+    {title:'Scripture for a quiet evening',kind:'Listen',description:'Scripture audio',time:90,topic:'Growing in faith',icon:'moon'}
+  ];
+  const collections = {
+    'Health & disability':{title:'For health and everyday strength',icon:'sprout'},
+    'Family & relationships':{title:'Praying for those you love',icon:'users'},
+    'Grief & loss':{title:'Comfort in grief',icon:'heart-handshake'},
+    'Work & studies':{title:'Courage for what’s ahead',icon:'book-open'},
+    'Anxiety & loneliness':{title:'When life feels uncertain',icon:'leaf'},
+    'Feeling low':{title:'When your heart feels heavy',icon:'heart-handshake'},
+    'Gratitude & good news':{title:'A moment to give thanks',icon:'sun'},
+    'Growing in faith':{title:'Time with Jesus',icon:'book-open'}
+  };
+  const titles = {apricot:'Apricot & Plum · warm and conversational',blue:'Ivory & Blue · clear and spacious',rose:'Rose & Berry · gentle and reflective'};
+  const saved = window.openai?.widgetState?.privateContent || {};
+  const instances = [];
+  root.querySelectorAll('.arokia-design').forEach((el,index) => {
+    const s = {view:'explore',step:0,lang:'en',large:false,situations:[],topics:['Health & disability','Family & relationships','Gratitude & good news'],focus:'Health & disability',details:{},people:{'Health & disability':['Someone else'],'Family & relationships':['My family']},relation:{'Health & disability':'Friend'},recipientIndex:0,need:'Encouragement',experience:'',format:'Listening',time:5,activity:'Pray',filterTopic:'For you',filterTime:0,enrolled:false,session:null,browse:false,collectionTopic:'Health & disability'};
+    if (['home','explore','onboarding','me'].includes(saved.view)) s.view=saved.view;
+    const t = str => s.lang==='ta' ? (tamil[str] || str) : str;
+    const chip = (label,action,value,active) => `<button type="button" class="chip cursor-interaction" data-action="${action}" data-value="${escape(value)}" aria-pressed="${!!active}">${escape(t(label))}</button>`;
+    const choice = (label,action,value,active) => `<button type="button" class="choice cursor-interaction" data-action="${action}" data-value="${escape(value)}" aria-pressed="${!!active}"><span>${escape(t(label))}</span><span class="check" aria-hidden="true">${active?'✓':''}</span></button>`;
+    const primary = (label,action) => `<button type="button" class="primary cursor-interaction" data-action="${action}">${escape(t(label))}${icon('arrow-right')}</button>`;
+    const nextFooter = (label='Next',allowSkip=true) => `<div class="wizard-footer">${primary(label,'next')}${allowSkip?`<button type="button" class="text-button cursor-interaction" data-action="skip">${t('Skip for now')}</button>`:''}</div>`;
+    const topicFocus = () => s.focus || s.topics[0] || 'Growing in faith';
+    const getPlan = () => topicFocus()==='Growing in faith'?'Drawing Near':'Seven days of prayer';
+    function heroItem() {
+      const focus=topicFocus(), recipients=s.people[focus]||[];
+      const found=s.need==='Giving thanks'?catalogue[2]:s.format==='Reading'?(catalogue.find(x=>x.topic===focus&&x.kind==='Read')||catalogue[5]):catalogue.find(x=>x.topic===focus&&x.kind==='Pray')||catalogue[7];
+      let title=found.title;
+      if(found.kind==='Pray' && s.need!=='Giving thanks') {
+        if(recipients.includes('My family')) title='A prayer for your family';
+        else if(recipients.includes('Someone else'))title=s.relation[focus]==='Friend'?'A prayer for a friend':'A prayer for someone you care about';
+        else if(recipients.includes('Other people or a community'))title='A prayer for your community';
+        else if(focus==='Health & disability')title='A prayer for today';
+      }
+      return {...found,title,time:s.time};
+    }
+    function row(item) {
+      return `<button type="button" class="suggestion cursor-interaction" data-action="session" data-value="${catalogue.indexOf(item)}"><span class="tile">${icon(item.icon)}</span><span><strong>${t(item.title)}</strong><span class="meta">${t(item.description)} · ${t(item.time+' min')}</span></span><span class="chev">${icon('chevron-right')}</span></button>`;
+    }
+    function scripture() {
+      return s.lang==='ta'?`<blockquote lang="ta">வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே நீங்கள் எல்லாரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாருதல் தருவேன்.</blockquote><cite>மத்தேயு 11:28 · தமிழ் OV</cite>`:`<blockquote>“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”</blockquote><cite>Matthew 11:28 · KJV</cite>`;
+    }
+    function nav() {
+      return `<nav class="bottom-nav" aria-label="${t('Explore')}">${[['home','house','Home'],['explore','compass','Explore'],['me','user-round','Me']].map(([view,ico,label])=>`<button type="button" class="cursor-interaction" data-action="view" data-value="${view}" ${s.view===view?'aria-current="page"':''}>${icon(ico)}${t(label)}</button>`).join('')}</nav>`;
+    }
+    function activities() {
+      return `<div class="activity-grid">${[['Pray','heart-handshake'],['Meditate','leaf'],['Listen','headphones'],['Read','book-open']].map(([a,i])=>`<button type="button" class="activity cursor-interaction" data-action="activity" data-value="${a}">${icon(i)}<span>${t(a)}</span></button>`).join('')}</div>`;
+    }
+    function top() {
+      return `<div class="brandbar"><div><div class="wordmark">Arokia<span style="color:var(--accent)">.</span></div><div class="brand-sub">${t('A quiet place with Jesus')}</div></div><button type="button" class="round cursor-interaction" data-action="language" aria-label="${t('Content language')}">${s.lang==='ta'?'EN':'தமிழ்'}</button></div>`;
+    }
+    function onboarding() {
+      if(s.step===0) return `<div class="eyebrow">${t('Start here')}</div><h2 class="screen-title">${t('Welcome. Come as you are.')}</h2><p class="muted">${t('A little about you will help us find a place to begin.')}</p><div class="field-title">${t('Choose your language')}</div><div class="choices">${choice('English','lang','en',s.lang==='en')}${choice('தமிழ்','lang','ta',s.lang==='ta')}</div><label class="switch-label"><span>${t('Larger text')}</span><input type="checkbox" data-action="large" ${s.large?'checked':''}></label><div class="context-note"><p class="small">${t('Share only what feels comfortable.')}</p></div>${nextFooter('Let’s begin',false)}<button type="button" class="text-button cursor-interaction" data-action="view" data-value="home">${t('Explore first')}</button>`;
+      let title='',subtitle='',body='',chapter=1;
+      if(s.step===1) {title='What’s part of your life right now?';subtitle='Choose any that fit. You can change these later.';body=`<div class="choices">${situations.map(x=>choice(x,'situation',x,s.situations.includes(x))).join('')}</div>`;}
+      if(s.step===2) {title='What’s on your heart?';subtitle='There’s room for more than one thing.';body=`<div class="choices">${topics.map(x=>choice(x,'topic',x,s.topics.includes(x))).join('')}</div>`;}
+      if(s.step===3) {title='Which shall we begin with?';subtitle='We’ll keep your other topics too.';body=`<div class="choices">${s.topics.map(x=>choice(x,'focus',x,topicFocus()===x)).join('')}</div>`;}
+      if(s.step===4) {title='A little more, if you’d like.';subtitle=topicFocus();body=`<div class="choices">${(details[topicFocus()]||[]).map(x=>choice(x,'detail',x,(s.details[topicFocus()]||[]).includes(x))).join('')}</div>`;}
+      if(s.step===5) {
+        const topic=s.topics[s.recipientIndex]||topicFocus();
+        title='Who would you like to pray for?';subtitle='Choose everyone this topic concerns.';
+        const selected=s.people[topic]||[];
+        body=`<div class="context-note"><strong>${t(topic)}</strong><p class="small muted">${s.recipientIndex+1} / ${Math.max(s.topics.length,1)}</p></div><div class="choices">${people.map(x=>choice(x,'person',x,selected.includes(x))).join('')}</div>${selected.includes('Someone else')?`<div class="field-title">${t('Relationship, if you’d like')}</div><div class="chips">${['Parent','Child','Spouse','Sibling','Friend','Another person'].map(x=>chip(x,'relation',x,s.relation[topic]===x)).join('')}</div><p class="small muted" style="margin-top:12px">${t('No names needed.')}</p>`:''}`;
+      }
+      if(s.step===6) {chapter=2;title='What would you welcome today?';subtitle='Choose a starting point.';body=`<div class="choices">${['Encouragement','Space to grieve','Giving thanks','Bringing a concern to God','Time with Scripture'].map(x=>choice(x,'need',x,s.need===x)).join('')}</div>`;}
+      if(s.step===7) {chapter=2;title='How familiar does prayer feel?';subtitle='We can offer as much guidance as you’d like.';body=`<div class="choices">${['New to prayer','Part of everyday life','Returning after some time','Unsure where to begin'].map(x=>choice(x,'experience',x,s.experience===x)).join('')}</div>`;}
+      if(s.step===8) {chapter=3;title='How would you like to begin?';subtitle='You can choose differently whenever you return.';body=`<div class="choices">${['Listening','Reading','Either'].map(x=>choice(x,'format',x,s.format===x)).join('')}</div><div class="field-title">${t('A little time today')}</div><div class="chips">${[2,5,10,20].map(x=>chip(x+' min','time',x,s.time===x)).join('')}</div>`;}
+      if(s.step===9) {chapter=3;title='A place to begin';subtitle='Chosen with your answers in mind.';body=`<div class="context-note"><div class="eyebrow">${t('Your starting focus')}</div><h3 style="margin:10px 0">${t(topicFocus())}</h3><p class="small">${(s.people[topicFocus()]||[]).map(t).join(' · ')}</p><p class="small muted">${t(s.format)} · ${t(s.time+' min')}</p></div>${scripture()}<div class="section-label"><strong>${t('Your topics')}</strong></div><div class="chips">${s.topics.map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div>`;}
+      return `<div class="wizard-top"><button type="button" class="text-button cursor-interaction" data-action="back">← ${t('Back')}</button><span class="eyebrow">${t(['','Your life','What you need','Your way of praying'][chapter])}</span></div><div class="chapters" aria-label="${chapter} / 3">${[1,2,3].map(x=>`<span class="${x<=chapter?'done':''}"></span>`).join('')}</div><h2 class="screen-title">${t(title)}</h2><p class="muted">${t(subtitle)}</p>${body}${nextFooter(s.step===9?'See my suggestions':s.step===8?'Make this my starting point':'Next',s.step!==9)}`;
+    }
+    function home() {
+      const focus=topicFocus();
+      const focusItems=catalogue.filter(x=>x.topic===focus);
+      const featured=heroItem();
+      const heroTitle=featured.title;
+      return `<div class="greeting"><div class="eyebrow">${t('For you today')}</div><h2 class="screen-title">${t('Good morning.')}</h2><p class="muted">${t('There’s space for you here.')}</p></div>${s.enrolled?`<div class="plan"><div class="eyebrow">${t('Day 1 of 7')}</div><h3>${t(getPlan())}</h3><button type="button" class="text-button cursor-interaction" data-action="session" data-value="0">${t('Continue your plan')} →</button></div>`:''}<div class="hero"><span class="art-mark">${icon(s.need==='Giving thanks'?'sun':'sprout')}</span><div class="eyebrow">${t('Begin here')}</div><h3>${t(heroTitle)}</h3><div class="hero-meta"><span>${t(s.format==='Reading'?'Scripture reading':'Guided prayer')}</span><span>·</span><span>${t(s.time+' min')}</span></div>${primary('Preview session','hero-session')}</div>${activities()}<div class="section-label"><strong>${t('On your heart')}</strong><button type="button" class="text-button cursor-interaction" data-action="edit">${t('Change')}</button></div><div class="chips">${s.topics.map(x=>chip(x,'home-focus',x,focus===x)).join('')}</div><div class="section-label"><strong>${t('Something for you')}</strong><button type="button" class="text-button cursor-interaction" data-action="view" data-value="explore">${t('Explore')} →</button></div>${(focusItems.length?focusItems:catalogue.filter(x=>x.topic==='Growing in faith')).slice(0,2).map(row).join('')}${!s.enrolled?`<div class="section-label"><strong>${t('Walk with this over time')}</strong></div><div class="plan"><div class="eyebrow">${t('Optional journey')} · 7 ${s.lang==='ta'?'நாட்கள்':'days'}</div><h3>${t(getPlan())}</h3><p class="small muted">${t('Begin a little at a time, at your own pace.')}</p><button type="button" class="text-button cursor-interaction" data-action="plan">${t('View the plan')} →</button></div>`:''}`;
+    }
+    function collectionCard(topic) {
+      const c=collections[topic];
+      return `<button type="button" class="collection-cover cursor-interaction" data-action="collection" data-value="${escape(topic)}"><span class="collection-mark">${icon(c.icon)}</span><strong>${t(c.title)}</strong><span class="small muted">${t(topic)} →</span></button>`;
+    }
+    function explore() {
+      if(s.browse)return browse();
+      const focus=topicFocus(),c=collections[focus];
+      const personal=[...new Set([...s.topics,'Growing in faith'])].filter(x=>x!==focus);
+      return `<div class="eyebrow">${t('Ready-made for your day')}</div><h2 class="screen-title">${t('Explore')}</h2><p class="muted">${t('Collections chosen around what you shared.')}</p><div class="collection-hero"><div class="eyebrow">${t('Chosen for you')} · ${t(focus)}</div><h3>${t(c.title)}</h3><p class="small">${t('Prayers, reflections, listening and reading.')}</p><button type="button" class="primary cursor-interaction" data-action="collection" data-value="${escape(focus)}">${t('Open collection')}${icon('arrow-right')}</button></div><div class="section-label"><strong>${t('Your collections')}</strong></div><div class="collection-grid">${personal.map(collectionCard).join('')}</div><div class="section-label"><strong>${t('Longer listening')}</strong></div>${catalogue.filter(x=>x.kind==='Listen'&&x.time>=60).map(row).join('')}<div class="section-label"><strong>${t('Browse every theme')}</strong></div><div class="chips">${topics.map(x=>chip(x,'collection',x,false)).join('')}</div><button type="button" class="text-button cursor-interaction" data-action="browse">${t('Find a specific session')} →</button>`;
+    }
+    function collection() {
+      const topic=s.collectionTopic,c=collections[topic];
+      const items=['Pray','Meditate','Listen','Read'].map(kind=>catalogue.find(x=>x.topic===topic&&x.kind===kind)).filter(Boolean);
+      return `<button type="button" class="text-button cursor-interaction" data-action="view" data-value="explore">← ${t('Explore')}</button><div class="collection-hero"><div class="eyebrow">${t(topic)}</div><h2 class="screen-title">${t(c.title)}</h2><p class="small">${t('Choose one for today. Return to the others whenever you like.')}</p><div class="collection-summary"><span>${t('No enrolment needed')}</span></div></div><div class="section-label"><strong>${t('Ready to begin')}</strong></div>${items.map(row).join('')}<div class="context-note"><p class="small muted">${t('Sample session · content awaits review.')}</p></div>`;
+    }
+    function browse() {
+      let items=catalogue.filter(x=>x.kind===s.activity);
+      if(s.filterTime) items=items.filter(x=>x.time<=s.filterTime);
+      if(s.filterTopic==='For you') items=items.filter(x=>s.topics.includes(x.topic)||x.topic==='Growing in faith');
+      else if(s.filterTopic!=='All topics') items=items.filter(x=>x.topic===s.filterTopic);
+      return `<div class="eyebrow">${t('For all your topics')}</div><h2 class="screen-title">${t('Explore')}</h2><p class="muted">${t('Choose what you need today.')}</p><div class="field-title">${t('Format')}</div><div class="chips">${['Pray','Meditate','Listen','Read'].map(x=>chip(x,'explore-activity',x,s.activity===x)).join('')}</div><div class="field-title">${t('Time')}</div><div class="chips">${chip('Any length','filter-time',0,!s.filterTime)}${[2,5,10,20].map(x=>chip(x+' min','filter-time',x,s.filterTime===x)).join('')}</div><div class="field-title">${t('Topic')}</div><div class="chips">${['For you','All topics',...s.topics].map(x=>chip(x,'filter-topic',x,s.filterTopic===x)).join('')}</div><div class="section-label"><strong>${t(s.activity)}</strong><span class="small muted">${items.length}</span></div>${items.length?items.map(row).join(''):`<div class="context-note"><strong>${t('No matching sessions')}</strong><p class="small muted">${t('Try another length or topic.')}</p></div>`}`;
+    }
+    function me() {
+      return `<div class="eyebrow">${t('Your preferences')}</div><h2 class="screen-title">${t('A little about you')}</h2><p class="muted">${t('Your answers can change as life changes.')}</p><div class="section-label"><strong>${t('Your topics')}</strong></div><div class="chips">${s.topics.map(x=>`<span class="chip">${t(x)}</span>`).join('')}</div><button type="button" class="text-button cursor-interaction" data-action="edit">${t('Revisit my answers')} →</button><div class="section-label"><strong>${t('Content language')}</strong></div><div class="chips">${chip('English','lang','en',s.lang==='en')}${chip('தமிழ்','lang','ta',s.lang==='ta')}</div><label class="switch-label"><span>${t('Larger text')}</span><input type="checkbox" data-action="large" ${s.large?'checked':''}></label>`;
+    }
+    function plan() {
+      return `<button type="button" class="text-button cursor-interaction" data-action="view" data-value="home">← ${t('Back')}</button><div class="eyebrow" style="margin-top:20px">${t('Plan preview')} · 7 ${s.lang==='ta'?'நாட்கள்':'days'}</div><h2 class="screen-title">${t(getPlan())}</h2><p class="muted">${t('A short session each day. Return whenever you’re ready.')}</p><div class="session-steps">${['Begin with Scripture','Bring your concerns to God','Make room for gratitude','Keep walking in prayer'].map((x,i)=>`<div class="session-step"><span>${i===3?'4–7':i+1}</span><span>${t(x)}</span></div>`).join('')}</div><p class="small muted" style="margin-bottom:22px">${t('Sample session · content awaits review.')}</p>${primary('Start seven days','enrol')}<button type="button" class="text-button cursor-interaction" data-action="view" data-value="home">${t('Browse without joining')}</button>`;
+    }
+    function session() {
+      const item=s.session||catalogue[0];
+      const steps={Pray:['Opening Scripture','Pray along','Your own prayer','Closing prayer'],Meditate:['Opening Scripture','Reflection','Silence','Closing prayer'],Listen:['Scripture readings','Continuous listening'],Read:['Read at your own pace']}[item.kind]||[];
+      return `<button type="button" class="text-button cursor-interaction" data-action="view" data-value="explore">← ${t('Explore')}</button><div class="eyebrow" style="margin-top:20px">${t(item.description)} · ${t(item.time+' min')}</div><h2 class="screen-title">${t(item.title)}</h2>${scripture()}<div class="session-steps">${steps.map((x,i)=>`<div class="session-step"><span>${i+1}</span><span>${t(x)}</span></div>`).join('')}</div><div class="context-note"><p class="small">${t(item.kind==='Read'?'Sample session · content awaits review.':'Design preview · audio is not recorded.')}</p></div><div style="margin-top:24px">${primary('Return to Home','go-home')}</div>`;
+    }
+    function remember() {
+      if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{prototype:'Arokia v2 companion',design:el.dataset.design},privateContent:{view:['home','explore','onboarding','me'].includes(s.view)?s.view:'home'}}).catch(()=>{});
+    }
+    function render() {
+      el.dataset.large=String(s.large);
+      const content= s.view==='onboarding'?onboarding():s.view==='home'?home():s.view==='explore'?explore():s.view==='collection'?collection():s.view==='me'?me():s.view==='plan'?plan():session();
+      el.innerHTML=`<div class="review-bar" aria-label="Preview screens">${[['onboarding','First visit'],['home','Home'],['explore','Explore']].map(([v,label])=>`<button type="button" class="cursor-interaction" data-action="preview-view" data-value="${v}" aria-pressed="${s.view===v}">${label}</button>`).join('')}</div><div class="phone" lang="${s.lang}"><div class="status" aria-hidden="true"><span>9:41</span><span>••• ▰</span></div><div class="app">${top()}<main class="app-main">${content}</main>${s.view==='onboarding'?'':nav()}</div></div><div class="design-label"><span class="swatch"></span><span class="swatch soft"></span><span>${titles[el.dataset.design]}</span></div>`;
+      if(s.view==='home') {
+        const focus=topicFocus();
+        const context=[...(s.details[focus]||[]),...(s.people[focus]||[])].map(t).join(' · ');
+        if(context) {
+          const note=document.createElement('p');note.className='small muted';note.textContent=context;note.style.marginTop='12px';
+          el.querySelector('.hero-meta').after(note);
+        }
+        el.querySelector('.hero-meta span').textContent=t(heroItem().description);
+      }
+      if(globalThis.lucide) lucide.createIcons({attrs:{width:18,height:18}});
+      root.dispatchEvent(new Event('arokia-render'));
+    }
+    function advance(skip=false) {
+      if(s.step===2) {
+        if(!s.topics.length) s.topics=['Growing in faith'];
+        if(!s.topics.includes(s.focus)) s.focus=s.topics[0];
+      }
+      if(s.step===3 && skip) s.focus=s.topics[0];
+      if(s.step===5 && !skip && s.recipientIndex<s.topics.length-1) {s.recipientIndex++;return;}
+      if(s.step===9) {s.view='home';return;}
+      s.step++;
+      if(s.step===3 && s.topics.length===1) s.step=4;
+      if(s.step===5) s.recipientIndex=0;
+    }
+    el.addEventListener('click',event=>{
+      const btn=event.target.closest('button[data-action]'); if(!btn||!el.contains(btn))return;
+      const a=btn.dataset.action,v=btn.dataset.value;
+      if(a==='view'||a==='preview-view') {s.view=v;if(v==='explore')s.browse=false;if(v==='onboarding'){s.step=0;s.situations=[];s.topics=[];s.focus='';s.details={};s.people={};s.relation={};s.need='Encouragement';s.experience='';s.enrolled=false;}remember();}
+      if(a==='language')s.lang=s.lang==='en'?'ta':'en';
+      if(a==='lang')s.lang=v;
+      if(a==='next'||a==='skip')advance(a==='skip');
+      if(a==='back') {if(s.step===5&&s.recipientIndex>0)s.recipientIndex--;else {s.step=Math.max(0,s.step-1);if(s.step===3&&s.topics.length===1)s.step=2;}}
+      if(a==='situation')s.situations=s.situations.includes(v)?s.situations.filter(x=>x!==v):[...s.situations,v];
+      if(a==='topic') {s.topics=s.topics.includes(v)?s.topics.filter(x=>x!==v):[...s.topics,v];if(!s.topics.includes(s.focus))s.focus=s.topics[0]||'';}
+      if(a==='focus'||a==='home-focus')s.focus=v;
+      if(a==='detail') {const q=topicFocus(),arr=s.details[q]||[];s.details[q]=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];}
+      if(a==='person') {const q=s.topics[s.recipientIndex]||topicFocus(),arr=s.people[q]||[];s.people[q]=arr.includes(v)?arr.filter(x=>x!==v):[...arr,v];}
+      if(a==='relation')s.relation[s.topics[s.recipientIndex]||topicFocus()]=v;
+      if(['need','experience','format'].includes(a))s[a]=v;
+      if(a==='time')s.time=Number(v);
+      if(a==='activity') {s.view='explore';s.activity=v;s.browse=true;remember();}
+      if(a==='collection') {s.collectionTopic=v;s.view='collection';}
+      if(a==='browse')s.browse=true;
+      if(a==='explore-activity')s.activity=v;
+      if(a==='filter-topic')s.filterTopic=v;
+      if(a==='filter-time')s.filterTime=Number(v);
+      if(a==='edit') {s.view='onboarding';s.step=2;}
+      if(a==='plan')s.view='plan';
+      if(a==='enrol') {s.enrolled=true;s.view='home';}
+      if(a==='session') {s.session=catalogue[Number(v)]||catalogue[0];s.view='session';}
+      if(a==='hero-session') {s.session=heroItem();s.view='session';}
+      if(a==='go-home')s.view='home';
+      render();
+      const replacement=[...el.querySelectorAll('button[data-action]')].find(x=>x.dataset.action===a&&x.dataset.value===v);
+      if(replacement)replacement.focus({preventScroll:true});
+    });
+    el.addEventListener('change',event=>{if(event.target.dataset.action==='large'){s.large=event.target.checked;render();}});
+    render();
+    if(globalThis.Tweak) {
+      const controls={accent:el.dataset.design==='apricot'?'#67436c':el.dataset.design==='blue'?'#315f7b':'#88445f',radius:el.dataset.design==='blue'?14:el.dataset.design==='rose'?30:24,large:false};
+      const tweak=new Tweak({container:el,onChange:()=>{el.style.setProperty('--brand',controls.accent);el.style.setProperty('--on-brand','#ffffff');el.style.setProperty('--radius',controls.radius+'px');s.large=controls.large;el.dataset.large=String(s.large);}});
+      tweak.addColorPicker(controls,'accent',{label:'Accent colour',reference:'--brand'});
+      tweak.addSlider(controls,'radius',{label:'Card corners',min:8,max:32,unit:'px'});
+      tweak.addToggle(controls,'large',{label:'Larger text'});
+    }
+    instances.push({s,render});
+  });
+  window.addEventListener('openai:set_globals',event=>{
+    const view=event.detail?.globals?.widgetState?.privateContent?.view;
+    if(['home','explore','onboarding','me'].includes(view))instances.forEach(x=>{x.s.view=view;x.render();});
+  });
+})();
+</script>

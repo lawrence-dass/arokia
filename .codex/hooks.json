@@ -11,22 +11,22 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "SessionStart": [
       {
-        "matcher": "Edit",
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/lawrence/Documents/projects/arokia/.codex/hooks/trigger-review.sh'"
+            "command": "/Users/lawrence/.local/bin/bmad-loop relay SessionStart"
           }
         ]
-      },
+      }
+    ],
+    "Stop": [
       {
-        "matcher": "Write",
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/lawrence/Documents/projects/arokia/.codex/hooks/trigger-review.sh'"
+            "command": "/Users/lawrence/.local/bin/bmad-loop relay Stop"
           }
         ]
       }

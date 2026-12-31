@@ -35,3 +35,10 @@ android
 .claude/review-sentinels/
 # Generated audio samples (ElevenLabs) — not committed
 audio-out/
+.bmad-loop/runs/
+.bmad-loop/cache/
+.bmad-loop/policy.toml
+_bmad/render/
+# SQLite temp files
+assets/db/*.db-shm
+assets/db/*.db-wal
