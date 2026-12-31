@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your path</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.lnk{display:block;text-align:center;font-size:16px;color:#67436c;text-decoration:none;padding:8px}
+.chip{display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:#fff9f4;font-size:16px;color:#2b2230}
+.lbl{font-size:15px;color:#5f5462}
+.step{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#2b2230}
+.dot{width:10px;height:10px;border-radius:5px;background:#b66b49}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:28px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:16px">
+<h1 class="s" style="margin:0;font-size:28px;line-height:1.45;font-weight:600">Your path for today</h1>
+<div style="background:#f5dfcf;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:4px">
+<span class="lbl">You’re carrying</span>
+<span style="font-size:18px;font-weight:600">Health · for someone you love</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<span class="lbl">We’ll begin with this verse</span>
+<p class="s" style="margin:0;font-size:20px;line-height:1.6;color:#67436c">“God is our refuge and strength, an ever-present help in times of trouble.”</p>
+<span style="font-size:16px;font-weight:600;color:#67436c">Psalm 46:1</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><span class="chip">Listen</span><span class="chip">5 min</span><span class="chip">Morning</span></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span class="lbl">How the prayer goes</span>
+<div style="display:flex;flex-wrap:wrap;gap:8px 14px"><span class="step"><span class="dot"></span>Verse</span><span class="step"><span class="dot"></span>Reflection</span><span class="step"><span class="dot"></span>Prayer</span><span class="step"><span class="dot"></span>Silence</span><span class="step"><span class="dot"></span>Blessing</span></div>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5f5462">After today, we can walk with you for 7 days.</p>
+<div style="flex-grow:1"></div>
+<a class="btn" href="EnSessionStart.dc.html">Begin today’s prayer</a>
+<a class="lnk" href="EnHeart.dc.html">Change something</a>
+<p style="margin:0;text-align:center;font-size:15px;color:#5f5462">Your answers stay on this phone.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>இப்போது எப்படி உணர்கிறீர்கள்</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.lnk{display:block;text-align:center;font-size:16px;color:#67436c;text-decoration:none;padding:8px}
+.opt{display:flex;align-items:center;width:100%;min-height:64px;padding:0 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font:inherit;font-size:18px;color:#2b2230;text-align:left;cursor:pointer}
+.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:40px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:10px;color:#67436c;font-size:17px;font-weight:600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>இன்றைய ஜெபம் முடிந்தது</div>
+<h1 class="s" style="margin:0;font-size:28px;line-height:1.45;font-weight:600">இப்போது எப்படி உணர்கிறீர்கள்?</h1>
+<div style="display:flex;flex-direction:column;gap:12px">
+<button class="{{c.better}}" onClick="{{p.better}}">கொஞ்சம் நன்றாக இருக்கிறது</button>
+<button class="{{c.same}}" onClick="{{p.same}}">அப்படியே இருக்கிறது</button>
+<button class="{{c.harder}}" onClick="{{p.harder}}">இன்னும் கடினமாக இருக்கிறது</button>
+</div>
+<sc-if value="{{soft}}" hint-placeholder-val="{{ true }}">
+<div style="background:#f4e5d9;border-radius:16px;padding:16px;font-size:17px;line-height:1.6">பயத்தோடு வந்தீர்கள். ஆண்டவர் உங்களோடும், நீங்கள் நேசிக்கும் அவரோடும் இருக்கிறார்.</div>
+</sc-if>
+<sc-if value="{{hard}}" hint-placeholder-val="{{ false }}">
+<div style="background:#f4e5d9;border-radius:16px;padding:16px;font-size:17px;line-height:1.6">இன்று கடினமான நாள். நீங்கள் தனியாக இல்லை. <a href="Sos.dc.html" style="font-weight:600">பேச ஒருவர் வேண்டுமா?</a></div>
+</sc-if>
+<div style="flex-grow:1"></div>
+<a class="btn" href="PlanOffer.dc.html">தொடர்க</a>
+<a class="lnk" href="PlanOffer.dc.html">இப்போது சொல்ல வேண்டாம்</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'better' }; }
+  renderVals() {
+    const c = {}, p = {};
+    ['better','same','harder'].forEach((id) => { c[id] = this.state.picked === id ? 'opt sel' : 'opt'; p[id] = () => this.setState({ picked: id }); });
+    return { c, p, soft: this.state.picked !== 'harder', hard: this.state.picked === 'harder' };
+  }
+}
+</script>
+</body>
+</html>

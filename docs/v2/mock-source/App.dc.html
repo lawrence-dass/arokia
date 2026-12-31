@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>தினசரி பயன்பாடு</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.ak{font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;background:#fff9f4}
+.ak button{font-family:inherit}
+.ak .s{font-family:'Noto Serif Tamil',Georgia,serif}
+.ak .scr{display:flex;flex-direction:column;gap:14px;padding:16px 24px 24px;box-sizing:border-box;min-height:100%}
+.ak h1{margin:0;font-size:26px;line-height:1.45;font-weight:600;font-family:'Noto Serif Tamil',Georgia,serif}
+.ak h2{margin:0;font-size:17px;line-height:1.5;font-weight:600}
+.ak p{margin:0;font-size:16px;line-height:1.6}
+.ak .m{color:#5f5462}
+.ak .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:8px 16px;box-sizing:border-box;border:none;border-radius:14px;background:#67436c;color:#fff;font-size:18px;line-height:1.4;font-weight:600;text-decoration:none;cursor:pointer;flex-shrink:0}
+.ak .btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 16px;box-sizing:border-box;border:1px solid #e0cdbf;border-radius:14px;background:#fff;color:#67436c;font-size:17px;line-height:1.4;text-decoration:none;cursor:pointer;flex-shrink:0}
+.ak .lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:none;background:none;color:#67436c;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
+.ak .card{background:#f5dfcf;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.ak .box{background:#fff;border:1px solid #e8d9ce;border-radius:16px;flex-shrink:0}
+.ak .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font-size:17px;line-height:1.4;color:#2b2230;text-align:left;cursor:pointer;flex-shrink:0}
+.ak .sel,.ak .seg.sel,.ak .opt.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c;font-weight:600}
+.ak .seg{flex:1 1 0;min-width:0;min-height:48px;padding:4px 6px;line-height:1.35;border:1px solid #e8d9ce;border-radius:12px;background:#fff;font-size:16px;color:#2b2230;cursor:pointer}
+.ak .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;border-radius:16px;border:1px solid #e8d9ce;background:#fff;color:#2b2230;font-size:16px;cursor:pointer}
+.ak .chip{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:22px;border:1px solid #e8d9ce;background:#fff;font-size:16px;color:#2b2230;cursor:pointer}
+.ak .row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;box-sizing:border-box;border:none;border-top:1px solid #f0e4da;background:none;color:#2b2230;text-align:left;cursor:pointer}
+.ak .row:first-child{border-top:none}
+.ak .nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#5f5462;border:none;background:none;padding:10px 0 0;cursor:pointer}
+.ak .on{color:#67436c;font-weight:600}
+.ak .rnd{width:48px;height:48px;border-radius:24px;border:none;background:#f1e6f3;color:#67436c;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ak .tg{width:52px;height:44px;border:none;background:none;padding:6px 0;cursor:pointer;flex-shrink:0;display:flex}
+.ak .trk{width:52px;height:32px;border-radius:16px;padding:3px;box-sizing:border-box;display:flex}
+.ak .knob{width:26px;height:26px;border-radius:13px;background:#fff}
+.ak .demo{border:1px solid #7d7480;border-radius:8px;background:none;color:#fff;font-size:13px;height:32px;padding:0 9px;cursor:pointer;white-space:nowrap}
+.ak button:focus-visible,.ak a:focus-visible{outline:3px solid #a36041;outline-offset:2px}
+@keyframes akin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes aklit{0%{transform:scale(.5);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes akbr{0%,100%{transform:scale(.88)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){.ak .scr{animation:akin 260ms cubic-bezier(.22,1,.36,1)}.ak .new{animation:aklit 600ms cubic-bezier(.22,1,.36,1);transform-origin:50% 100%}.ak .ring{animation:akbr 10s ease-in-out infinite}}
+</style>
+</helmet>
+<div class="ak" style="width:390px;height:{{rootH}};box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden">
+
+<sc-if value="{{strip}}" hint-placeholder-val="{{ true }}">
+<div lang="en" style="height:44px;flex-shrink:0;background:#2b2230;color:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;box-sizing:border-box">
+<span style="font-weight:600;flex:1">Demo</span>
+<button class="demo" onClick="{{morning}}">Next morning</button>
+<button class="demo" onClick="{{away}}">Away 3 days</button>
+<button class="demo" onClick="{{jump}}">Go to Day 7</button>
+</div>
+</sc-if>
+
+<div ref="{{scr}}" style="flex:1;min-height:0;overflow-y:auto;zoom:{{zoom}}">
+
+<sc-if value="{{is.home}}" hint-placeholder-val="{{ true }}">
+<div class="scr">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span class="s" style="font-size:22px;font-weight:600;color:#67436c">Arokia</span>
+<button class="rnd" aria-label="இந்தத் திரையைக் கேளுங்கள்" style="width:44px;height:44px;border:1px solid #e8d9ce;background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+</div>
+<h1 style="font-size:27px">{{greet}}</h1>
+
+<sc-if value="{{ckQuiet}}" hint-placeholder-val="{{ true }}">
+<button class="opt" onClick="{{openCk}}" style="background:#f4e5d9;border-color:#f4e5d9;min-height:48px;justify-content:space-between"><span>{{ckLine}}</span><span aria-hidden="true" style="color:#67436c">›</span></button>
+</sc-if>
+<sc-if value="{{ckFeel}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{ckQ}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{feels}}" as="f" hint-placeholder-count="4"><button class="opt" onClick="{{f.pick}}" style="padding:10px 12px;font-size:16px"><span style="width:14px;height:14px;border-radius:7px;flex-shrink:0;background:{{f.c}}"></span>{{f.t}}</button></sc-for>
+</div>
+<button class="lnk" onClick="{{ckSkip}}" style="justify-content:center">சொல்ல விரும்பவில்லை</button>
+</div>
+</sc-if>
+<sc-if value="{{ckHim}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{himQ}}</h2>
+<div style="display:flex;gap:8px"><button class="seg" onClick="{{himDone}}">பரவாயில்லை</button><button class="seg" onClick="{{himDone}}">அப்படியே</button><button class="seg" onClick="{{himDone}}">கடினம்</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{h.begin}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<button class="lnk" onClick="{{goPlan}}" style="min-height:28px;font-size:15px;font-weight:600">{{dayTag}}</button>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{dayTitle}}</span>
+<span class="m" style="font-size:16px;line-height:1.5">{{planName}} · {{len}} நிமிடம்</span>
+<div role="img" aria-label="{{litLabel}}" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="20" height="24" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{l.c}}"/></svg></sc-for></div>
+<sc-if value="{{back}}" hint-placeholder-val="{{ false }}"><p>நீங்கள் விட்ட இடத்திலேயே காத்திருக்கிறது.</p></sc-if>
+<button class="btn" onClick="{{beginPlan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>தொடங்கு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.cont}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span style="font-size:15px;font-weight:600;color:#67436c">பாதியில் நிறுத்திய ஜெபம்</span>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{resTitle}}</span>
+<div style="height:6px;border-radius:3px;background:#e2c9b9;overflow:hidden"><div style="height:6px;background:#67436c;width:{{resPct}}"></div></div>
+<span class="m" style="font-size:16px;line-height:1.5">அடுத்து: {{resPart}}</span>
+<button class="btn" onClick="{{resume}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>தொடர்க</button>
+<button class="lnk" onClick="{{restart}}" style="justify-content:center;width:100%">முதலிலிருந்து தொடங்கு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.done}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#67436c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>இன்றைய ஜெபம் முடிந்தது</div>
+<sc-if value="{{planOn}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="{{litLabel}}" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{l.c}}"/></svg></sc-for></div>
+<p class="m">{{tomorrow}}</p>
+</sc-if>
+<button class="lnk" onClick="{{again}}">மீண்டும் ஜெபிக்க</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.single}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span style="font-size:15px;font-weight:600;color:#67436c">இன்றைய ஜெபம்</span>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{mainPrayer}}</span>
+<span class="m" style="font-size:16px">{{len}} நிமிடம்</span>
+<button class="btn" onClick="{{beginMain}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>தொடங்கு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.empty}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">உங்கள் மனதில் என்ன இருக்கிறது?</span>
+<p class="m">சொன்னால், அதற்கான வேத வசனத்தோடு ஒரு ஜெபம் தயாராகும்.</p>
+<a class="btn" href="Heart.dc.html">சொல்ல விரும்புகிறேன்</a>
+</div>
+</sc-if>
+
+<sc-if value="{{h.paused}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span class="s" style="font-size:21px;line-height:1.45;font-weight:600">{{planName}}</span>
+<p class="m">நிறுத்தி வைத்திருக்கிறீர்கள். {{day}}ஆம் நாள் காத்திருக்கிறது.</p>
+<button class="btn" onClick="{{unpause}}">மீண்டும் தொடர்க</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.week}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="gap:12px">
+<div role="img" aria-label="7 நாட்களும் நடந்தீர்கள்" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></sc-for></div>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">7 நாட்கள் ஆண்டவரோடு நடந்தீர்கள். அடுத்து என்ன?</span>
+<button class="btn2" onClick="{{w.plan}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">இன்னும் 7 நாட்கள் நடக்க</span><span class="m" style="font-size:15px">ஆண்டவரிடம் நெருங்கி வர</span></button>
+<button class="btn2" onClick="{{w.daily}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">நாள்தோறும் ஜெபிக்க</span><span class="m" style="font-size:15px">திட்டம் இல்லாமல், தினமும் ஒரு ஜெபம்</span></button>
+<button class="btn2" onClick="{{w.rest}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">இப்போது ஓய்வு</span><span class="m" style="font-size:15px">இன்றைய சங்கீதம் மட்டும் இருக்கும்</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ckBackQuiet}}" hint-placeholder-val="{{ false }}">
+<button class="opt" onClick="{{openCk}}" style="background:#f4e5d9;border-color:#f4e5d9;min-height:48px;justify-content:space-between"><span>{{ckLine}}</span><span aria-hidden="true" style="color:#67436c">›</span></button>
+</sc-if>
+<sc-if value="{{ckBackFeel}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{ckQ}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{feels}}" as="f" hint-placeholder-count="4"><button class="opt" onClick="{{f.pick}}" style="padding:10px 12px;font-size:16px"><span style="width:14px;height:14px;border-radius:7px;flex-shrink:0;background:{{f.c}}"></span>{{f.t}}</button></sc-for>
+</div>
+<button class="lnk" onClick="{{ckSkip}}" style="justify-content:center">சொல்ல விரும்பவில்லை</button>
+</div>
+</sc-if>
+<sc-if value="{{ckBackHim}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{himQ}}</h2>
+<div style="display:flex;gap:8px"><button class="seg" onClick="{{himDone}}">பரவாயில்லை</button><button class="seg" onClick="{{himDone}}">அப்படியே</button><button class="seg" onClick="{{himDone}}">கடினம்</button></div>
+</div>
+</sc-if>
+
+<div class="box" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="m" style="font-size:15px">இன்றைய சங்கீதம்</span><span class="s" style="font-size:19px;font-weight:600">சங்கீதம் {{psalm}}</span><span class="m" style="font-size:15px">{{psState}}</span></div>
+<button class="rnd" onClick="{{psPlay}}" aria-label="{{psAria}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{psIcon}}"/></svg></button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex-shrink:0">
+<button class="tile" onClick="{{lib.pray}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>ஜெபம்</button>
+<button class="tile" onClick="{{lib.listen}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>கேட்க</button>
+<button class="tile" onClick="{{lib.read}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>வாசிக்க</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:16px">என் ஜெபங்கள்</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{active}}" as="q" hint-placeholder-count="1"><button class="chip" onClick="{{goPrayers}}">{{q.t}}</button></sc-for><button class="chip" onClick="{{goAdd}}" style="color:#67436c;border-style:dashed;border-color:#a88bab">+ ஜெபம் சேர்</button></div>
+</div>
+<button class="lnk" onClick="{{goSos}}">உதவி இப்போது தேவையா? ›</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.start}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<div style="display:flex;justify-content:space-between"><button class="lnk" onClick="{{goHome}}">‹ பின் செல்</button><button class="lnk" onClick="{{goSos}}">உதவி</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;line-height:1.5;color:#a36041;font-weight:600">{{sesTag}}</span><h1>{{sesTitle}}</h1></div>
+<h2 style="font-size:16px">நேரம்</h2>
+<div style="display:flex;gap:10px"><sc-for list="{{lens}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<h2 style="font-size:16px">எப்படி</h2>
+<div style="display:flex;gap:10px"><sc-for list="{{modes}}" as="o" hint-placeholder-count="2"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<div class="box" style="padding:8px 16px"><sc-for list="{{partList}}" as="o" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:12px;min-height:46px;font-size:17px"><span style="width:30px;height:30px;border-radius:15px;background:#f4e5d9;color:#67436c;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0">{{o.n}}</span>{{o.t}}</div></sc-for></div>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{play}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>தொடங்கு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.play}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%">
+<div style="display:flex;align-items:center;justify-content:space-between"><button class="lnk" onClick="{{leave}}">‹ நிறுத்து</button><span class="m" style="font-size:16px">{{partN}} / {{partTot}} · {{partName}}</span><button class="lnk" onClick="{{goSos}}">உதவி</button></div>
+<div style="display:flex;gap:6px"><sc-for list="{{segs}}" as="o" hint-placeholder-count="5"><span style="flex:1;height:5px;border-radius:3px;background:{{o.c}}"></span></sc-for></div>
+<sc-if value="{{talk}}" hint-placeholder-val="{{ true }}">
+<div style="background:#f5dfcf;border-radius:20px;padding:22px;flex:1;min-height:0;overflow-y:auto;box-sizing:border-box"><p class="{{partCls}}" style="font-size:21px;line-height:1.75">{{partText}}</p><p style="font-weight:600;color:#67436c;margin-top:12px">{{partRef}}</p></div>
+</sc-if>
+<sc-if value="{{quiet}}" hint-placeholder-val="{{ false }}">
+<p class="s" style="font-size:23px;line-height:1.55;text-align:center">ஆண்டவரோடு அமைதியாக இருப்போம்.</p>
+<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><div class="ring" style="width:250px;height:250px;border-radius:125px;background:#f5dfcf;display:flex;align-items:center;justify-content:center"><div style="width:170px;height:170px;border-radius:85px;background:#f1e6f3;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:600;color:#67436c">{{quietT}}</div></div></div>
+<p class="m" style="text-align:center">மணி ஓசை கேட்டதும் ஜெபம் தொடரும். எதுவும் செய்ய வேண்டாம்.</p>
+</sc-if>
+<sc-if value="{{listen}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;justify-content:center;gap:28px;flex-shrink:0">
+<button class="rnd" onClick="{{prev}}" aria-label="முந்தைய பகுதி" style="width:56px;height:56px;border-radius:28px;background:#fff;border:1px solid #e8d9ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button onClick="{{toggle}}" aria-label="{{ppAria}}" style="width:80px;height:80px;border-radius:40px;border:none;background:#67436c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ppIcon}}"/></svg></button>
+<button class="rnd" onClick="{{next}}" aria-label="அடுத்த பகுதி" style="width:56px;height:56px;border-radius:28px;background:#fff;border:1px solid #e8d9ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</div>
+<div style="display:flex;justify-content:center;gap:10px;flex-shrink:0"><button class="chip" onClick="{{speed}}">{{spdT}}</button><button class="chip">தூக்க நேரம்</button></div>
+</sc-if>
+<sc-if value="{{reading}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;flex-shrink:0"><button class="btn2" onClick="{{toggle}}" style="width:auto">கேளுங்கள்</button><button class="btn" onClick="{{next}}" style="flex:1;width:auto">அடுத்தது</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.feel}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div style="display:flex;align-items:center;gap:10px;color:#67436c;font-size:17px;font-weight:600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>ஜெபம் முடிந்தது</div>
+<h1>இப்போது எப்படி உணர்கிறீர்கள்?</h1>
+<sc-for list="{{nows}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for>
+<sc-if value="{{hard}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px"><p style="font-size:17px">இன்று கடினமான நாள். நீங்கள் தனியாக இல்லை.</p><button class="lnk" onClick="{{goSos}}" style="font-weight:600">பேச ஒருவர் வேண்டுமா?</button></div></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{feelNext}}">தொடர்க</button>
+<button class="lnk" onClick="{{feelNext}}" style="justify-content:center;width:100%">இப்போது சொல்ல வேண்டாம்</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.name}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<h1>நீங்கள் யாருக்காக ஜெபிக்கிறீர்கள்?</h1>
+<p class="m">அவருடைய பெயரை எழுதினால், உங்கள் ஜெபப் பட்டியலில் காட்டுவோம். இது இந்த போனிலேயே இருக்கும்.</p>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">பெயர்
+<input value="{{name}}" onChange="{{setName}}" placeholder="எ.கா. ராஜன்" style="height:56px;border-radius:14px;border:1px solid #a88bab;padding:0 16px;font:inherit;font-weight:400;font-size:18px;color:#2b2230;background:#fff;box-sizing:border-box;width:100%"></label>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{nameSave}}">சேமி</button>
+<button class="lnk" onClick="{{nameSkip}}" style="justify-content:center;width:100%">தேவையில்லை</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.vow}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<h1>எங்கள் உறுதிமொழி</h1>
+<div class="card" style="gap:14px">
+<p class="s" style="font-size:19px;line-height:1.75">Arokia இயேசு அல்ல. அவரையே சுட்டிக்காட்டும் ஒரு கருவி மட்டுமே.</p>
+<p style="font-size:17px;line-height:1.7">உங்கள் ஜெபத்தைக் கேட்பவர் ஆண்டவர். இந்தச் செயலி அல்ல.</p>
+<p style="font-size:17px;line-height:1.7">இது உங்கள் திருச்சபைக்கோ, உங்களை நேசிப்பவர்களுக்கோ மாற்று அல்ல.</p>
+</div>
+<button class="btn2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>கேளுங்கள்</button>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{goHome}}">புரிந்தது</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.plan}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{goHome}}">‹ பின் செல்</button>
+<h1>{{planName}}</h1>
+<div class="box"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button class="row" onClick="{{d.go}}" style="background:{{d.bg}};cursor:{{d.cur}}"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true" style="flex-shrink:0"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{d.c}}"/></svg><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="m" style="font-size:15px">{{d.n}}ஆம் நாள்</span><span style="font-size:17px;line-height:1.4;font-weight:{{d.w}}">{{d.t}}</span></span><span style="font-size:15px;color:#67436c">{{d.a}}</span></button></sc-for></div>
+<p class="m">ஒரு நாள் தவறினாலும் எதுவும் இழக்க மாட்டீர்கள்.</p>
+<sc-if value="{{askStop}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><p>திட்டத்தை முடிக்கலாமா? நூலகத்தில் எப்போதும் மீண்டும் தொடங்கலாம்.</p><div style="display:flex;gap:10px"><button class="seg" onClick="{{stopYes}}">ஆம், முடி</button><button class="seg" onClick="{{stopNo}}">வேண்டாம்</button></div></div></sc-if>
+<div style="display:flex;gap:10px"><button class="seg" onClick="{{pause}}">நிறுத்தி வை</button><button class="seg" onClick="{{stopAsk}}">முடி</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.day7}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div role="img" aria-label="7 நாட்களும் நடந்தீர்கள்" style="display:flex;gap:8px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="30" height="35" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></sc-for></div>
+<h1>முதல் நாளோடு ஒப்பிட்டால், இப்போது எப்படி இருக்கிறது?</h1>
+<sc-for list="{{weeks}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for>
+<sc-if value="{{wkGood}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><p style="font-size:17px">ஆண்டவருக்கு நன்றி. இந்த ஜெபத்துக்குப் பதில் கிடைத்ததாகக் குறிக்கலாமா?</p><button class="btn2" onClick="{{wkAnswer}}">ஆம், பதில் கிடைத்தது</button></div></sc-if>
+<sc-if value="{{wkHard}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px"><p style="font-size:17px">இன்னும் பாரமாக இருக்கலாம். ஆண்டவர் உங்களை விட்டுப் போகவில்லை.</p><button class="lnk" onClick="{{goSos}}" style="font-weight:600">பேச ஒருவர் வேண்டுமா?</button></div></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{goHome}}">தொடர்க</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.lib}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<h1>நூலகம்</h1>
+<div style="display:flex;gap:8px"><sc-for list="{{tabs}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<sc-if value="{{libRead}}" hint-placeholder-val="{{ false }}"><button class="opt" onClick="{{goBible}}" style="background:#f5dfcf;border-color:#f5dfcf;min-height:72px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">வேதாகமம்</span><span class="m" style="font-size:15px">எந்தப் புத்தகத்தையும் அதிகாரத்தையும் திறக்க</span></span><span aria-hidden="true">›</span></button></sc-if>
+<sc-for list="{{shelves}}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"><h2>{{g.t}}</h2><div class="box"><sc-for list="{{g.items}}" as="i" hint-placeholder-count="2"><button class="row" onClick="{{i.go}}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;line-height:1.4">{{i.t}}</span><span class="m" style="font-size:15px;line-height:1.4">{{i.s}}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#67436c" aria-hidden="true" style="flex-shrink:0"><path d="{{i.ic}}"/></svg></button></sc-for></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{is.swap}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{lib.pray}}">‹ பின் செல்</button>
+<h1>{{swapName}}</h1>
+<p class="m">7 நாட்கள் · தினமும் 5 நிமிடம்</p>
+<div class="box" style="padding:6px 16px"><sc-for list="{{swapDays}}" as="d" hint-placeholder-count="7"><div style="display:flex;gap:12px;min-height:44px;align-items:center;font-size:16px;line-height:1.4"><span class="m" style="min-width:20px">{{d.n}}</span>{{d.t}}</div></sc-for></div>
+<sc-if value="{{swapWarn}}" hint-placeholder-val="{{ true }}"><p style="background:#f4e5d9;border-radius:14px;padding:14px">இதைத் தொடங்கினால், இப்போதைய திட்டம் முடியும்: {{planName}}.</p></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{swapGo}}">இந்தத் திட்டத்தைத் தொடங்கு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.bible}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{bibleBack}}">‹ பின் செல்</button>
+<sc-if value="{{b.books}}" hint-placeholder-val="{{ true }}"><h1>வேதாகமம்</h1><sc-for list="{{testaments}}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:8px"><h2>{{g.t}}</h2><div class="box"><sc-for list="{{g.items}}" as="i" hint-placeholder-count="5"><button class="row" onClick="{{i.go}}" style="min-height:54px;font-size:17px"><span style="flex:1">{{i.t}}</span><span class="m" style="font-size:15px">{{i.n}}</span></button></sc-for></div></div></sc-for><p class="m">மாதிரிக்காகச் சில புத்தகங்கள் மட்டும்.</p></sc-if>
+<sc-if value="{{b.chs}}" hint-placeholder-val="{{ false }}"><h1>{{book}}</h1><p class="m">அதிகாரத்தைத் தேர்ந்தெடுங்கள்</p><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><sc-for list="{{chs}}" as="i" hint-placeholder-count="20"><button class="seg" onClick="{{i.go}}" style="font-size:17px">{{i.n}}</button></sc-for></div></sc-if>
+<sc-if value="{{b.text}}" hint-placeholder-val="{{ false }}"><h1>{{book}} {{ch}}</h1><sc-if value="{{chAudio}}" hint-placeholder-val="{{ true }}"><button class="btn2" onClick="{{psPlay}}">{{psBtn}}</button></sc-if><sc-for list="{{verses}}" as="v" hint-placeholder-count="2"><p class="{{v.k}}" style="font-size:{{v.z}};line-height:1.75"><span style="font-size:15px;color:#a36041;font-weight:600">{{v.n}} </span>{{v.t}}</p></sc-for></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.add}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{addBack}}">‹ பின் செல்</button>
+<sc-if value="{{a.topic}}" hint-placeholder-val="{{ true }}"><h1>எதற்காக ஜெபிக்க விரும்புகிறீர்கள்?</h1><sc-for list="{{topics}}" as="o" hint-placeholder-count="6"><button class="opt" onClick="{{o.pick}}">{{o.t}}</button></sc-for><button class="opt" onClick="{{more}}" style="justify-content:center;border-style:dashed;border-color:#a88bab;color:#67436c">{{moreT}}</button></sc-if>
+<sc-if value="{{a.whom}}" hint-placeholder-val="{{ false }}"><h1>இந்த ஜெபம் யாருக்காக?</h1><sc-for list="{{whoms}}" as="o" hint-placeholder-count="3"><button class="opt" onClick="{{o.pick}}" style="min-height:64px">{{o.t}}</button></sc-for></sc-if>
+<sc-if value="{{a.ok}}" hint-placeholder-val="{{ false }}"><h1>உங்கள் ஜெபம் சேர்க்கப்பட்டது</h1><div class="card"><span class="s" style="font-size:21px;line-height:1.45;font-weight:600">{{newT}}</span><p class="m">இதற்காக ஒரு ஜெபம் தயார் · {{len}} நிமிடம்</p><button class="btn" onClick="{{prayNew}}">இப்போதே ஜெபிக்க</button></div><sc-if value="{{planOn}}" hint-placeholder-val="{{ true }}"><p class="m">உங்கள் 7 நாள் திட்டம் அப்படியே தொடரும்.</p></sc-if><div style="flex-grow:1"></div><button class="btn2" onClick="{{goHome}}">பிறகு</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.prayers}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{goHome}}">‹ முகப்பு</button>
+<h1>என் ஜெபங்கள்</h1>
+<sc-for list="{{active}}" as="q" hint-placeholder-count="1"><div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px"><span style="font-size:18px;font-weight:600;line-height:1.4">{{q.t}}</span><button class="btn2" onClick="{{q.pray}}">இதற்காக ஜெபிக்க</button><div style="display:flex;gap:10px"><button class="seg" onClick="{{q.ans}}">பதில் கிடைத்தது</button><button class="seg" onClick="{{q.rest}}">ஓய்வில் வை</button></div></div></sc-for>
+<sc-if value="{{noActive}}" hint-placeholder-val="{{ false }}"><p class="m">இப்போது பட்டியலில் ஜெபம் இல்லை.</p></sc-if>
+<button class="opt" onClick="{{goAdd}}" style="justify-content:center;border-style:dashed;border-color:#a88bab;color:#67436c">+ ஜெபம் சேர்</button>
+<sc-if value="{{hasAns}}" hint-placeholder-val="{{ false }}"><h2>பதில் கிடைத்தவை</h2><sc-for list="{{answered}}" as="q" hint-placeholder-count="1"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600;line-height:1.4">{{q.t}}</span><span class="m" style="font-size:15px">{{q.d}}</span></div></sc-for></sc-if>
+<sc-if value="{{hasRest}}" hint-placeholder-val="{{ false }}"><h2>ஓய்வில்</h2><sc-for list="{{resting}}" as="q" hint-placeholder-count="1"><div class="box" style="padding:8px 16px;display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:17px;line-height:1.4">{{q.t}}</span><button class="lnk" onClick="{{q.back}}">மீண்டும்</button></div></sc-for></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.thank}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div style="width:64px;height:64px;border-radius:32px;background:#f5dfcf;display:flex;align-items:center;justify-content:center"><svg class="new" width="34" height="40" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></div>
+<h1>இதற்காக ஆண்டவருக்கு நன்றி சொல்லலாமா?</h1>
+<p style="font-size:17px">{{thankT}}</p>
+<p class="m">“பதில் கிடைத்தவை” பட்டியலில் இன்றைய தேதியோடு சேர்த்துவிட்டோம்.</p>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{thankGo}}">நன்றி ஜெபம் · 2 நிமிடம்</button>
+<button class="btn2" onClick="{{thankLater}}">பிறகு</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.me}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<h1>என் பக்கம்</h1>
+<div class="box"><button class="row" onClick="{{goPrayers}}" style="font-size:17px"><span style="flex:1">என் ஜெபங்கள்</span><span class="m" style="font-size:15px">{{nActive}}</span></button><button class="row" style="font-size:17px"><span style="flex:1">சேமித்தவை</span><span class="m" style="font-size:15px">0</span></button></div>
+<h2>விருப்பங்கள்</h2>
+<div class="box" style="padding:4px 16px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px">
+<div style="padding-top:10px">மொழி</div>
+<div style="display:flex;gap:8px"><button class="seg sel">தமிழ்</button><a class="seg" lang="en" href="EnMe.dc.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">English</a></div>
+<div style="padding-top:4px">எழுத்து அளவு</div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{sizes}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px">சத்தமாகப் படி<button class="tg" aria-label="சத்தமாகப் படி" aria-pressed="{{t.aloud.p}}" onClick="{{t.aloud.go}}"><span class="trk" style="background:{{t.aloud.bg}};justify-content:{{t.aloud.j}}"><span class="knob"></span></span></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px"><span>நினைவூட்டல் · காலை 6:30</span><button class="tg" aria-label="நினைவூட்டல்" aria-pressed="{{t.rem.p}}" onClick="{{t.rem.go}}"><span class="trk" style="background:{{t.rem.bg}};justify-content:{{t.rem.j}}"><span class="knob"></span></span></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px"><span style="display:flex;flex-direction:column;gap:2px">அதிர்வு<span class="m" style="font-size:15px;line-height:1.5">தொடும்போதும் ஜெபம் முடியும்போதும் மெல்லிய அதிர்வு. தேவைப்பட்டால் இயக்குங்கள்.</span></span><button class="tg" aria-label="அதிர்வு" aria-pressed="{{t.vib.p}}" onClick="{{t.vib.go}}"><span class="trk" style="background:{{t.vib.bg}};justify-content:{{t.vib.j}}"><span class="knob"></span></span></button></div>
+</div>
+<div class="box"><button class="row" style="font-size:17px"><span style="flex:1">தனியுரிமை</span><span aria-hidden="true">›</span></button><button class="row" onClick="{{goVow}}" style="font-size:17px"><span style="flex:1">Arokia பற்றி, உறுதிமொழி</span><span aria-hidden="true">›</span></button><a class="row" href="Main.dc.html" style="font-size:17px;text-decoration:none"><span style="flex:1">மீண்டும் அமைக்க</span><span aria-hidden="true">›</span></a><button class="row" onClick="{{goSos}}" style="font-size:17px;color:#67436c;font-weight:600"><span style="flex:1">உதவி இப்போது</span><span aria-hidden="true">›</span></button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.sos}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<div style="display:flex;justify-content:flex-end"><button class="rnd" onClick="{{sosClose}}" aria-label="மூடு" style="background:#fff;border:1px solid #e8d9ce;color:#2b2230"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<h1 style="font-size:23px">இன்று மிகவும் பாரமாக இருந்தால், நீங்கள் தனியாகச் சுமக்க வேண்டியதில்லை.</h1>
+<div class="card" style="gap:6px"><p class="s" style="font-size:18px;color:#67436c">“மரண நிழலின் பள்ளத்தாக்கின் வழியே நான் நடந்தாலும் நான் ஒரு தீமைக்கும் பயப்படமாட்டேன்…”</p><span style="font-size:15px;font-weight:600;color:#67436c">சங்கீதம் 23:4</span></div>
+<a class="opt" href="tel:14416" style="text-decoration:none"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">டெலி-மனஸ் அழைக்க · 14416</span><span class="m" style="font-size:15px">இலவசம் · 24 மணி நேரமும் · 1-800-891-4416</span></span></a>
+<a class="opt" href="tel:112" style="text-decoration:none"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">இப்போது ஆபத்தில் இருந்தால், 112</span><span class="m" style="font-size:15px">அவசர உதவி</span></span></a>
+<button class="opt"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">நம்பிக்கையான ஒருவருக்குச் செய்தி</span><span class="m" style="font-size:15px">“எனக்கு இன்று கடினமாக இருக்கிறது. என்னை அழைக்க முடியுமா?”</span></span></button>
+<button class="opt"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">1 நிமிட மூச்சு ஜெபம்</span><span class="m" style="font-size:15px">மெதுவாக, ஆண்டவரோடு</span></span></button>
+<p class="m" style="font-size:15px">Arokia மருத்துவ உதவிக்கு மாற்று அல்ல.</p>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{nav}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;height:68px;flex-shrink:0;border-top:1px solid #e8d9ce;background:#fff9f4">
+<button class="{{n.home}}" onClick="{{goHome}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>முகப்பு</button>
+<button class="{{n.lib}}" onClick="{{goLib}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l4.5 15"/></svg>நூலகம்</button>
+<button class="{{n.me}}" onClick="{{goMe}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>என் பக்கம்</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"done","options":["done","day2","cont","back","single","empty","name","vow","plan","day7","week","lib","bible","add","prayers","me"]},"demo":{"editor":"boolean","default":true},"$preview":{"width":390,"height":1024}}'>
+const PLANS = {
+  body: { t: 'உடல் பலவீனமாக இருக்கும்போது', d: ['நேசிக்கும் ஒருவருக்காக','பயத்தின் நடுவில் நம்பிக்கை','காத்திருக்கும்போது பலம்','நாளையை ஆண்டவரிடம் விடுவோம்','மருத்துவர்களுக்காக ஜெபம்','நீங்கள் தனியாக இல்லை','நன்றியோடு நிறைவு'] },
+  anx: { t: 'கவலைப்படாதிருங்கள்', d: ['கவலையைச் சொல்லுங்கள்','இன்றைக்கு மட்டும்','மூச்சு விடுங்கள்','ஆண்டவர் அறிந்திருக்கிறார்','தூங்கும் முன்','ஒரு சிறு அடி','அமைதி'] },
+  near: { t: 'ஆண்டவரிடம் நெருங்கி வர', d: ['அவர் அருகில் இருக்கிறார்','அமைதியில் தேடுவோம்','அவருடைய குரல்','மன்னிப்பு','அன்பில் நிலைத்திருக்க','மற்றவர்களுக்காக','நன்றி'] }
+};
+const V = [
+  ['“இறைவன் நமக்கு புகலிடமும் பெலனுமாய் இருக்கிறார், ஆபத்துக் காலத்தில் நம்மோடிருந்து உதவுகிறவர் அவரே.”','சங்கீதம் 46:1'],
+  ['“மரண நிழலின் பள்ளத்தாக்கின் வழியே நான் நடந்தாலும் நான் ஒரு தீமைக்கும் பயப்படமாட்டேன்…”','சங்கீதம் 23:4'],
+  ['“நீங்கள் அமைதியாய் இருந்து நானே இறைவன் என்று அறிந்துகொள்ளுங்கள்…”','சங்கீதம் 46:10'],
+  ['“நாளைக்கு என்ன நடக்கும் என்று கவலைப்பட வேண்டாம்…”','மத்தேயு 6:34'],
+  ['“யெகோவா என் மேய்ப்பராயிருக்கிறார், எனக்கு ஒரு குறையும் ஏற்படாது.”','சங்கீதம் 23:1']
+];
+const VD = [0, 1, 2, 3, 0, 1, 4];
+const PN = { verse: 'வசனம்', whole: 'முழு வேதப் பகுதி', reflect: 'சிந்தனை', prayer: 'ஜெபம்', silence: 'அமைதி', bless: 'ஆசீர்வாதம்' };
+const PT = {
+  whole: 'இன்றைய வேதப் பகுதி முழுவதும் இங்கே வாசிக்கப்படும்.',
+  reflect: 'இன்று நீங்கள் ஒரு பெரிய பாரத்தைச் சுமந்துகொண்டிருக்கலாம். இருண்ட பள்ளத்தாக்கு உடனே மறைந்துவிடும் என்று தாவீது சொல்லவில்லை. அந்தப் பள்ளத்தாக்கிலும் ஆண்டவர் தன்னோடு இருக்கிறார் என்றுதான் அவர் சொன்னார். அதே நம்பிக்கை இன்று உங்களுக்கும் உரியது.',
+  prayer: 'ஆண்டவரே, நான் நேசிக்கும் ஒருவருக்காக இன்று உம்மிடம் வருகிறேன். அவருக்குப் பலம் தாரும். மருத்துவர்களுக்கு ஞானத்தைக் கொடும். அவருடைய பயத்தை நீக்கி, உம்முடைய சமாதானத்தால் அவரை நிரப்பும். நான் காத்திருக்கும்போது, என் இதயத்தையும் தாங்கிக்கொள்ளும். ஆமென்.',
+  self: 'ஆண்டவரே, இன்று என் மனதில் இருப்பதை உம்மிடம் கொண்டுவருகிறேன். என்னைத் தாங்கிக்கொள்ளும். எனக்கு வழி காட்டும். உம்முடைய சமாதானத்தால் என்னை நிரப்பும். இயேசுவின் நாமத்தில் ஜெபிக்கிறேன். ஆமென்.',
+  thanks: 'ஆண்டவரே, உமக்கு நன்றி. நீர் எங்களோடு நடந்தீர். எங்கள் ஜெபத்தைக் கேட்டீர். இந்த மகிழ்ச்சியை உம்மிடமே கொண்டுவருகிறோம். இயேசுவின் நாமத்தில் ஜெபிக்கிறோம். ஆமென்.',
+  bless: 'ஆண்டவர் இன்று உங்களைக் காத்து, உங்களுக்குச் சமாதானம் தருவாராக.'
+};
+const TOP = ['உடல்நலம், வலி','மன அழுத்தம், கவலை','குடும்பம்','திருமணம்','நன்றி','மனம் சோர்வாக இருக்கிறது','வேலை, படிப்பு','பாதுகாப்பு','வழிநடத்துதல்','மன்னிப்பு','துக்கம்','தனிமை','பணம்','ஆண்டவரிடம் நெருங்கி வர'];
+const ASK = [0, 1, 2, 3, 6, 7, 10, 12];
+const OT = [['ஆதியாகமம்', 50], ['சங்கீதம்', 150], ['நீதிமொழிகள்', 31], ['ஏசாயா', 66]];
+const NT = [['மத்தேயு', 28], ['மாற்கு', 16], ['லூக்கா', 24], ['யோவான்', 21], ['ரோமர்', 16]];
+const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', CHEV = 'M9 5.5 10.5 4l8 8-8 8L9 18.5l6.5-6.5z';
+const partsOf = (len) => len === 2 ? ['verse', 'prayer', 'bless'] : len === 10 ? ['verse', 'whole', 'reflect', 'prayer', 'silence', 'bless'] : ['verse', 'reflect', 'prayer', 'silence', 'bless'];
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.el = null;
+    this.setEl = (e) => { this.el = e; };
+    const st = (p && p.start) || 'done';
+    const base = {
+      screen: 'home', plan: 'body', planSt: 'on', lit: 1, done: true, count: 1, week: false, back: false, fresh: 0,
+      ck: 'quiet', feel: null, res: null, ses: null, part: 0, len: 5, mode: 'listen', playing: true, spd: 1, now: null, wk: null,
+      name: '', named: false, singleDone: false, ps: false, tab: 'pray', key: null, more: false, addStep: 'topic', topic: 0, newId: null, thankId: null, thankBack: 'prayers',
+      bStep: 'books', book: 'சங்கீதம்', chN: 150, ch: 23, askStop: false, swap: 'anx', size: 1, aloud: false, rem: true, vib: false, sosFrom: 'home',
+      prayers: [{ id: 1, topic: 0, who: 'loved', st: 'active' }]
+    };
+    const planSes = (n) => ({ kind: 'plan', day: n });
+    const set = {
+      done: {}, day2: { done: false }, cont: { done: false, res: { ses: planSes(2), part: 2 } },
+      back: { done: false, lit: 2, count: 2, back: true, ck: 'feel' }, single: { planSt: 'none', done: false },
+      empty: { planSt: 'none', done: false, prayers: [], count: 0 }, name: { screen: 'name', count: 2, lit: 2 }, vow: { screen: 'vow', count: 2, lit: 2 },
+      plan: { screen: 'plan', done: false, lit: 2, count: 2 }, day7: { screen: 'day7', lit: 7, count: 7, wk: 'better' }, week: { lit: 7, done: false, week: true, count: 7 },
+      lib: { screen: 'lib', done: false }, bible: { screen: 'bible', bStep: 'text', done: false }, add: { screen: 'add', done: false },
+      prayers: { screen: 'prayers', done: false, name: 'ராஜன்', named: true, prayers: [{ id: 1, topic: 0, who: 'loved', st: 'active' }, { id: 2, topic: 6, who: 'me', st: 'active' }, { id: 3, topic: 3, who: 'us', st: 'answered' }] },
+      me: { screen: 'me', done: false }
+    }[st] || {};
+    this.state = Object.assign(base, set);
+    this.state.pd = 22 + Math.max(this.state.lit, 1) + (this.state.done || !this.state.lit ? 0 : 1);
+  }
+  componentDidUpdate(_, prev) {
+    const s = this.state;
+    if (prev && this.el && (prev.screen !== s.screen || prev.bStep !== s.bStep || prev.addStep !== s.addStep || prev.tab !== s.tab)) this.el.scrollTop = 0;
+  }
+  label(q) {
+    const t = TOP[q.topic];
+    if (q.who === 'loved') return (this.state.name ? this.state.name : 'நேசிக்கும் ஒருவர்') + ' · ' + t;
+    if (q.who === 'us') return 'எங்கள் குடும்பம் · ' + t;
+    return t;
+  }
+  open(ses) { this.setState({ ses, screen: 'start', part: 0, playing: true }); }
+  finish() {
+    const s = this.state, k = s.ses.kind, today = s.lit + 1;
+    const u = { count: s.count + 1, res: null, now: null, playing: true, back: false, screen: 'feel', fresh: 0 };
+    if (k === 'plan' && !s.done && s.ses.day === today) { u.lit = today; u.done = true; u.fresh = today; if (today === 7) { u.screen = 'day7'; u.wk = null; } }
+    if (k === 'main') u.singleDone = true;
+    this.setState(u);
+  }
+  dayTurn(extra) {
+    const s = this.state, w = s.planSt === 'on' && s.lit === 7;
+    this.setState(Object.assign({ screen: 'home', pd: s.pd + 1, done: false, singleDone: false, res: null, week: w || s.week, ck: 'quiet', feel: null, back: false, ps: false, fresh: 0 }, extra));
+  }
+  renderVals() {
+    const s = this.state, S = (o) => () => this.setState(o), go = (x, o) => S(Object.assign({ screen: x }, o));
+    const P = PLANS[s.plan], day = Math.min(s.done ? s.lit : s.lit + 1, 7), is = {};
+    ['home','start','play','feel','name','vow','plan','day7','lib','swap','bible','add','prayers','thank','me','sos'].forEach((x) => { is[x] = s.screen === x; });
+    const strip = this.props.demo !== false && this.props.demo !== 'false';
+    const act = s.prayers.filter((q) => q.st === 'active'), h = {};
+    const on = s.planSt === 'on' && !s.week;
+    h.week = s.week; h.cont = !s.week && !!s.res; h.paused = !s.week && !s.res && s.planSt === 'paused';
+    h.done = !s.week && !s.res && ((on && s.done) || (s.planSt === 'none' && s.singleDone));
+    h.begin = on && !s.done && !s.res;
+    h.single = !s.week && !s.res && s.planSt === 'none' && !s.singleDone && act.length > 0;
+    h.empty = !s.week && !s.res && s.planSt === 'none' && !s.singleDone && !act.length;
+    const lamps = [1,2,3,4,5,6,7].map((n) => ({ c: n <= s.lit ? '#b66b49' : '#dccbc0', k: n === s.fresh ? 'new' : '' }));
+    const ses = s.ses || { kind: 'plan', day: 2 }, parts = partsOf(ses.kind === 'thanks' ? 2 : s.len), pk = parts[Math.min(s.part, parts.length - 1)];
+    const sesTitle = ses.kind === 'plan' ? P.d[ses.day - 1] : ses.t;
+    const vv = V[ses.kind === 'plan' ? VD[ses.day - 1] : ses.kind === 'thanks' ? 4 : 0];
+    const text = pk === 'verse' ? vv[0] : pk === 'prayer' ? (ses.kind === 'thanks' ? PT.thanks : ses.kind === 'plan' && s.plan === 'body' || ses.who === 'loved' ? PT.prayer : PT.self) : PT[pk] || '';
+    const pick = (xs, cur, set, cls) => xs.map((x) => ({ t: x[1], k: (cls || 'seg') + (cur === x[0] ? ' sel' : ''), pick: () => set(x[0]) }));
+    const feels = [['பாரமாக','#6f7f95',42],['கலக்கமாக','#d07a5a',46],['அமைதியாக','#3f8f86',131],['நன்றியோடு','#c9a13b',103]];
+    const psalm = s.feel == null ? s.pd : feels[s.feel][2];
+    const tg = (k) => ({ p: s[k] ? 'true' : 'false', bg: s[k] ? '#67436c' : '#8f8393', j: s[k] ? 'flex-end' : 'flex-start', go: S({ [k]: !s[k] }) });
+    const single = (t, who) => () => this.open({ kind: 'single', t, who });
+    const track = (t, sub) => ({ t, s: s.key === t ? 'ஒலிக்கிறது' : sub, ic: s.key === t ? PAUSE : PLAY, go: S({ key: s.key === t ? null : t }) });
+    const read = (t, sub, ch) => ({ t, s: sub, ic: CHEV, go: go('bible', { bStep: 'text', book: 'சங்கீதம்', chN: 150, ch, bFrom: 'lib' }) });
+    const planRow = (k) => ({ t: PLANS[k].t, s: s.plan === k && s.planSt === 'on' ? 'இப்போது நடக்கிறீர்கள்' : '7 நாட்கள்', ic: CHEV, go: s.plan === k && s.planSt === 'on' && !s.week ? go('plan') : go('swap', { swap: k }) });
+    const shelves = {
+      pray: [
+        { t: 'உங்கள் ஜெபங்களுக்கு', items: act.length ? act.map((q) => ({ t: this.label(q), s: '5 நிமிடம்', ic: PLAY, go: single(this.label(q), q.who) })) : [{ t: 'இன்றைக்கான ஜெபம்', s: '5 நிமிடம்', ic: PLAY, go: single('இன்றைக்கான ஜெபம்', 'me') }] },
+        { t: 'திட்டங்கள்', items: ['body', 'anx', 'near'].map(planRow) },
+        { t: 'நன்றி', items: [{ t: 'நன்றி ஜெபம்', s: '2 நிமிடம்', ic: PLAY, go: () => this.open({ kind: 'thanks', t: 'நன்றி ஜெபம்' }) }] }
+      ],
+      listen: [
+        { t: 'இன்றைய சங்கீதம்', items: [track('சங்கீதம் ' + psalm, '3 நிமிடம்')] },
+        { t: 'கடினமான நாட்களுக்கு', items: [track('சங்கீதம் 42', '3 நிமிடம்'), track('சங்கீதம் 46', '2 நிமிடம்')] },
+        { t: 'இயேசுவின் வார்த்தைகள்', items: [track('கவலைப்பட வேண்டாம்', 'மத்தேயு 6'), track('நல்ல மேய்ப்பர்', 'யோவான் 10')] },
+        { t: 'இரவுக்கு', items: [track('சங்கீதம் 4', '2 நிமிடம்'), track('சங்கீதம் 121', '2 நிமிடம்')] }
+      ],
+      read: [
+        { t: 'கடினமான நாட்களுக்கு', items: [read('சங்கீதம் 23', 'ஆண்டவர் என் மேய்ப்பர்', 23), read('சங்கீதம் 46', 'அடைக்கலமும் பலமும்', 46)] },
+        { t: 'இரவுக்கு', items: [read('சங்கீதம் 4', 'நிம்மதியாகத் தூங்க', 4), read('சங்கீதம் 121', 'உதவி வரும் இடம்', 121)] }
+      ]
+    };
+    const known = s.book === 'சங்கீதம்' && (s.ch === 23 || s.ch === 46);
+    const ph = 'மற்ற வசனங்கள் இங்கே வரும் (OCV வேதாகம உரை).';
+    const verses = !known ? [{ n: '', t: ph, k: 'm', z: '16px' }] : (s.ch === 23 ? [['1', V[4][0]], ['4', V[1][0]]] : [['1', V[0][0]], ['10', V[2][0]]]).map((v) => ({ n: v[0], t: v[1].replace(/[“”]/g, ''), k: 's', z: '20px' })).concat([{ n: '', t: ph, k: 'm', z: '16px' }]);
+    const books = (xs) => xs.map((b) => ({ t: b[0], n: b[1], go: S({ bStep: 'chs', book: b[0], chN: b[1], bFrom: null }) }));
+    const addIt = (topic, who) => { const id = Date.now(); this.setState({ prayers: s.prayers.concat([{ id, topic, who, st: 'active' }]), newId: id, addStep: 'ok' }); };
+    const nq = s.prayers.find((q) => q.id === s.newId), tq = s.prayers.find((q) => q.id === s.thankId), upd = (id, st) => s.prayers.map((q) => q.id === id ? Object.assign({}, q, { st, today: st === 'answered' }) : q);
+    const answer = (id, from) => S({ prayers: upd(id, 'answered'), thankId: id, thankBack: from, screen: 'thank' });
+    const rs = s.res, rparts = partsOf(rs && rs.ses.kind === 'thanks' ? 2 : s.len);
+    const startPlan = (k, extra) => S(Object.assign({ plan: k, planSt: 'on', lit: 0, done: false, week: false, res: null, screen: 'home', fresh: 0 }, extra));
+    const mainQ = act[0], PN2 = (k) => PN[k];
+    return {
+      rootH: strip ? '1024px' : '980px', strip, scr: this.setEl, zoom: [1, 1.1, 1.2][s.size - 1] || 1, is, h, day, lamps,
+      nav: ['home', 'lib', 'me', 'prayers', 'plan'].indexOf(s.screen) > -1,
+      n: { home: 'nav' + (['home', 'plan'].indexOf(s.screen) > -1 ? ' on' : ''), lib: 'nav' + (is.lib ? ' on' : ''), me: 'nav' + (is.me || is.prayers ? ' on' : '') },
+      morning: () => this.dayTurn(), away: () => this.dayTurn({ back: true, ck: 'feel' }),
+      jump: () => this.setState({ screen: 'home', planSt: 'on', lit: 6, done: false, week: false, res: null, count: Math.max(s.count, 6), back: false, ck: 'quiet', fresh: 0 }),
+      goHome: go('home', { askStop: false }), goLib: go('lib'), goMe: go('me'), goPlan: go('plan'), goPrayers: go('prayers'), goVow: go('vow'), goBible: go('bible', { bStep: 'books', bFrom: null }), goAdd: go('add', { addStep: 'topic', more: false }),
+      goSos: go('sos', { sosFrom: s.screen }), sosClose: go(s.sosFrom),
+      greet: s.back ? 'மீண்டும் வரவேற்கிறோம்.' : 'காலை வணக்கம்.', back: s.back,
+      ckQuiet: !s.back && s.ck === 'quiet', ckFeel: !s.back && s.ck === 'feel', ckHim: !s.back && s.ck === 'him', ckBackQuiet: s.back && s.ck === 'quiet', ckBackFeel: s.back && s.ck === 'feel', ckBackHim: s.back && s.ck === 'him', openCk: S({ ck: 'feel' }), ckSkip: S({ ck: 'quiet' }),
+      ckQ: s.back ? 'இந்த நாட்களில் எப்படி இருந்தீர்கள்?' : 'இன்று எப்படி இருக்கிறீர்கள்?',
+      ckLine: s.feel == null ? 'இன்று எப்படி இருக்கிறீர்கள்?' : 'இன்று: ' + feels[s.feel][0] + ' · சங்கீதம் ' + feels[s.feel][2],
+      feels: feels.map((f, i) => ({ t: f[0], c: f[1], pick: S({ feel: i, ck: s.back && act.some((q) => q.who === 'loved') ? 'him' : 'quiet' }) })),
+      himQ: (s.name || 'அவர்') + ' இன்று எப்படி இருக்கிறார்?', himDone: S({ ck: 'quiet' }),
+      planOn: s.planSt === 'on' && !s.week, dayTag: '7 நாட்களில் ' + day + 'ஆம் நாள் ›', planName: P.t, dayTitle: P.d[day - 1], len: s.len, litLabel: '7 நாட்களில் ' + s.lit + ' நாள் நடந்தீர்கள்',
+      tomorrow: s.lit < 7 ? 'நாளை: ' + P.d[s.lit] : '7 நாட்களும் நிறைவடைந்தன.',
+      beginPlan: () => this.open({ kind: 'plan', day: s.lit + 1 }),
+      again: () => this.open(s.planSt === 'on' ? { kind: 'plan', day: s.lit } : { kind: 'main', t: mainQ ? this.label(mainQ) : 'இன்றைக்கான ஜெபம்', who: mainQ && mainQ.who }),
+      mainPrayer: mainQ ? this.label(mainQ) : '', beginMain: () => this.open({ kind: 'main', t: this.label(mainQ), who: mainQ.who }),
+      resTitle: rs ? (rs.ses.kind === 'plan' ? P.d[rs.ses.day - 1] : rs.ses.t) : '', resPart: rs ? PN[rparts[Math.min(rs.part, rparts.length - 1)]] : '', resPct: rs ? Math.round(rs.part / rparts.length * 100) + '%' : '0%',
+      resume: () => this.setState({ ses: rs.ses, part: rs.part, screen: 'play', playing: true, res: null }), restart: () => { this.setState({ res: null }); this.open(rs.ses); },
+      unpause: S({ planSt: 'on' }),
+      w: { plan: startPlan('near'), daily: S({ week: false, planSt: 'none', singleDone: false }), rest: S({ week: false, planSt: 'none', singleDone: false, prayers: s.prayers.map((q) => q.st === 'active' ? Object.assign({}, q, { st: 'rest' }) : q) }) },
+      psalm, psPlay: S({ ps: !s.ps }), psState: s.ps ? 'ஒலிக்கிறது' : 'கேட்க · 3 நிமிடம்', psIcon: s.ps ? PAUSE : PLAY, psAria: s.ps ? 'நிறுத்து' : 'சங்கீதம் கேளுங்கள்', psBtn: s.ps ? 'நிறுத்து' : 'இந்த அதிகாரத்தைக் கேளுங்கள்',
+      lib: { pray: go('lib', { tab: 'pray' }), listen: go('lib', { tab: 'listen' }), read: go('lib', { tab: 'read' }) },
+      tabs: pick([['pray', 'ஜெபம்'], ['listen', 'கேட்க'], ['read', 'வாசிக்க']], s.tab, (x) => this.setState({ tab: x })), libRead: s.tab === 'read', shelves: shelves[s.tab],
+      active: act.map((q) => ({ t: this.label(q), pray: single(this.label(q), q.who), ans: answer(q.id, 'prayers'), rest: S({ prayers: upd(q.id, 'rest') }) })), noActive: !act.length, nActive: act.length,
+      answered: s.prayers.filter((q) => q.st === 'answered').map((q) => ({ t: this.label(q), d: q.today ? 'பதில் கிடைத்தது: இன்று' : 'பதில் கிடைத்தது: நவம்பர் 28' })), hasAns: s.prayers.some((q) => q.st === 'answered'),
+      resting: s.prayers.filter((q) => q.st === 'rest').map((q) => ({ t: this.label(q), back: S({ prayers: upd(q.id, 'active') }) })), hasRest: s.prayers.some((q) => q.st === 'rest'),
+      thankT: tq ? this.label(tq) : '', thankGo: () => this.open({ kind: 'thanks', t: 'நன்றி ஜெபம்' }), thankLater: go(s.thankBack),
+      sesTag: ses.kind === 'plan' ? P.t + ' · ' + ses.day + 'ஆம் நாள்' : 'தனி ஜெபம்', sesTitle,
+      lens: ses.kind === 'thanks' ? pick([[2, '2 நிமி.']], 2, () => {}) : pick([[2, '2 நிமி.'], [5, '5 நிமி.'], [10, '10 நிமி.']], s.len, (x) => this.setState({ len: x })),
+      modes: pick([['listen', 'கேட்க'], ['read', 'வாசிக்க']], s.mode, (x) => this.setState({ mode: x })),
+      partList: parts.map((k, i) => ({ n: i + 1, t: PN2(k) + (k === 'silence' ? (s.len === 10 ? ' · 3 நிமிடம்' : ' · 1 நிமிடம்') : '') })),
+      play: go('play', { part: 0, playing: true }), partN: s.part + 1, partTot: parts.length, partName: PN[pk], segs: parts.map((_, i) => ({ c: i < s.part ? '#67436c' : i === s.part ? '#b66b49' : '#e4d6dc' })),
+      talk: pk !== 'silence', quiet: pk === 'silence', quietT: s.len === 10 ? '3:00' : '1:00', partText: text, partCls: pk === 'verse' ? 's' : '', partRef: pk === 'verse' ? vv[1] : '',
+      listen: s.mode === 'listen', reading: s.mode === 'read', toggle: S({ playing: !s.playing }), ppIcon: s.playing ? PAUSE : PLAY, ppAria: s.playing ? 'நிறுத்து' : 'இயக்கு', spdT: 'வேகம் ' + s.spd + '×', speed: S({ spd: s.spd === 1 ? 1.25 : s.spd === 1.25 ? 0.8 : 1 }),
+      prev: () => s.part ? this.setState({ part: s.part - 1 }) : this.setState({ screen: 'start' }), next: () => s.part + 1 < parts.length ? this.setState({ part: s.part + 1 }) : this.finish(),
+      leave: () => this.setState({ screen: 'home', res: s.part > 0 && (ses.kind !== 'plan' || !s.done) ? { ses, part: s.part } : null }),
+      nows: pick([['b', 'கொஞ்சம் நன்றாக இருக்கிறது'], ['s', 'அப்படியே இருக்கிறது'], ['h', 'இன்னும் கடினமாக இருக்கிறது']], s.now, (x) => this.setState({ now: x }), 'opt'), hard: s.now === 'h',
+      feelNext: () => this.setState({ screen: s.count === 2 ? (s.prayers.some((q) => q.who === 'loved') && !s.named ? 'name' : 'vow') : 'home' }),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }), nameSave: go('vow', { named: true }), nameSkip: go('vow', { named: true, name: '' }),
+      days: P.d.map((t, i) => { const n = i + 1, past = n <= s.lit, tod = !s.done && n === s.lit + 1; return { n, t, c: past ? '#b66b49' : '#dccbc0', bg: tod ? '#f1e6f3' : 'transparent', w: tod ? 600 : 400, cur: past || tod ? 'pointer' : 'default', a: tod ? 'இன்று ›' : past ? 'மீண்டும் ›' : '', go: () => { if (past || tod) this.open({ kind: 'plan', day: n }); } }; }),
+      askStop: s.askStop, stopAsk: S({ askStop: true }), stopNo: S({ askStop: false }), stopYes: go('home', { askStop: false, planSt: 'none', res: null, singleDone: s.done }), pause: go('home', { planSt: 'paused', res: null }),
+      weeks: pick([['better', 'நன்றாக இருக்கிறது'], ['same', 'அப்படியே இருக்கிறது'], ['harder', 'இன்னும் கடினமாக இருக்கிறது']], s.wk, (x) => this.setState({ wk: x }), 'opt'), wkGood: s.wk === 'better' && act.length > 0, wkHard: s.wk === 'harder', wkAnswer: act.length ? answer(act[0].id, 'home') : S({}),
+      swapName: PLANS[s.swap].t, swapDays: PLANS[s.swap].d.map((t, i) => ({ n: i + 1, t })), swapWarn: s.planSt !== 'none' && !s.week && s.plan !== s.swap, swapGo: startPlan(s.swap),
+      b: { books: s.bStep === 'books', chs: s.bStep === 'chs', text: s.bStep === 'text' }, testaments: [{ t: 'பழைய ஏற்பாடு', items: books(OT) }, { t: 'புதிய ஏற்பாடு', items: books(NT) }], book: s.book, ch: s.ch,
+      chs: Array.from({ length: s.chN }, (_, i) => ({ n: i + 1, go: S({ ch: i + 1, bStep: 'text' }) })), verses, chAudio: known,
+      bibleBack: () => s.bStep === 'text' && s.bFrom !== 'lib' ? this.setState({ bStep: 'chs' }) : s.bStep === 'chs' ? this.setState({ bStep: 'books' }) : this.setState({ screen: 'lib', tab: 'read' }),
+      a: { topic: s.addStep === 'topic', whom: s.addStep === 'whom', ok: s.addStep === 'ok' }, addBack: () => s.addStep === 'whom' ? this.setState({ addStep: 'topic' }) : this.setState({ screen: 'home' }),
+      topics: TOP.slice(0, s.more ? 14 : 6).map((t, i) => ({ t, pick: () => ASK.indexOf(i) > -1 ? this.setState({ topic: i, addStep: 'whom' }) : addIt(i, 'me') })), more: S({ more: !s.more }), moreT: s.more ? 'குறைவாகக் காட்டு' : 'மேலும் தலைப்புகள்',
+      whoms: [['me', 'எனக்காக'], ['loved', 'நான் நேசிக்கும் ஒருவருக்காக'], ['us', 'எங்கள் குடும்பத்துக்காக']].map((x) => ({ t: x[1], pick: () => addIt(s.topic, x[0]) })),
+      newT: nq ? this.label(nq) : '', prayNew: () => nq && this.open({ kind: 'single', t: this.label(nq), who: nq.who }),
+      sizes: pick([[1, 'இயல்பு'], [2, 'பெரியது'], [3, 'மிகப் பெரியது']], s.size, (x) => this.setState({ size: x }), 'opt'), t: { aloud: tg('aloud'), rem: tg('rem'), vib: tg('vib') }
+    };
+  }
+}
+</script>
+</body>
+</html>

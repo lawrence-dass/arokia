@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Feeling</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.top{font-size:16px;color:#67436c;text-decoration:none;padding:10px 0}
+.tile{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:10px;min-height:104px;padding:16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:16px;background:#fff;font:inherit;font-size:18px;line-height:1.4;color:#2b2230;text-align:left;cursor:pointer}
+.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c}
+.dot{width:16px;height:16px;border-radius:8px}
+.seg{flex:1;height:5px;border-radius:3px;background:#e4d6dc}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:16px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a class="top" href="EnForWhom.dc.html">‹ Back</a>
+<span style="font-size:16px;color:#5f5462">3 / 6</span>
+<a class="top" href="EnMode.dc.html">Skip</a>
+</div>
+<div style="display:flex;gap:6px"><span class="seg" style="background:#67436c"></span><span class="seg" style="background:#67436c"></span><span class="seg" style="background:#67436c"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+<h1 class="s" style="margin:0;font-size:26px;line-height:1.45;font-weight:600">How are you feeling right now?</h1>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5f5462">We’ll begin with a Psalm that fits.</p>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<button class="{{c.heavy}}" onClick="{{p.heavy}}"><span class="dot" style="background:#6f7f95"></span>Heavy</button>
+<button class="{{c.afraid}}" onClick="{{p.afraid}}"><span class="dot" style="background:#d07a5a"></span>Afraid, unsettled</button>
+<button class="{{c.calm}}" onClick="{{p.calm}}"><span class="dot" style="background:#3f8f86"></span>At peace</button>
+<button class="{{c.glad}}" onClick="{{p.glad}}"><span class="dot" style="background:#c9a13b"></span>Thankful, joyful</button>
+</div>
+<button class="{{c.skip}}" onClick="{{p.skip}}" style="min-height:56px;justify-content:center;align-items:center">I’d rather not say</button>
+<div style="flex-grow:1"></div>
+<a class="btn" href="EnMode.dc.html">Continue</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'afraid' }; }
+  renderVals() {
+    const c = {}, p = {};
+    ['heavy','afraid','calm','glad','skip'].forEach((id) => { c[id] = this.state.picked === id ? 'tile sel' : 'tile'; p[id] = () => this.setState({ picked: id }); });
+    return { c, p };
+  }
+}
+</script>
+</body>
+</html>

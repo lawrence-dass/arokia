@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Daily use</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.ak{font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;background:#fff9f4}
+.ak button{font-family:inherit}
+.ak .s{font-family:'Noto Serif Tamil',Georgia,serif}
+.ak .scr{display:flex;flex-direction:column;gap:14px;padding:16px 24px 24px;box-sizing:border-box;min-height:100%}
+.ak h1{margin:0;font-size:26px;line-height:1.45;font-weight:600;font-family:'Noto Serif Tamil',Georgia,serif}
+.ak h2{margin:0;font-size:17px;line-height:1.5;font-weight:600}
+.ak p{margin:0;font-size:16px;line-height:1.6}
+.ak .m{color:#5f5462}
+.ak .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;padding:8px 16px;box-sizing:border-box;border:none;border-radius:14px;background:#67436c;color:#fff;font-size:18px;line-height:1.4;font-weight:600;text-decoration:none;cursor:pointer;flex-shrink:0}
+.ak .btn2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:8px 16px;box-sizing:border-box;border:1px solid #e0cdbf;border-radius:14px;background:#fff;color:#67436c;font-size:17px;line-height:1.4;text-decoration:none;cursor:pointer;flex-shrink:0}
+.ak .lnk{display:inline-flex;align-items:center;min-height:44px;padding:0;border:none;background:none;color:#67436c;font-size:16px;text-align:left;text-decoration:none;cursor:pointer}
+.ak .card{background:#f5dfcf;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.ak .box{background:#fff;border:1px solid #e8d9ce;border-radius:16px;flex-shrink:0}
+.ak .opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font-size:17px;line-height:1.4;color:#2b2230;text-align:left;cursor:pointer;flex-shrink:0}
+.ak .sel,.ak .seg.sel,.ak .opt.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c;font-weight:600}
+.ak .seg{flex:1 1 0;min-width:0;min-height:48px;padding:4px 6px;line-height:1.35;border:1px solid #e8d9ce;border-radius:12px;background:#fff;font-size:16px;color:#2b2230;cursor:pointer}
+.ak .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;height:84px;border-radius:16px;border:1px solid #e8d9ce;background:#fff;color:#2b2230;font-size:16px;cursor:pointer}
+.ak .chip{display:inline-flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:22px;border:1px solid #e8d9ce;background:#fff;font-size:16px;color:#2b2230;cursor:pointer}
+.ak .row{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 16px;box-sizing:border-box;border:none;border-top:1px solid #f0e4da;background:none;color:#2b2230;text-align:left;cursor:pointer}
+.ak .row:first-child{border-top:none}
+.ak .nav{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:14px;color:#5f5462;border:none;background:none;padding:10px 0 0;cursor:pointer}
+.ak .on{color:#67436c;font-weight:600}
+.ak .rnd{width:48px;height:48px;border-radius:24px;border:none;background:#f1e6f3;color:#67436c;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}
+.ak .tg{width:52px;height:44px;border:none;background:none;padding:6px 0;cursor:pointer;flex-shrink:0;display:flex}
+.ak .trk{width:52px;height:32px;border-radius:16px;padding:3px;box-sizing:border-box;display:flex}
+.ak .knob{width:26px;height:26px;border-radius:13px;background:#fff}
+.ak .demo{border:1px solid #7d7480;border-radius:8px;background:none;color:#fff;font-size:13px;height:32px;padding:0 9px;cursor:pointer;white-space:nowrap}
+.ak button:focus-visible,.ak a:focus-visible{outline:3px solid #a36041;outline-offset:2px}
+@keyframes akin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes aklit{0%{transform:scale(.5);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes akbr{0%,100%{transform:scale(.88)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){.ak .scr{animation:akin 260ms cubic-bezier(.22,1,.36,1)}.ak .new{animation:aklit 600ms cubic-bezier(.22,1,.36,1);transform-origin:50% 100%}.ak .ring{animation:akbr 10s ease-in-out infinite}}
+</style>
+</helmet>
+<div class="ak" style="width:390px;height:{{rootH}};box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden">
+
+<sc-if value="{{strip}}" hint-placeholder-val="{{ true }}">
+<div lang="en" style="height:44px;flex-shrink:0;background:#2b2230;color:#fff;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:13px;box-sizing:border-box">
+<span style="font-weight:600;flex:1">Demo</span>
+<button class="demo" onClick="{{morning}}">Next morning</button>
+<button class="demo" onClick="{{away}}">Away 3 days</button>
+<button class="demo" onClick="{{jump}}">Go to Day 7</button>
+</div>
+</sc-if>
+
+<div ref="{{scr}}" style="flex:1;min-height:0;overflow-y:auto;zoom:{{zoom}}">
+
+<sc-if value="{{is.home}}" hint-placeholder-val="{{ true }}">
+<div class="scr">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<span class="s" style="font-size:22px;font-weight:600;color:#67436c">Arokia</span>
+<button class="rnd" aria-label="Listen to this screen" style="width:44px;height:44px;border:1px solid #e8d9ce;background:#fff"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+</div>
+<h1 style="font-size:27px">{{greet}}</h1>
+
+<sc-if value="{{ckQuiet}}" hint-placeholder-val="{{ true }}">
+<button class="opt" onClick="{{openCk}}" style="background:#f4e5d9;border-color:#f4e5d9;min-height:48px;justify-content:space-between"><span>{{ckLine}}</span><span aria-hidden="true" style="color:#67436c">›</span></button>
+</sc-if>
+<sc-if value="{{ckFeel}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{ckQ}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{feels}}" as="f" hint-placeholder-count="4"><button class="opt" onClick="{{f.pick}}" style="padding:10px 12px;font-size:16px"><span style="width:14px;height:14px;border-radius:7px;flex-shrink:0;background:{{f.c}}"></span>{{f.t}}</button></sc-for>
+</div>
+<button class="lnk" onClick="{{ckSkip}}" style="justify-content:center">I’d rather not say</button>
+</div>
+</sc-if>
+<sc-if value="{{ckHim}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{himQ}}</h2>
+<div style="display:flex;gap:8px"><button class="seg" onClick="{{himDone}}">Better</button><button class="seg" onClick="{{himDone}}">Same</button><button class="seg" onClick="{{himDone}}">Harder</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{h.begin}}" hint-placeholder-val="{{ true }}">
+<div class="card">
+<button class="lnk" onClick="{{goPlan}}" style="min-height:28px;font-size:15px;font-weight:600">{{dayTag}}</button>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{dayTitle}}</span>
+<span class="m" style="font-size:16px;line-height:1.5">{{planName}} · {{len}} min</span>
+<div role="img" aria-label="{{litLabel}}" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="20" height="24" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{l.c}}"/></svg></sc-for></div>
+<sc-if value="{{back}}" hint-placeholder-val="{{ false }}"><p>It’s waiting right where you left off.</p></sc-if>
+<button class="btn" onClick="{{beginPlan}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Begin</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.cont}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span style="font-size:15px;font-weight:600;color:#67436c">A prayer you paused</span>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{resTitle}}</span>
+<div style="height:6px;border-radius:3px;background:#e2c9b9;overflow:hidden"><div style="height:6px;background:#67436c;width:{{resPct}}"></div></div>
+<span class="m" style="font-size:16px;line-height:1.5">Next: {{resPart}}</span>
+<button class="btn" onClick="{{resume}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Continue</button>
+<button class="lnk" onClick="{{restart}}" style="justify-content:center;width:100%">Start from the beginning</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.done}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#67436c"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Today’s prayer is done</div>
+<sc-if value="{{planOn}}" hint-placeholder-val="{{ true }}">
+<div role="img" aria-label="{{litLabel}}" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{l.c}}"/></svg></sc-for></div>
+<p class="m">{{tomorrow}}</p>
+</sc-if>
+<button class="lnk" onClick="{{again}}">Pray again</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.single}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span style="font-size:15px;font-weight:600;color:#67436c">Today’s prayer</span>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">{{mainPrayer}}</span>
+<span class="m" style="font-size:16px">{{len}} min</span>
+<button class="btn" onClick="{{beginMain}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Begin</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.empty}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">What’s on your heart?</span>
+<p class="m">Tell us, and we’ll prepare a prayer with Scripture for it.</p>
+<a class="btn" href="EnHeart.dc.html">I’d like to share</a>
+</div>
+</sc-if>
+
+<sc-if value="{{h.paused}}" hint-placeholder-val="{{ false }}">
+<div class="card">
+<span class="s" style="font-size:21px;line-height:1.45;font-weight:600">{{planName}}</span>
+<p class="m">You’ve paused this plan. Day {{day}} is waiting.</p>
+<button class="btn" onClick="{{unpause}}">Continue the plan</button>
+</div>
+</sc-if>
+
+<sc-if value="{{h.week}}" hint-placeholder-val="{{ false }}">
+<div class="card" style="gap:12px">
+<div role="img" aria-label="All 7 days walked" style="display:flex;gap:6px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></sc-for></div>
+<span class="s" style="font-size:22px;line-height:1.45;font-weight:600">You walked 7 days with God. What next?</span>
+<button class="btn2" onClick="{{w.plan}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">Walk another 7 days</span><span class="m" style="font-size:15px">Drawing Near</span></button>
+<button class="btn2" onClick="{{w.daily}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">Pray day by day</span><span class="m" style="font-size:15px">One prayer a day, without a plan</span></button>
+<button class="btn2" onClick="{{w.rest}}" style="flex-direction:column;gap:2px;align-items:flex-start;text-align:left"><span style="font-weight:600">Rest for now</span><span class="m" style="font-size:15px">Just the Psalm of the day</span></button>
+</div>
+</sc-if>
+
+<sc-if value="{{ckBackQuiet}}" hint-placeholder-val="{{ false }}">
+<button class="opt" onClick="{{openCk}}" style="background:#f4e5d9;border-color:#f4e5d9;min-height:48px;justify-content:space-between"><span>{{ckLine}}</span><span aria-hidden="true" style="color:#67436c">›</span></button>
+</sc-if>
+<sc-if value="{{ckBackFeel}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{ckQ}}</h2>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<sc-for list="{{feels}}" as="f" hint-placeholder-count="4"><button class="opt" onClick="{{f.pick}}" style="padding:10px 12px;font-size:16px"><span style="width:14px;height:14px;border-radius:7px;flex-shrink:0;background:{{f.c}}"></span>{{f.t}}</button></sc-for>
+</div>
+<button class="lnk" onClick="{{ckSkip}}" style="justify-content:center">I’d rather not say</button>
+</div>
+</sc-if>
+<sc-if value="{{ckBackHim}}" hint-placeholder-val="{{ false }}">
+<div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<h2>{{himQ}}</h2>
+<div style="display:flex;gap:8px"><button class="seg" onClick="{{himDone}}">Better</button><button class="seg" onClick="{{himDone}}">Same</button><button class="seg" onClick="{{himDone}}">Harder</button></div>
+</div>
+</sc-if>
+
+<div class="box" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="m" style="font-size:15px">Today’s Psalm</span><span class="s" style="font-size:19px;font-weight:600">Psalm {{psalm}}</span><span class="m" style="font-size:15px">{{psState}}</span></div>
+<button class="rnd" onClick="{{psPlay}}" aria-label="{{psAria}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{psIcon}}"/></svg></button>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex-shrink:0">
+<button class="tile" onClick="{{lib.pray}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>Pray</button>
+<button class="tile" onClick="{{lib.listen}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</button>
+<button class="tile" onClick="{{lib.read}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>Read</button>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:8px">
+<h2 style="font-size:16px">My prayers</h2>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><sc-for list="{{active}}" as="q" hint-placeholder-count="1"><button class="chip" onClick="{{goPrayers}}">{{q.t}}</button></sc-for><button class="chip" onClick="{{goAdd}}" style="color:#67436c;border-style:dashed;border-color:#a88bab">+ Add a prayer</button></div>
+</div>
+<button class="lnk" onClick="{{goSos}}">Need help right now? ›</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.start}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<div style="display:flex;justify-content:space-between"><button class="lnk" onClick="{{goHome}}">‹ Back</button><button class="lnk" onClick="{{goSos}}">Help</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:15px;line-height:1.5;color:#a36041;font-weight:600">{{sesTag}}</span><h1>{{sesTitle}}</h1></div>
+<h2 style="font-size:16px">How long</h2>
+<div style="display:flex;gap:10px"><sc-for list="{{lens}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<h2 style="font-size:16px">How</h2>
+<div style="display:flex;gap:10px"><sc-for list="{{modes}}" as="o" hint-placeholder-count="2"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<div class="box" style="padding:8px 16px"><sc-for list="{{partList}}" as="o" hint-placeholder-count="5"><div style="display:flex;align-items:center;gap:12px;min-height:46px;font-size:17px"><span style="width:30px;height:30px;border-radius:15px;background:#f4e5d9;color:#67436c;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;flex-shrink:0">{{o.n}}</span>{{o.t}}</div></sc-for></div>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{play}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Begin</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.play}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="height:100%">
+<div style="display:flex;align-items:center;justify-content:space-between"><button class="lnk" onClick="{{leave}}">‹ Stop</button><span class="m" style="font-size:16px">{{partN}} / {{partTot}} · {{partName}}</span><button class="lnk" onClick="{{goSos}}">Help</button></div>
+<div style="display:flex;gap:6px"><sc-for list="{{segs}}" as="o" hint-placeholder-count="5"><span style="flex:1;height:5px;border-radius:3px;background:{{o.c}}"></span></sc-for></div>
+<sc-if value="{{talk}}" hint-placeholder-val="{{ true }}">
+<div style="background:#f5dfcf;border-radius:20px;padding:22px;flex:1;min-height:0;overflow-y:auto;box-sizing:border-box"><p class="{{partCls}}" style="font-size:21px;line-height:1.75">{{partText}}</p><p style="font-weight:600;color:#67436c;margin-top:12px">{{partRef}}</p></div>
+</sc-if>
+<sc-if value="{{quiet}}" hint-placeholder-val="{{ false }}">
+<p class="s" style="font-size:23px;line-height:1.55;text-align:center">Let’s be still with the Lord.</p>
+<div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center"><div class="ring" style="width:250px;height:250px;border-radius:125px;background:#f5dfcf;display:flex;align-items:center;justify-content:center"><div style="width:170px;height:170px;border-radius:85px;background:#f1e6f3;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:600;color:#67436c">{{quietT}}</div></div></div>
+<p class="m" style="text-align:center">The prayer continues when you hear the chime. There’s nothing you need to do.</p>
+</sc-if>
+<sc-if value="{{listen}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;justify-content:center;gap:28px;flex-shrink:0">
+<button class="rnd" onClick="{{prev}}" aria-label="Previous part" style="width:56px;height:56px;border-radius:28px;background:#fff;border:1px solid #e8d9ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+<button onClick="{{toggle}}" aria-label="{{ppAria}}" style="width:80px;height:80px;border-radius:40px;border:none;background:#67436c;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ppIcon}}"/></svg></button>
+<button class="rnd" onClick="{{next}}" aria-label="Next part" style="width:56px;height:56px;border-radius:28px;background:#fff;border:1px solid #e8d9ce"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+</div>
+<div style="display:flex;justify-content:center;gap:10px;flex-shrink:0"><button class="chip" onClick="{{speed}}">{{spdT}}</button><button class="chip">Sleep timer</button></div>
+</sc-if>
+<sc-if value="{{reading}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;flex-shrink:0"><button class="btn2" onClick="{{toggle}}" style="width:auto">Listen</button><button class="btn" onClick="{{next}}" style="flex:1;width:auto">Next</button></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.feel}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div style="display:flex;align-items:center;gap:10px;color:#67436c;font-size:17px;font-weight:600"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Prayer finished</div>
+<h1>How do you feel now?</h1>
+<sc-for list="{{nows}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for>
+<sc-if value="{{hard}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px"><p style="font-size:17px">Today is a hard day. You are not alone.</p><button class="lnk" onClick="{{goSos}}" style="font-weight:600">Would you like someone to talk to?</button></div></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{feelNext}}">Continue</button>
+<button class="lnk" onClick="{{feelNext}}" style="justify-content:center;width:100%">Not now</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.name}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<h1>Who are you praying for?</h1>
+<p class="m">Add their name and we’ll show it in your prayer list. It stays on this phone.</p>
+<label style="display:flex;flex-direction:column;gap:8px;font-size:16px;font-weight:600">Name
+<input value="{{name}}" onChange="{{setName}}" placeholder="e.g. Rajan" style="height:56px;border-radius:14px;border:1px solid #a88bab;padding:0 16px;font:inherit;font-weight:400;font-size:18px;color:#2b2230;background:#fff;box-sizing:border-box;width:100%"></label>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{nameSave}}">Save</button>
+<button class="lnk" onClick="{{nameSkip}}" style="justify-content:center;width:100%">No thanks</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.vow}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<h1>Our vow</h1>
+<div class="card" style="gap:14px">
+<p class="s" style="font-size:19px;line-height:1.75">Arokia is not Jesus. It is only a tool that points to Him.</p>
+<p style="font-size:17px;line-height:1.7">The Lord is the one who hears your prayer, not this app.</p>
+<p style="font-size:17px;line-height:1.7">It does not replace your church or the people who love you.</p>
+</div>
+<button class="btn2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>Listen</button>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{goHome}}">I understand</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.plan}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{goHome}}">‹ Back</button>
+<h1>{{planName}}</h1>
+<div class="box"><sc-for list="{{days}}" as="d" hint-placeholder-count="7"><button class="row" onClick="{{d.go}}" style="background:{{d.bg}};cursor:{{d.cur}}"><svg width="24" height="28" viewBox="0 0 26 30" aria-hidden="true" style="flex-shrink:0"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="{{d.c}}"/></svg><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span class="m" style="font-size:15px">Day {{d.n}}</span><span style="font-size:17px;line-height:1.4;font-weight:{{d.w}}">{{d.t}}</span></span><span style="font-size:15px;color:#67436c">{{d.a}}</span></button></sc-for></div>
+<p class="m">Nothing is lost if you miss a day.</p>
+<sc-if value="{{askStop}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><p>End this plan? You can always start it again from the Library.</p><div style="display:flex;gap:10px"><button class="seg" onClick="{{stopYes}}">Yes, end it</button><button class="seg" onClick="{{stopNo}}">Keep going</button></div></div></sc-if>
+<div style="display:flex;gap:10px"><button class="seg" onClick="{{pause}}">Pause plan</button><button class="seg" onClick="{{stopAsk}}">End plan</button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.day7}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div role="img" aria-label="All 7 days walked" style="display:flex;gap:8px"><sc-for list="{{lamps}}" as="l" hint-placeholder-count="7"><svg class="{{l.k}}" width="30" height="35" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></sc-for></div>
+<h1>Compared with Day 1, how are things now?</h1>
+<sc-for list="{{weeks}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for>
+<sc-if value="{{wkGood}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px"><p style="font-size:17px">Thanks be to God. Shall we mark this prayer as answered?</p><button class="btn2" onClick="{{wkAnswer}}">Yes, it was answered</button></div></sc-if>
+<sc-if value="{{wkHard}}" hint-placeholder-val="{{ false }}"><div style="background:#f4e5d9;border-radius:16px;padding:16px"><p style="font-size:17px">It may still feel heavy. The Lord has not left you.</p><button class="lnk" onClick="{{goSos}}" style="font-weight:600">Would you like someone to talk to?</button></div></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{goHome}}">Continue</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.lib}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<h1>Library</h1>
+<div style="display:flex;gap:8px"><sc-for list="{{tabs}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<sc-if value="{{libRead}}" hint-placeholder-val="{{ false }}"><button class="opt" onClick="{{goBible}}" style="background:#f5dfcf;border-color:#f5dfcf;min-height:72px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#67436c" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Bible</span><span class="m" style="font-size:15px">Open any book and chapter</span></span><span aria-hidden="true">›</span></button></sc-if>
+<sc-for list="{{shelves}}" as="g" hint-placeholder-count="3"><div style="display:flex;flex-direction:column;gap:8px;flex-shrink:0"><h2>{{g.t}}</h2><div class="box"><sc-for list="{{g.items}}" as="i" hint-placeholder-count="2"><button class="row" onClick="{{i.go}}"><span style="flex:1;display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;line-height:1.4">{{i.t}}</span><span class="m" style="font-size:15px;line-height:1.4">{{i.s}}</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="#67436c" aria-hidden="true" style="flex-shrink:0"><path d="{{i.ic}}"/></svg></button></sc-for></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{is.swap}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{lib.pray}}">‹ Back</button>
+<h1>{{swapName}}</h1>
+<p class="m">7 days · 5 minutes a day</p>
+<div class="box" style="padding:6px 16px"><sc-for list="{{swapDays}}" as="d" hint-placeholder-count="7"><div style="display:flex;gap:12px;min-height:44px;align-items:center;font-size:16px;line-height:1.4"><span class="m" style="min-width:20px">{{d.n}}</span>{{d.t}}</div></sc-for></div>
+<sc-if value="{{swapWarn}}" hint-placeholder-val="{{ true }}"><p style="background:#f4e5d9;border-radius:14px;padding:14px">Starting this will end your current plan: {{planName}}.</p></sc-if>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{swapGo}}">Start this plan</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.bible}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{bibleBack}}">‹ Back</button>
+<sc-if value="{{b.books}}" hint-placeholder-val="{{ true }}"><h1>Bible</h1><sc-for list="{{testaments}}" as="g" hint-placeholder-count="2"><div style="display:flex;flex-direction:column;gap:8px"><h2>{{g.t}}</h2><div class="box"><sc-for list="{{g.items}}" as="i" hint-placeholder-count="5"><button class="row" onClick="{{i.go}}" style="min-height:54px;font-size:17px"><span style="flex:1">{{i.t}}</span><span class="m" style="font-size:15px">{{i.n}}</span></button></sc-for></div></div></sc-for><p class="m">Only a few books are shown in this mock.</p></sc-if>
+<sc-if value="{{b.chs}}" hint-placeholder-val="{{ false }}"><h1>{{book}}</h1><p class="m">Choose a chapter</p><div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px"><sc-for list="{{chs}}" as="i" hint-placeholder-count="20"><button class="seg" onClick="{{i.go}}" style="font-size:17px">{{i.n}}</button></sc-for></div></sc-if>
+<sc-if value="{{b.text}}" hint-placeholder-val="{{ false }}"><h1>{{chT}}</h1><sc-if value="{{chAudio}}" hint-placeholder-val="{{ true }}"><button class="btn2" onClick="{{psPlay}}">{{psBtn}}</button></sc-if><sc-for list="{{verses}}" as="v" hint-placeholder-count="2"><p class="{{v.k}}" style="font-size:{{v.z}};line-height:1.75"><span style="font-size:15px;color:#a36041;font-weight:600">{{v.n}} </span>{{v.t}}</p></sc-for></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.add}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{addBack}}">‹ Back</button>
+<sc-if value="{{a.topic}}" hint-placeholder-val="{{ true }}"><h1>What would you like to pray for?</h1><sc-for list="{{topics}}" as="o" hint-placeholder-count="6"><button class="opt" onClick="{{o.pick}}">{{o.t}}</button></sc-for><button class="opt" onClick="{{more}}" style="justify-content:center;border-style:dashed;border-color:#a88bab;color:#67436c">{{moreT}}</button></sc-if>
+<sc-if value="{{a.whom}}" hint-placeholder-val="{{ false }}"><h1>Who is this prayer for?</h1><sc-for list="{{whoms}}" as="o" hint-placeholder-count="3"><button class="opt" onClick="{{o.pick}}" style="min-height:64px">{{o.t}}</button></sc-for></sc-if>
+<sc-if value="{{a.ok}}" hint-placeholder-val="{{ false }}"><h1>Your prayer has been added</h1><div class="card"><span class="s" style="font-size:21px;line-height:1.45;font-weight:600">{{newT}}</span><p class="m">A prayer for this is ready · {{len}} min</p><button class="btn" onClick="{{prayNew}}">Pray now</button></div><sc-if value="{{planOn}}" hint-placeholder-val="{{ true }}"><p class="m">Your 7-day plan carries on unchanged.</p></sc-if><div style="flex-grow:1"></div><button class="btn2" onClick="{{goHome}}">Later</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.prayers}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<button class="lnk" onClick="{{goHome}}">‹ Home</button>
+<h1>My prayers</h1>
+<sc-for list="{{active}}" as="q" hint-placeholder-count="1"><div class="box" style="padding:16px;display:flex;flex-direction:column;gap:12px"><span style="font-size:18px;font-weight:600;line-height:1.4">{{q.t}}</span><button class="btn2" onClick="{{q.pray}}">Pray for this</button><div style="display:flex;gap:10px"><button class="seg" onClick="{{q.ans}}">Answered</button><button class="seg" onClick="{{q.rest}}">Set to rest</button></div></div></sc-for>
+<sc-if value="{{noActive}}" hint-placeholder-val="{{ false }}"><p class="m">There are no prayers in your list right now.</p></sc-if>
+<button class="opt" onClick="{{goAdd}}" style="justify-content:center;border-style:dashed;border-color:#a88bab;color:#67436c">+ Add a prayer</button>
+<sc-if value="{{hasAns}}" hint-placeholder-val="{{ false }}"><h2>Answered prayers</h2><sc-for list="{{answered}}" as="q" hint-placeholder-count="1"><div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:4px"><span style="font-size:17px;font-weight:600;line-height:1.4">{{q.t}}</span><span class="m" style="font-size:15px">{{q.d}}</span></div></sc-for></sc-if>
+<sc-if value="{{hasRest}}" hint-placeholder-val="{{ false }}"><h2>Resting</h2><sc-for list="{{resting}}" as="q" hint-placeholder-count="1"><div class="box" style="padding:8px 16px;display:flex;align-items:center;gap:10px"><span style="flex:1;font-size:17px;line-height:1.4">{{q.t}}</span><button class="lnk" onClick="{{q.back}}">Again</button></div></sc-for></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.thank}}" hint-placeholder-val="{{ false }}">
+<div class="scr" style="padding-top:40px">
+<div style="width:64px;height:64px;border-radius:32px;background:#f5dfcf;display:flex;align-items:center;justify-content:center"><svg class="new" width="34" height="40" viewBox="0 0 26 30" aria-hidden="true"><path d="M13 3c3 5 7 8 7 13a7 7 0 0 1-14 0c0-5 4-8 7-13z" fill="#b66b49"/></svg></div>
+<h1>Shall we thank God for this?</h1>
+<p style="font-size:17px">{{thankT}}</p>
+<p class="m">We’ve added it to “Answered prayers” with today’s date.</p>
+<div style="flex-grow:1"></div>
+<button class="btn" onClick="{{thankGo}}">Prayer of thanks · 2 min</button>
+<button class="btn2" onClick="{{thankLater}}">Later</button>
+</div>
+</sc-if>
+
+<sc-if value="{{is.me}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<h1>Me</h1>
+<div class="box"><button class="row" onClick="{{goPrayers}}" style="font-size:17px"><span style="flex:1">My prayers</span><span class="m" style="font-size:15px">{{nActive}}</span></button><button class="row" style="font-size:17px"><span style="flex:1">Saved</span><span class="m" style="font-size:15px">0</span></button></div>
+<h2>Preferences</h2>
+<div class="box" style="padding:4px 16px 14px;display:flex;flex-direction:column;gap:8px;font-size:17px">
+<div style="padding-top:10px">Language</div>
+<div style="display:flex;gap:8px"><a class="seg" lang="ta" href="Me.dc.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">தமிழ்</a><a class="seg sel" lang="en" href="EnMe.dc.html" style="display:flex;align-items:center;justify-content:center;text-decoration:none;box-sizing:border-box">English</a></div>
+<div style="padding-top:4px">Text size</div>
+<div style="display:flex;flex-direction:column;gap:8px"><sc-for list="{{sizes}}" as="o" hint-placeholder-count="3"><button class="{{o.k}}" onClick="{{o.pick}}">{{o.t}}</button></sc-for></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px">Read aloud<button class="tg" aria-label="Read aloud" aria-pressed="{{t.aloud.p}}" onClick="{{t.aloud.go}}"><span class="trk" style="background:{{t.aloud.bg}};justify-content:{{t.aloud.j}}"><span class="knob"></span></span></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px"><span>Reminder · 6:30 am</span><button class="tg" aria-label="Reminder" aria-pressed="{{t.rem.p}}" onClick="{{t.rem.go}}"><span class="trk" style="background:{{t.rem.bg}};justify-content:{{t.rem.j}}"><span class="knob"></span></span></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px"><span style="display:flex;flex-direction:column;gap:2px">Vibration<span class="m" style="font-size:15px;line-height:1.5">A gentle buzz when you tap and when a prayer ends. Turn it on if you’d like.</span></span><button class="tg" aria-label="Vibration" aria-pressed="{{t.vib.p}}" onClick="{{t.vib.go}}"><span class="trk" style="background:{{t.vib.bg}};justify-content:{{t.vib.j}}"><span class="knob"></span></span></button></div>
+</div>
+<div class="box"><button class="row" style="font-size:17px"><span style="flex:1">Privacy</span><span aria-hidden="true">›</span></button><button class="row" onClick="{{goVow}}" style="font-size:17px"><span style="flex:1">About Arokia, our vow</span><span aria-hidden="true">›</span></button><a class="row" href="EnMain.dc.html" style="font-size:17px;text-decoration:none"><span style="flex:1">Set up again</span><span aria-hidden="true">›</span></a><button class="row" onClick="{{goSos}}" style="font-size:17px;color:#67436c;font-weight:600"><span style="flex:1">Help now</span><span aria-hidden="true">›</span></button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.sos}}" hint-placeholder-val="{{ false }}">
+<div class="scr">
+<div style="display:flex;justify-content:flex-end"><button class="rnd" onClick="{{sosClose}}" aria-label="Close" style="background:#fff;border:1px solid #e8d9ce;color:#2b2230"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<h1 style="font-size:23px">If today feels too heavy, you don’t have to carry it alone.</h1>
+<div class="card" style="gap:6px"><p class="s" style="font-size:18px;color:#67436c">“Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me…”</p><span style="font-size:15px;font-weight:600;color:#67436c">Psalm 23:4</span></div>
+<a class="opt" href="tel:14416" style="text-decoration:none"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Call Tele-MANAS · 14416</span><span class="m" style="font-size:15px">Free · 24 hours · 1-800-891-4416</span></span></a>
+<a class="opt" href="tel:112" style="text-decoration:none"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">In danger right now? Call 112</span><span class="m" style="font-size:15px">Emergency help</span></span></a>
+<button class="opt"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">Message someone you trust</span><span class="m" style="font-size:15px">“I’m having a hard day. Can you call me?”</span></span></button>
+<button class="opt"><span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:600">1-minute breathing prayer</span><span class="m" style="font-size:15px">Slowly, with the Lord</span></span></button>
+<p class="m" style="font-size:15px">Arokia is not a substitute for professional help.</p>
+</div>
+</sc-if>
+
+</div>
+
+<sc-if value="{{nav}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;height:68px;flex-shrink:0;border-top:1px solid #e8d9ce;background:#fff9f4">
+<button class="{{n.home}}" onClick="{{goHome}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home</button>
+<button class="{{n.lib}}" onClick="{{goLib}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4v16M10 4v16M14.5 5l4.5 15"/></svg>Library</button>
+<button class="{{n.me}}" onClick="{{goMe}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Me</button>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"done","options":["done","day2","cont","back","single","empty","name","vow","plan","day7","week","lib","bible","add","prayers","me"]},"demo":{"editor":"boolean","default":true},"$preview":{"width":390,"height":1024}}'>
+const PLANS = {
+  body: { t: 'When the Body is Weak', d: ['For someone you love','Hope in the middle of fear','Strength while you wait','Leaving tomorrow with God','Praying for the doctors','You are not alone','Ending with thanks'] },
+  anx: { t: 'Do Not Be Anxious', d: ['Name the worry','Just for today','Take a breath','God already knows','Before you sleep','One small step','Silence'] },
+  near: { t: 'Drawing Near', d: ['He is near','Seeking Him in the quiet','His voice','Forgiveness','Remaining in love','For others','Thankful'] }
+};
+const V = [
+  ['“God is our refuge and strength, an ever-present help in times of trouble.”','Psalm 46:1'],
+  ['“Even though I walk through the valley of the shadow of death, I will fear no evil, for You are with me…”','Psalm 23:4'],
+  ['“Be still and know that I am God…”','Psalm 46:10'],
+  ['“Therefore do not worry about tomorrow, for tomorrow will worry about itself.”','Matthew 6:34'],
+  ['“The LORD is my shepherd; I shall not want.”','Psalm 23:1']
+];
+const VD = [0, 1, 2, 3, 0, 1, 4];
+const PN = { verse: 'Verse', whole: 'Whole passage', reflect: 'Reflection', prayer: 'Prayer', silence: 'Silence', bless: 'Blessing' };
+const PT = {
+  whole: 'The whole of today’s passage is read aloud here.',
+  reflect: 'You may be carrying something heavy today. David didn’t say the dark valley would disappear at once. He said that even in the valley, the Lord was with him. That same hope is yours today.',
+  prayer: 'Lord, I come to you today for someone I love. Give them strength. Give the doctors wisdom. Take away their fear and fill them with your peace. And while I wait, hold my heart too. Amen.',
+  self: 'Lord, I bring you what is on my heart today. Hold me. Show me the way. Fill me with your peace. I pray in the name of Jesus. Amen.',
+  thanks: 'Lord, thank you. You walked with us. You heard our prayer. We bring this joy back to you. We pray in the name of Jesus. Amen.',
+  bless: 'May the Lord keep you today and give you his peace.'
+};
+const TOP = ['Health and pain','Stress and worry','Family','Marriage','Thankful','Feeling low','Work and studies','Protection','Guidance','Forgiveness','Grief','Loneliness','Money','Grow closer to God'];
+const ASK = [0, 1, 2, 3, 6, 7, 10, 12];
+const OT = [['Genesis', 50], ['Psalms', 150], ['Proverbs', 31], ['Isaiah', 66]];
+const NT = [['Matthew', 28], ['Mark', 16], ['Luke', 24], ['John', 21], ['Romans', 16]];
+const PLAY = 'M8 5v14l11-7z', PAUSE = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z', CHEV = 'M9 5.5 10.5 4l8 8-8 8L9 18.5l6.5-6.5z';
+const partsOf = (len) => len === 2 ? ['verse', 'prayer', 'bless'] : len === 10 ? ['verse', 'whole', 'reflect', 'prayer', 'silence', 'bless'] : ['verse', 'reflect', 'prayer', 'silence', 'bless'];
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.el = null;
+    this.setEl = (e) => { this.el = e; };
+    const st = (p && p.start) || 'done';
+    const base = {
+      screen: 'home', plan: 'body', planSt: 'on', lit: 1, done: true, count: 1, week: false, back: false, fresh: 0,
+      ck: 'quiet', feel: null, res: null, ses: null, part: 0, len: 5, mode: 'listen', playing: true, spd: 1, now: null, wk: null,
+      name: '', named: false, singleDone: false, ps: false, tab: 'pray', key: null, more: false, addStep: 'topic', topic: 0, newId: null, thankId: null, thankBack: 'prayers',
+      bStep: 'books', book: 'Psalms', chN: 150, ch: 23, askStop: false, swap: 'anx', size: 1, aloud: false, rem: true, vib: false, sosFrom: 'home',
+      prayers: [{ id: 1, topic: 0, who: 'loved', st: 'active' }]
+    };
+    const planSes = (n) => ({ kind: 'plan', day: n });
+    const set = {
+      done: {}, day2: { done: false }, cont: { done: false, res: { ses: planSes(2), part: 2 } },
+      back: { done: false, lit: 2, count: 2, back: true, ck: 'feel' }, single: { planSt: 'none', done: false },
+      empty: { planSt: 'none', done: false, prayers: [], count: 0 }, name: { screen: 'name', count: 2, lit: 2 }, vow: { screen: 'vow', count: 2, lit: 2 },
+      plan: { screen: 'plan', done: false, lit: 2, count: 2 }, day7: { screen: 'day7', lit: 7, count: 7, wk: 'better' }, week: { lit: 7, done: false, week: true, count: 7 },
+      lib: { screen: 'lib', done: false }, bible: { screen: 'bible', bStep: 'text', done: false }, add: { screen: 'add', done: false },
+      prayers: { screen: 'prayers', done: false, name: 'Rajan', named: true, prayers: [{ id: 1, topic: 0, who: 'loved', st: 'active' }, { id: 2, topic: 6, who: 'me', st: 'active' }, { id: 3, topic: 3, who: 'us', st: 'answered' }] },
+      me: { screen: 'me', done: false }
+    }[st] || {};
+    this.state = Object.assign(base, set);
+    this.state.pd = 22 + Math.max(this.state.lit, 1) + (this.state.done || !this.state.lit ? 0 : 1);
+  }
+  componentDidUpdate(_, prev) {
+    const s = this.state;
+    if (prev && this.el && (prev.screen !== s.screen || prev.bStep !== s.bStep || prev.addStep !== s.addStep || prev.tab !== s.tab)) this.el.scrollTop = 0;
+  }
+  label(q) {
+    const t = TOP[q.topic];
+    if (q.who === 'loved') return (this.state.name ? this.state.name : 'Someone I love') + ' · ' + t;
+    if (q.who === 'us') return 'Our family · ' + t;
+    return t;
+  }
+  open(ses) { this.setState({ ses, screen: 'start', part: 0, playing: true }); }
+  finish() {
+    const s = this.state, k = s.ses.kind, today = s.lit + 1;
+    const u = { count: s.count + 1, res: null, now: null, playing: true, back: false, screen: 'feel', fresh: 0 };
+    if (k === 'plan' && !s.done && s.ses.day === today) { u.lit = today; u.done = true; u.fresh = today; if (today === 7) { u.screen = 'day7'; u.wk = null; } }
+    if (k === 'main') u.singleDone = true;
+    this.setState(u);
+  }
+  dayTurn(extra) {
+    const s = this.state, w = s.planSt === 'on' && s.lit === 7;
+    this.setState(Object.assign({ screen: 'home', pd: s.pd + 1, done: false, singleDone: false, res: null, week: w || s.week, ck: 'quiet', feel: null, back: false, ps: false, fresh: 0 }, extra));
+  }
+  renderVals() {
+    const s = this.state, S = (o) => () => this.setState(o), go = (x, o) => S(Object.assign({ screen: x }, o));
+    const P = PLANS[s.plan], day = Math.min(s.done ? s.lit : s.lit + 1, 7), is = {};
+    ['home','start','play','feel','name','vow','plan','day7','lib','swap','bible','add','prayers','thank','me','sos'].forEach((x) => { is[x] = s.screen === x; });
+    const strip = this.props.demo !== false && this.props.demo !== 'false';
+    const act = s.prayers.filter((q) => q.st === 'active'), h = {};
+    const on = s.planSt === 'on' && !s.week;
+    h.week = s.week; h.cont = !s.week && !!s.res; h.paused = !s.week && !s.res && s.planSt === 'paused';
+    h.done = !s.week && !s.res && ((on && s.done) || (s.planSt === 'none' && s.singleDone));
+    h.begin = on && !s.done && !s.res;
+    h.single = !s.week && !s.res && s.planSt === 'none' && !s.singleDone && act.length > 0;
+    h.empty = !s.week && !s.res && s.planSt === 'none' && !s.singleDone && !act.length;
+    const lamps = [1,2,3,4,5,6,7].map((n) => ({ c: n <= s.lit ? '#b66b49' : '#dccbc0', k: n === s.fresh ? 'new' : '' }));
+    const ses = s.ses || { kind: 'plan', day: 2 }, parts = partsOf(ses.kind === 'thanks' ? 2 : s.len), pk = parts[Math.min(s.part, parts.length - 1)];
+    const sesTitle = ses.kind === 'plan' ? P.d[ses.day - 1] : ses.t;
+    const vv = V[ses.kind === 'plan' ? VD[ses.day - 1] : ses.kind === 'thanks' ? 4 : 0];
+    const text = pk === 'verse' ? vv[0] : pk === 'prayer' ? (ses.kind === 'thanks' ? PT.thanks : ses.kind === 'plan' && s.plan === 'body' || ses.who === 'loved' ? PT.prayer : PT.self) : PT[pk] || '';
+    const pick = (xs, cur, set, cls) => xs.map((x) => ({ t: x[1], k: (cls || 'seg') + (cur === x[0] ? ' sel' : ''), pick: () => set(x[0]) }));
+    const feels = [['Heavy','#6f7f95',42],['Unsettled','#d07a5a',46],['At peace','#3f8f86',131],['Thankful','#c9a13b',103]];
+    const psalm = s.feel == null ? s.pd : feels[s.feel][2];
+    const tg = (k) => ({ p: s[k] ? 'true' : 'false', bg: s[k] ? '#67436c' : '#8f8393', j: s[k] ? 'flex-end' : 'flex-start', go: S({ [k]: !s[k] }) });
+    const single = (t, who) => () => this.open({ kind: 'single', t, who });
+    const track = (t, sub) => ({ t, s: s.key === t ? 'Playing' : sub, ic: s.key === t ? PAUSE : PLAY, go: S({ key: s.key === t ? null : t }) });
+    const read = (t, sub, ch) => ({ t, s: sub, ic: CHEV, go: go('bible', { bStep: 'text', book: 'Psalms', chN: 150, ch, bFrom: 'lib' }) });
+    const planRow = (k) => ({ t: PLANS[k].t, s: s.plan === k && s.planSt === 'on' ? 'You’re on this one' : '7 days', ic: CHEV, go: s.plan === k && s.planSt === 'on' && !s.week ? go('plan') : go('swap', { swap: k }) });
+    const shelves = {
+      pray: [
+        { t: 'For your prayers', items: act.length ? act.map((q) => ({ t: this.label(q), s: '5 min', ic: PLAY, go: single(this.label(q), q.who) })) : [{ t: 'A prayer for today', s: '5 min', ic: PLAY, go: single('A prayer for today', 'me') }] },
+        { t: 'Plans', items: ['body', 'anx', 'near'].map(planRow) },
+        { t: 'Thankful', items: [{ t: 'Prayer of thanks', s: '2 min', ic: PLAY, go: () => this.open({ kind: 'thanks', t: 'Prayer of thanks' }) }] }
+      ],
+      listen: [
+        { t: 'Today’s Psalm', items: [track('Psalm ' + psalm, '3 min')] },
+        { t: 'For hard days', items: [track('Psalm 42', '3 min'), track('Psalm 46', '2 min')] },
+        { t: 'Words of Jesus', items: [track('Do not worry', 'Matthew 6'), track('The good shepherd', 'John 10')] },
+        { t: 'For the night', items: [track('Psalm 4', '2 min'), track('Psalm 121', '2 min')] }
+      ],
+      read: [
+        { t: 'For hard days', items: [read('Psalm 23', 'The Lord my shepherd', 23), read('Psalm 46', 'Refuge and strength', 46)] },
+        { t: 'For the night', items: [read('Psalm 4', 'To sleep in peace', 4), read('Psalm 121', 'Where help comes from', 121)] }
+      ]
+    };
+    const known = s.book === 'Psalms' && (s.ch === 23 || s.ch === 46);
+    const ph = 'The other verses go here (BSB Bible text).';
+    const verses = !known ? [{ n: '', t: ph, k: 'm', z: '16px' }] : (s.ch === 23 ? [['1', V[4][0]], ['4', V[1][0]]] : [['1', V[0][0]], ['10', V[2][0]]]).map((v) => ({ n: v[0], t: v[1].replace(/[“”]/g, ''), k: 's', z: '20px' })).concat([{ n: '', t: ph, k: 'm', z: '16px' }]);
+    const books = (xs) => xs.map((b) => ({ t: b[0], n: b[1], go: S({ bStep: 'chs', book: b[0], chN: b[1], bFrom: null }) }));
+    const addIt = (topic, who) => { const id = Date.now(); this.setState({ prayers: s.prayers.concat([{ id, topic, who, st: 'active' }]), newId: id, addStep: 'ok' }); };
+    const nq = s.prayers.find((q) => q.id === s.newId), tq = s.prayers.find((q) => q.id === s.thankId), upd = (id, st) => s.prayers.map((q) => q.id === id ? Object.assign({}, q, { st, today: st === 'answered' }) : q);
+    const answer = (id, from) => S({ prayers: upd(id, 'answered'), thankId: id, thankBack: from, screen: 'thank' });
+    const rs = s.res, rparts = partsOf(rs && rs.ses.kind === 'thanks' ? 2 : s.len);
+    const startPlan = (k, extra) => S(Object.assign({ plan: k, planSt: 'on', lit: 0, done: false, week: false, res: null, screen: 'home', fresh: 0 }, extra));
+    const mainQ = act[0], PN2 = (k) => PN[k];
+    return {
+      rootH: strip ? '1024px' : '980px', strip, scr: this.setEl, zoom: [1, 1.1, 1.2][s.size - 1] || 1, is, h, day, lamps,
+      nav: ['home', 'lib', 'me', 'prayers', 'plan'].indexOf(s.screen) > -1,
+      n: { home: 'nav' + (['home', 'plan'].indexOf(s.screen) > -1 ? ' on' : ''), lib: 'nav' + (is.lib ? ' on' : ''), me: 'nav' + (is.me || is.prayers ? ' on' : '') },
+      morning: () => this.dayTurn(), away: () => this.dayTurn({ back: true, ck: 'feel' }),
+      jump: () => this.setState({ screen: 'home', planSt: 'on', lit: 6, done: false, week: false, res: null, count: Math.max(s.count, 6), back: false, ck: 'quiet', fresh: 0 }),
+      goHome: go('home', { askStop: false }), goLib: go('lib'), goMe: go('me'), goPlan: go('plan'), goPrayers: go('prayers'), goVow: go('vow'), goBible: go('bible', { bStep: 'books', bFrom: null }), goAdd: go('add', { addStep: 'topic', more: false }),
+      goSos: go('sos', { sosFrom: s.screen }), sosClose: go(s.sosFrom),
+      greet: s.back ? 'Welcome back.' : 'Good morning.', back: s.back,
+      ckQuiet: !s.back && s.ck === 'quiet', ckFeel: !s.back && s.ck === 'feel', ckHim: !s.back && s.ck === 'him', ckBackQuiet: s.back && s.ck === 'quiet', ckBackFeel: s.back && s.ck === 'feel', ckBackHim: s.back && s.ck === 'him', openCk: S({ ck: 'feel' }), ckSkip: S({ ck: 'quiet' }),
+      ckQ: s.back ? 'How have you been?' : 'How are you today?',
+      ckLine: s.feel == null ? 'How are you today?' : 'Today: ' + feels[s.feel][0] + ' · Psalm ' + feels[s.feel][2],
+      feels: feels.map((f, i) => ({ t: f[0], c: f[1], pick: S({ feel: i, ck: s.back && act.some((q) => q.who === 'loved') ? 'him' : 'quiet' }) })),
+      himQ: 'How is ' + (s.name || 'your loved one') + ' today?', himDone: S({ ck: 'quiet' }),
+      planOn: s.planSt === 'on' && !s.week, dayTag: 'Day ' + day + ' of 7 ›', planName: P.t, dayTitle: P.d[day - 1], len: s.len, litLabel: s.lit + ' of 7 days walked',
+      tomorrow: s.lit < 7 ? 'Tomorrow: ' + P.d[s.lit] : 'All 7 days are complete.',
+      beginPlan: () => this.open({ kind: 'plan', day: s.lit + 1 }),
+      again: () => this.open(s.planSt === 'on' ? { kind: 'plan', day: s.lit } : { kind: 'main', t: mainQ ? this.label(mainQ) : 'A prayer for today', who: mainQ && mainQ.who }),
+      mainPrayer: mainQ ? this.label(mainQ) : '', beginMain: () => this.open({ kind: 'main', t: this.label(mainQ), who: mainQ.who }),
+      resTitle: rs ? (rs.ses.kind === 'plan' ? P.d[rs.ses.day - 1] : rs.ses.t) : '', resPart: rs ? PN[rparts[Math.min(rs.part, rparts.length - 1)]] : '', resPct: rs ? Math.round(rs.part / rparts.length * 100) + '%' : '0%',
+      resume: () => this.setState({ ses: rs.ses, part: rs.part, screen: 'play', playing: true, res: null }), restart: () => { this.setState({ res: null }); this.open(rs.ses); },
+      unpause: S({ planSt: 'on' }),
+      w: { plan: startPlan('near'), daily: S({ week: false, planSt: 'none', singleDone: false }), rest: S({ week: false, planSt: 'none', singleDone: false, prayers: s.prayers.map((q) => q.st === 'active' ? Object.assign({}, q, { st: 'rest' }) : q) }) },
+      psalm, psPlay: S({ ps: !s.ps }), psState: s.ps ? 'Playing' : 'Listen · 3 min', psIcon: s.ps ? PAUSE : PLAY, psAria: s.ps ? 'Pause' : 'Listen to the Psalm', psBtn: s.ps ? 'Pause' : 'Listen to this chapter',
+      lib: { pray: go('lib', { tab: 'pray' }), listen: go('lib', { tab: 'listen' }), read: go('lib', { tab: 'read' }) },
+      tabs: pick([['pray', 'Pray'], ['listen', 'Listen'], ['read', 'Read']], s.tab, (x) => this.setState({ tab: x })), libRead: s.tab === 'read', shelves: shelves[s.tab],
+      active: act.map((q) => ({ t: this.label(q), pray: single(this.label(q), q.who), ans: answer(q.id, 'prayers'), rest: S({ prayers: upd(q.id, 'rest') }) })), noActive: !act.length, nActive: act.length,
+      answered: s.prayers.filter((q) => q.st === 'answered').map((q) => ({ t: this.label(q), d: q.today ? 'Answered today' : 'Answered November 28' })), hasAns: s.prayers.some((q) => q.st === 'answered'),
+      resting: s.prayers.filter((q) => q.st === 'rest').map((q) => ({ t: this.label(q), back: S({ prayers: upd(q.id, 'active') }) })), hasRest: s.prayers.some((q) => q.st === 'rest'),
+      thankT: tq ? this.label(tq) : '', thankGo: () => this.open({ kind: 'thanks', t: 'Prayer of thanks' }), thankLater: go(s.thankBack),
+      sesTag: ses.kind === 'plan' ? P.t + ' · Day ' + ses.day : 'Single prayer', sesTitle,
+      lens: ses.kind === 'thanks' ? pick([[2, '2 min']], 2, () => {}) : pick([[2, '2 min'], [5, '5 min'], [10, '10 min']], s.len, (x) => this.setState({ len: x })),
+      modes: pick([['listen', 'Listen'], ['read', 'Read']], s.mode, (x) => this.setState({ mode: x })),
+      partList: parts.map((k, i) => ({ n: i + 1, t: PN2(k) + (k === 'silence' ? (s.len === 10 ? ' · 3 min' : ' · 1 min') : '') })),
+      play: go('play', { part: 0, playing: true }), partN: s.part + 1, partTot: parts.length, partName: PN[pk], segs: parts.map((_, i) => ({ c: i < s.part ? '#67436c' : i === s.part ? '#b66b49' : '#e4d6dc' })),
+      talk: pk !== 'silence', quiet: pk === 'silence', quietT: s.len === 10 ? '3:00' : '1:00', partText: text, partCls: pk === 'verse' ? 's' : '', partRef: pk === 'verse' ? vv[1] : '',
+      listen: s.mode === 'listen', reading: s.mode === 'read', toggle: S({ playing: !s.playing }), ppIcon: s.playing ? PAUSE : PLAY, ppAria: s.playing ? 'Pause' : 'Play', spdT: 'Speed ' + s.spd + '×', speed: S({ spd: s.spd === 1 ? 1.25 : s.spd === 1.25 ? 0.8 : 1 }),
+      prev: () => s.part ? this.setState({ part: s.part - 1 }) : this.setState({ screen: 'start' }), next: () => s.part + 1 < parts.length ? this.setState({ part: s.part + 1 }) : this.finish(),
+      leave: () => this.setState({ screen: 'home', res: s.part > 0 && (ses.kind !== 'plan' || !s.done) ? { ses, part: s.part } : null }),
+      nows: pick([['b', 'A little better'], ['s', 'About the same'], ['h', 'Still hard, or harder']], s.now, (x) => this.setState({ now: x }), 'opt'), hard: s.now === 'h',
+      feelNext: () => this.setState({ screen: s.count === 2 ? (s.prayers.some((q) => q.who === 'loved') && !s.named ? 'name' : 'vow') : 'home' }),
+      name: s.name, setName: (e) => this.setState({ name: e.target.value }), nameSave: go('vow', { named: true }), nameSkip: go('vow', { named: true, name: '' }),
+      days: P.d.map((t, i) => { const n = i + 1, past = n <= s.lit, tod = !s.done && n === s.lit + 1; return { n, t, c: past ? '#b66b49' : '#dccbc0', bg: tod ? '#f1e6f3' : 'transparent', w: tod ? 600 : 400, cur: past || tod ? 'pointer' : 'default', a: tod ? 'Today ›' : past ? 'Again ›' : '', go: () => { if (past || tod) this.open({ kind: 'plan', day: n }); } }; }),
+      askStop: s.askStop, stopAsk: S({ askStop: true }), stopNo: S({ askStop: false }), stopYes: go('home', { askStop: false, planSt: 'none', res: null, singleDone: s.done }), pause: go('home', { planSt: 'paused', res: null }),
+      weeks: pick([['better', 'Better'], ['same', 'About the same'], ['harder', 'Still hard, or harder']], s.wk, (x) => this.setState({ wk: x }), 'opt'), wkGood: s.wk === 'better' && act.length > 0, wkHard: s.wk === 'harder', wkAnswer: act.length ? answer(act[0].id, 'home') : S({}),
+      swapName: PLANS[s.swap].t, swapDays: PLANS[s.swap].d.map((t, i) => ({ n: i + 1, t })), swapWarn: s.planSt !== 'none' && !s.week && s.plan !== s.swap, swapGo: startPlan(s.swap),
+      b: { books: s.bStep === 'books', chs: s.bStep === 'chs', text: s.bStep === 'text' }, testaments: [{ t: 'Old Testament', items: books(OT) }, { t: 'New Testament', items: books(NT) }], book: s.book, ch: s.ch, chT: (s.book === 'Psalms' ? 'Psalm' : s.book) + ' ' + s.ch,
+      chs: Array.from({ length: s.chN }, (_, i) => ({ n: i + 1, go: S({ ch: i + 1, bStep: 'text' }) })), verses, chAudio: known,
+      bibleBack: () => s.bStep === 'text' && s.bFrom !== 'lib' ? this.setState({ bStep: 'chs' }) : s.bStep === 'chs' ? this.setState({ bStep: 'books' }) : this.setState({ screen: 'lib', tab: 'read' }),
+      a: { topic: s.addStep === 'topic', whom: s.addStep === 'whom', ok: s.addStep === 'ok' }, addBack: () => s.addStep === 'whom' ? this.setState({ addStep: 'topic' }) : this.setState({ screen: 'home' }),
+      topics: TOP.slice(0, s.more ? 14 : 6).map((t, i) => ({ t, pick: () => ASK.indexOf(i) > -1 ? this.setState({ topic: i, addStep: 'whom' }) : addIt(i, 'me') })), more: S({ more: !s.more }), moreT: s.more ? 'Show fewer' : 'More topics',
+      whoms: [['me', 'For me'], ['loved', 'For someone I love'], ['us', 'For our family']].map((x) => ({ t: x[1], pick: () => addIt(s.topic, x[0]) })),
+      newT: nq ? this.label(nq) : '', prayNew: () => nq && this.open({ kind: 'single', t: this.label(nq), who: nq.who }),
+      sizes: pick([[1, 'Normal'], [2, 'Large'], [3, 'Extra large']], s.size, (x) => this.setState({ size: x }), 'opt'), t: { aloud: tg('aloud'), rem: tg('rem'), vib: tg('vib') }
+    };
+  }
+}
+</script>
+</body>
+</html>

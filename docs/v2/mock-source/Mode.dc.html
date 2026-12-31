@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>கேட்க அல்லது படிக்க</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.top{font-size:16px;color:#67436c;text-decoration:none;padding:10px 0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:64px;padding:0 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font:inherit;font-size:18px;color:#2b2230;text-align:left;cursor:pointer}
+.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c}
+.seg{flex:1;height:5px;border-radius:3px;background:#e4d6dc}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:16px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a class="top" href="Feeling.dc.html">‹ பின் செல்</a>
+<span style="font-size:16px;color:#5f5462">4 / 6</span>
+<a class="top" href="When.dc.html">தவிர்</a>
+</div>
+<div style="display:flex;gap:6px"><span class="seg" style="background:#67436c"></span><span class="seg" style="background:#67436c"></span><span class="seg" style="background:#67436c"></span><span class="seg" style="background:#67436c"></span><span class="seg"></span><span class="seg"></span></div>
+<h1 class="s" style="margin:0;font-size:26px;line-height:1.45;font-weight:600">எப்படி ஜெபிக்க விரும்புகிறீர்கள்?</h1>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5f5462">எப்போது வேண்டுமானாலும் மாற்றலாம்.</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<button class="{{c.listen}}" onClick="{{p.listen}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>கேட்டு</button>
+<button class="{{c.read}}" onClick="{{p.read}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13c-3-.5-6 0-8 1.5zM12 6v13"/></svg>படித்து</button>
+<button class="{{c.both}}" onClick="{{p.both}}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>இரண்டும்</button>
+</div>
+<div style="flex-grow:1"></div>
+<a class="btn" href="When.dc.html">தொடர்க</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'listen' }; }
+  renderVals() {
+    const c = {}, p = {};
+    ['listen','read','both'].forEach((id) => { c[id] = this.state.picked === id ? 'opt sel' : 'opt'; p[id] = () => this.setState({ picked: id }); });
+    return { c, p };
+  }
+}
+</script>
+</body>
+</html>
