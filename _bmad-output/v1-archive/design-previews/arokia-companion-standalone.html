@@ -1,0 +1,3186 @@
+<!doctype html>
+<html lang="en" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Arokia Companion</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Arokia Companion" data-srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot; data-visualize-standalone&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;meta name=&quot;referrer&quot; content=&quot;no-referrer&quot;&gt;
+&lt;meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;default-src &#x27;none&#x27;; script-src &#x27;unsafe-inline&#x27; &#x27;unsafe-eval&#x27; &#x27;wasm-unsafe-eval&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src &#x27;unsafe-inline&#x27; blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src &#x27;none&#x27;; object-src &#x27;none&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;&quot;&gt;
+&lt;title&gt;Arokia Companion&lt;/title&gt;
+&lt;style&gt;:root {
+  color-scheme: light dark;
+  background-color: var(
+    --background,
+    var(--color-background-primary, light-dark(rgb(255 255 255), rgb(24 24 24)))
+  ) !important;
+
+  /* Agent-facing contract; keep in sync with SKILL.md. */
+  --background: var(
+    --color-background-primary,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --card: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --card-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --popover: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255), rgb(45 45 45))
+  );
+  --popover-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --primary: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --primary-foreground: var(
+    --color-text-inverse,
+    light-dark(rgb(255 255 255), rgb(13 13 13))
+  );
+  --secondary: var(
+    --color-background-secondary,
+    light-dark(rgb(255 255 255 / 96%), rgb(54 54 54 / 96%))
+  );
+  --secondary-foreground: var(
+    --color-text-primary,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --muted: color-mix(in srgb, var(--foreground) 10%, transparent);
+  --muted-foreground: var(
+    --color-text-secondary,
+    light-dark(rgb(26 28 31 / 49.4%), rgb(255 255 255 / 49.8%))
+  );
+  --accent: var(
+    --color-background-info,
+    light-dark(rgb(229 242 255), rgb(13 39 63))
+  );
+  --accent-foreground: var(
+    --color-text-info,
+    light-dark(rgb(51 156 255), rgb(131 195 255))
+  );
+  --destructive: var(
+    --color-text-warning,
+    light-dark(rgb(226 85 7), rgb(255 133 73))
+  );
+  --border: var(
+    --color-border-secondary,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+  --input: var(
+    --color-border-primary,
+    light-dark(
+      rgb(26 28 31 / 11.8%),
+      color-mix(in oklab, rgb(0 0 0) 10%, transparent)
+    )
+  );
+  --ring: var(
+    --color-ring-primary,
+    light-dark(rgb(51 156 255), rgb(131 195 255 / 76%))
+  );
+  --font-size-base: var(--font-text-md-size, 16px);
+  --blue: light-dark(rgb(51 156 255), rgb(51 156 255));
+  --orange: light-dark(rgb(226 85 7), rgb(251 106 34));
+  --green: light-dark(rgb(0 162 64), rgb(64 201 119));
+  --red: light-dark(rgb(224 46 42), rgb(255 103 100));
+  --purple: light-dark(rgb(146 79 247), rgb(173 123 249));
+  --yellow: light-dark(rgb(255 195 0), rgb(255 210 64));
+  --viz-series-1: var(--primary);
+  --viz-series-2: light-dark(rgb(243 136 59), rgb(245 154 86));
+  --viz-series-3: light-dark(rgb(93 201 119), rgb(116 213 139));
+  --viz-series-4: light-dark(rgb(235 119 177), rgb(240 143 192));
+  --viz-series-5: light-dark(rgb(155 121 236), rgb(170 145 239));
+  --viz-series-6: light-dark(rgb(58 185 177), rgb(90 203 194));
+
+  /* Internal implementation variables; not part of the agent contract. */
+  --font-sans:
+    -apple-system-body, ui-sans-serif, -apple-system, system-ui, &quot;Segoe UI&quot;,
+    Helvetica, &quot;Apple Color Emoji&quot;, Arial, sans-serif, &quot;Segoe UI Emoji&quot;,
+    &quot;Segoe UI Symbol&quot;;
+  --font-mono:
+    ui-monospace, SFMono-Regular, &quot;SF Mono&quot;, Menlo, Consolas, &quot;Liberation Mono&quot;,
+    monospace;
+  --font-size-normal: max(11px, var(--font-size-base));
+  --font-size-tooltip: calc(var(--font-size-base) - 1px);
+  --font-size-small: max(11px, calc(var(--font-size-base) - 2px));
+  --font-size-h1: calc(var(--font-size-normal) * 1.7142857143);
+  --font-size-h2: calc(var(--font-size-normal) * 1.4285714286);
+  --font-size-h3: calc(var(--font-size-normal) * 1.2857142857);
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --icon-size: 16px;
+  --line-height-normal: calc(var(--font-size-normal) * 1.5);
+  --line-height-tooltip: calc(var(--font-size-tooltip) * 1.4285714286);
+  --line-height-small: calc(var(--font-size-small) + 4px);
+  --corner-shape: round;
+  --radius: var(--border-radius-lg, 8px);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px -1px rgb(0 0 0 / 8%);
+  --checkmark-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 17 17&#x27;%3E%3Cpath d=&#x27;M12.8961 3.64101C13.1297 3.41418 13.4984 3.37523 13.7779 3.56581C14.0571 3.75635 14.1554 4.11331 14.0299 4.41347L13.9615 4.53847L7.71151 13.7045C7.59411 13.8767 7.4063 13.9877 7.19881 14.0072C6.99136 14.0267 6.78564 13.9533 6.63826 13.806L2.88826 10.056L2.79842 9.9457C2.6192 9.67407 2.64927 9.30496 2.88826 9.06581C3.12738 8.82669 3.49647 8.79676 3.76815 8.97597L3.8785 9.06581L7.03084 12.2182L12.8053 3.74941L12.8961 3.64101Z&#x27;/%3E%3C/svg%3E&quot;);
+
+  /* Legacy aliases; not part of the current agent contract. */
+  --viz-bg: transparent;
+  --viz-panel: var(--card);
+  --viz-border: var(--border);
+  --viz-text: var(--foreground);
+  --viz-muted: var(--muted-foreground);
+  --viz-accent: var(--primary);
+  --viz-accent-text: var(--primary-foreground);
+  --viz-accent-bg: var(--accent);
+  --viz-font-size: var(--font-size-base);
+  --viz-warning: var(--destructive);
+}
+
+:root[data-theme=&quot;light&quot;] {
+  color-scheme: light;
+}
+
+:root[data-theme=&quot;dark&quot;] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html &gt; body {
+  /* Preserve MCP aliases for older inline renderers without creating :root cycles. */
+  --color-background-primary: var(
+    --background,
+    light-dark(rgb(255 255 255), rgb(24 24 24))
+  );
+  --color-text-primary: var(
+    --foreground,
+    light-dark(rgb(26 28 31), rgb(255 255 255))
+  );
+  --color-border-secondary: var(
+    --border,
+    light-dark(rgb(26 28 31 / 8%), rgb(255 255 255 / 8.2%))
+  );
+
+  margin: 0;
+  padding: var(--visualize-paint-gutter, 0px);
+  color: var(--foreground);
+  background: transparent !important;
+  font-family: var(--font-sans) !important;
+  -webkit-font-smoothing: antialiased;
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-weight: var(--font-weight-normal);
+}
+
+.cursor-interaction {
+  cursor: var(--cursor-interaction, pointer);
+}
+
+a {
+  color: color-mix(in srgb, var(--viz-accent) 80%, var(--viz-text) 20%);
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+  text-underline-offset: 2px;
+  font-weight: inherit;
+}
+
+a:is(:hover, :focus-visible) {
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 0.5px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-block: 0;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+.table {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: calc(var(--font-size-base) * 1.5);
+  line-height: 1.3333333333;
+}
+
+h2 {
+  font-size: calc(var(--font-size-base) * 1.25);
+  line-height: 1.4;
+}
+h3 {
+  font-size: calc(var(--font-size-base) * 1.125);
+  line-height: 1.5555555556;
+}
+h4 {
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+}
+h5,
+h6 {
+  font-size: var(--font-size-base);
+  line-height: calc(var(--font-size-base) * 1.625);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+b,
+strong,
+th {
+  font-weight: 600;
+}
+
+code:not(pre code) {
+  display: inline;
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+  corner-shape: var(--corner-shape);
+  background: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  word-break: break-word;
+}
+pre,
+pre code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.table {
+  width: 100%;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: calc(var(--font-size-base) * 0.875);
+  line-height: calc(var(--font-size-base) * 1.625);
+  font-family: var(--font-sans);
+}
+
+.table :is(th, td) {
+  padding-block: 10px;
+  padding-inline: 0 24px;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+  border-bottom-color: color-mix(in srgb, var(--foreground) 5%, transparent);
+}
+.table :is(th, td):not(:last-child) {
+  padding-inline-end: calc(var(--font-size-base) * 1.5);
+}
+
+.table-responsive &gt; .table :is(th, td) {
+  overflow-wrap: break-word;
+}
+
+.table :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+.table :is(caption, thead th) {
+  font-weight: 600;
+}
+
+.table thead :is(th, td) {
+  border-bottom-color: var(--border-strong, var(--input));
+  padding-block: calc(var(--font-size-base) / 2);
+  line-height: var(--font-size-base);
+}
+
+.table tbody tr:last-child :is(th, td) {
+  border-bottom: 0;
+}
+.table tbody :is(th, td) {
+  padding-block: calc(var(--font-size-base) * 0.625);
+}
+
+.table.table-sm :is(th, td) {
+  padding-block: 8px;
+}
+
+.table.table-sm :is(th, td):not(:last-child) {
+  padding-inline-end: 16px;
+}
+
+.table :is(.text-end, [align=&quot;right&quot;]) {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.table :is(.text-center, [align=&quot;center&quot;]) {
+  text-align: center;
+}
+
+.table .text-nowrap {
+  white-space: nowrap;
+}
+
+#widget {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  padding: 0;
+  background: transparent !important;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  border-radius: var(--radius-2xl);
+  corner-shape: var(--corner-shape);
+  color: var(--card-foreground);
+  background: var(--card);
+}
+
+.widget {
+  min-width: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  box-shadow: 0 0 0 0.5px var(--border-strong, var(--border));
+  color: var(--foreground);
+  background: var(--background);
+}
+
+#widget &gt; :not(.card, .widget, .progress) {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.tooltip {
+  position: fixed;
+  z-index: 50;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: min(
+    20rem,
+    var(--tooltip-available-width, calc(100vw - 10px)),
+    calc(100vw - 10px)
+  );
+  max-height: min(
+    var(--tooltip-available-height, calc(100vh - 10px)),
+    calc(100vh - 10px)
+  );
+  border: 1px solid var(--border);
+  corner-shape: var(--corner-shape);
+  overflow-wrap: break-word;
+  white-space: normal;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-sans);
+  padding: 5px 12px;
+  border-color: color-mix(
+    in oklab,
+    light-dark(var(--primary-foreground), var(--foreground)) 5%,
+    transparent
+  );
+  border-radius: var(--radius-2xl);
+  color: light-dark(var(--primary-foreground), var(--foreground));
+  background: light-dark(var(--foreground), var(--popover));
+  box-shadow: 0 8px 18px rgb(15 23 42 / 20%);
+  letter-spacing: -0.15px;
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.viz-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(max(180px, 24%), 1fr));
+  gap: 10px;
+}
+
+.viz-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.viz-stat-value {
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-medium);
+  line-height: 1.25;
+}
+
+.viz-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+hr {
+  width: 100%;
+  height: 1px;
+  margin-block: 6px;
+  border: 0;
+  background: var(--border);
+}
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
+.progress {
+  display: flex;
+  height: 8px;
+  margin-block: calc((var(--line-height-normal, 1.5em) - 8px) / 2);
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+}
+
+.progress-bar:only-child {
+  border-radius: var(--radius-full);
+}
+
+.progress-bar {
+  height: 100%;
+  flex-shrink: 0;
+  border: 0;
+  background: var(--viz-series-1);
+}
+
+.viz-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  color: color-mix(in srgb, var(--foreground) 40%, var(--muted-foreground));
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-family: var(--font-sans);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1;
+}
+
+small,
+.text-small {
+  font-size: var(--font-size-small);
+  line-height: var(--line-height-small);
+}
+
+.text-muted {
+  color: var(--muted-foreground);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.viz-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.viz-controls &gt; .form-label {
+  display: grid;
+  min-width: min(100%, 260px);
+  flex: 1 1 280px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 12px;
+  margin-bottom: 0;
+}
+
+.viz-controls &gt; .form-label &gt; :is(.form-control, .form-range, .form-select) {
+  grid-column: 1 / -1;
+}
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}
+
+/* Match inline alignment without overriding a containing flex or grid layout. */
+.btn,
+.nav-link,
+.form-control,
+.form-select,
+.form-range,
+.form-check {
+  vertical-align: middle;
+}
+
+.btn,
+.nav-link {
+  --btn-size: calc(12px + 2 * var(--control-spacing, 12px));
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: inherit;
+  font-family: var(--font-sans);
+  height: fit-content;
+  min-height: var(--btn-size);
+  padding-inline: var(--control-spacing, 12px);
+  border-color: transparent;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.btn {
+  border-color: var(--border);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+}
+
+/* Codex Button size=&quot;compact&quot;; appearance stays with the button variant. */
+.btn-sm {
+  --btn-size: 24px;
+  padding-inline: 8px;
+  font-size: calc(var(--font-size-base) * 12 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 12 / 16), 1px);
+  line-height: 16px;
+}
+
+.btn:is(.btn-block, .viz-tile) {
+  inline-size: 100%;
+}
+
+.btn.viz-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+a.btn {
+  cursor: var(--cursor-interaction, pointer);
+  text-decoration: none;
+}
+
+.btn:not(:disabled):hover {
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-link:not(:disabled):not([aria-disabled=&quot;true&quot;]):hover {
+  background: color-mix(in srgb, var(--foreground) 10%, transparent);
+}
+
+.btn-primary {
+  border-color: var(--border);
+  color: var(--primary-foreground);
+  background: var(--foreground);
+  background-clip: border-box;
+}
+
+.btn-primary .text-muted {
+  color: color-mix(in srgb, var(--primary-foreground) 50%, transparent);
+}
+
+.btn-primary:not(:disabled):hover {
+  background: color-mix(in srgb, var(--foreground) 80%, transparent);
+  background-clip: border-box;
+}
+
+.btn-ghost {
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.btn-ghost:not(:disabled):hover {
+  color: var(--muted-foreground);
+  background: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}
+
+/* Shared preview chrome; product styles stay inside each variant. */
+.viz-dotted-background {
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--foreground) 14%, transparent) 0.8px,
+    transparent 0.8px
+  );
+  background-position: center;
+  background-size: 16px 16px;
+}
+
+.viz-carousel {
+  position: relative;
+  min-width: 0;
+}
+
+.viz-carousel:has(&gt; .viz-carousel-controls) {
+  min-height: calc(60px + var(--viz-carousel-picker-height, 0px));
+  padding-bottom: 60px;
+}
+
+.viz-carousel &gt; [data-variant][hidden] {
+  display: none !important;
+}
+
+.viz-carousel &gt; [data-variant] {
+  isolation: isolate;
+}
+
+.viz-carousel-controls {
+  --viz-carousel-hover: light-dark(
+    color-mix(in srgb, var(--foreground) 5.4%, transparent),
+    color-mix(in srgb, var(--foreground) 7.8%, transparent)
+  );
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 50%;
+  display: flex;
+  width: max-content;
+  /* Leave room for the host&#x27;s design-controls launcher at the trailing edge. */
+  max-width: calc(100% - 96px);
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-sans);
+  /* Match the settings dropdown chrome independently of the content font size. */
+  font-size: 13px;
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+  transform: translateX(-50%);
+  user-select: none;
+}
+
+/* Keep authored mockup button styles out of the shared carousel chrome. */
+.viz-carousel-controls button,
+.viz-carousel-picker &gt; summary {
+  display: flex !important;
+  height: auto !important;
+  min-height: 30px;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px;
+  padding: 0 6px !important;
+  -webkit-app-region: no-drag;
+  border: 0 !important;
+  border-radius: 14px !important;
+  color: inherit !important;
+  background: transparent !important;
+  font: inherit !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-picker &gt; summary {
+  position: relative;
+  isolation: isolate;
+}
+
+.viz-carousel-controls &gt; button {
+  --icon-size: 16px;
+  width: 30px !important;
+  padding: 0 !important;
+}
+
+.viz-carousel-picker &gt; summary {
+  padding-inline: 12px !important;
+}
+
+.viz-carousel-controls .viz-carousel-caret {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  margin: 0;
+  color: inherit;
+  transform: rotate(180deg);
+}
+
+.viz-carousel-controls &gt; button &gt; svg,
+.viz-carousel-controls .viz-carousel-caret,
+.viz-carousel-count {
+  opacity: 0.5;
+}
+
+.viz-carousel-controls &gt; button::before,
+.viz-carousel-picker &gt; summary::before {
+  position: absolute;
+  z-index: -1;
+  inset: 3px;
+  border-radius: 12px;
+  content: &quot;&quot;;
+  pointer-events: none;
+}
+
+.viz-carousel-controls &gt; button:hover::before,
+.viz-carousel-picker &gt; summary:hover::before {
+  background: var(--viz-carousel-hover);
+}
+
+.viz-carousel-controls &gt; button,
+.viz-carousel-controls [data-lucide],
+.viz-carousel-controls .lucide {
+  flex-shrink: 0;
+}
+
+.viz-carousel-picker {
+  min-width: 0;
+}
+
+.viz-carousel-picker &gt; summary {
+  min-width: 0;
+  list-style: none;
+}
+
+.viz-carousel-picker &gt; summary::-webkit-details-marker {
+  display: none;
+}
+
+.viz-carousel-count {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.viz-carousel-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.viz-carousel-options {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  left: 0;
+  display: flex;
+  max-height: 240px;
+  flex-direction: column;
+  gap: 2px;
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--background);
+  box-shadow: 0 4px 12px light-dark(rgb(0 0 0 / 6%), rgb(0 0 0 / 25%));
+}
+
+.viz-carousel-options &gt; button {
+  border-radius: max(0px, calc(var(--radius-lg) - 5px)) !important;
+  width: 100% !important;
+  min-height: 28px;
+  justify-content: flex-start !important;
+  padding: 4px 8px !important;
+  font-size: var(--font-size-small) !important;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.viz-carousel-options &gt; [aria-current=&quot;true&quot;],
+.viz-carousel-options &gt; button:hover {
+  background: var(--viz-carousel-hover) !important;
+}
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled=&quot;true&quot;] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+[data-lucide] {
+  stroke-width: 1.6;
+}
+
+.form-label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--foreground);
+}
+
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0 8px;
+  outline: none;
+  border: 1px solid var(--input);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding-inline: calc(4px + var(--control-spacing, 12px) / 2);
+  border-color: var(--input);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--popover) 96%, transparent);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.4285714286;
+}
+.form-control:is(
+  [type=&quot;file&quot;],
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;],
+  [type=&quot;color&quot;]
+) {
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  line-height: 18px;
+}
+.form-control:is(
+  [type=&quot;date&quot;],
+  [type=&quot;datetime-local&quot;],
+  [type=&quot;month&quot;],
+  [type=&quot;week&quot;]
+) {
+  padding-inline: var(--control-spacing, 12px);
+}
+
+.form-control::placeholder {
+  color: var(--muted-foreground);
+}
+
+.form-control[type=&quot;file&quot;] {
+  overflow: hidden;
+  cursor: var(--cursor-interaction, pointer);
+  padding: 0;
+}
+
+.form-control[type=&quot;file&quot;]::file-selector-button {
+  padding: 0 8px;
+  border: 0;
+  border-right: 1px solid var(--input);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: inherit;
+  font: inherit;
+  min-height: calc(10px + 2 * var(--control-spacing, 12px));
+  padding-inline: var(--control-spacing, 12px);
+  margin-inline-end: var(--control-spacing, 12px);
+}
+
+.form-control[type=&quot;file&quot;]:not(:disabled):hover::file-selector-button {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}
+
+.form-control-color[type=&quot;color&quot;] {
+  width: 40px;
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  padding: 3px;
+  cursor: var(--cursor-interaction, pointer);
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.form-control-color[type=&quot;color&quot;]::-webkit-color-swatch {
+  border: 0;
+  border-radius: calc(var(--radius-lg) - 4px);
+  corner-shape: var(--corner-shape);
+}
+
+textarea.form-control {
+  height: auto;
+  resize: vertical;
+  min-height: 96px;
+  padding: 8px 10px;
+}
+
+.form-control:focus-visible {
+  border-color: var(--ring);
+  box-shadow: none;
+}
+.form-control:disabled {
+  color: var(--muted-foreground);
+  background: color-mix(in srgb, var(--foreground) 5%, transparent);
+  opacity: 1;
+}
+.form-control[aria-invalid=&quot;true&quot;] {
+  border-color: var(--red);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--red) 20%, transparent);
+}
+
+.form-control:disabled,
+.form-select:disabled {
+  cursor: not-allowed;
+}
+
+.form-select {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: fit-content;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  margin: 0;
+  /* The secondary icon role is 14px at compact density and 16px at web density. */
+  --icon-size: calc(10px + var(--control-spacing, 12px) / 2);
+  /* Settings dropdowns retain a 12px inset and a 4px text-to-chevron gap. */
+  padding: 0 calc(16px + var(--icon-size)) 0 12px;
+  outline: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  corner-shape: var(--corner-shape);
+  color: var(--foreground);
+  background-color: var(--secondary);
+  background-image:
+    linear-gradient(
+      45deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    ),
+    linear-gradient(
+      135deg,
+      transparent calc(50% - 0.6px),
+      var(--muted-foreground) calc(50% - 0.6px) calc(50% + 0.6px),
+      transparent calc(50% + 0.6px)
+    );
+  background-position:
+    calc(100% - 12px - var(--icon-size) / 2) 50%,
+    calc(100% - 12px - var(--icon-size) * 0.18) 50%;
+  background-repeat: no-repeat;
+  background-size: calc(var(--icon-size) * 0.32) calc(var(--icon-size) * 0.32);
+  cursor: var(--cursor-interaction, default);
+  font-size: calc(var(--font-size-base) * 14 / 16);
+  font-size: round(nearest, calc(var(--font-size-base) * 14 / 16), 1px);
+  font-weight: var(--font-weight-normal);
+  line-height: 18px;
+}
+
+.form-select :is(option, optgroup) {
+  color: var(--popover-foreground);
+  background-color: var(--popover);
+}
+
+.form-select :is(option, optgroup):disabled {
+  color: var(--muted-foreground);
+}
+
+.form-select:not(:disabled):hover {
+  background-color: light-dark(
+    color-mix(in srgb, var(--foreground) 5.5%, transparent),
+    color-mix(in srgb, var(--foreground) 8%, transparent)
+  );
+}
+
+.form-select:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.form-select:disabled {
+  opacity: 0.4;
+}
+
+.form-check {
+  display: flex;
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  align-items: center;
+  gap: 6px;
+}
+
+.form-check-input {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  margin: 0;
+  border: 1px solid var(--input);
+  color: var(--primary-foreground);
+  background-color: transparent;
+  cursor: var(--cursor-interaction, default);
+  transition:
+    background-color 150ms,
+    border-color 150ms,
+    box-shadow 150ms;
+}
+
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+  corner-shape: round;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  width: calc(10px + var(--control-spacing, 12px) / 2);
+  height: calc(10px + var(--control-spacing, 12px) / 2);
+  border-color: var(--border-strong, var(--input));
+  border-radius: calc(var(--radius-sm) / 2);
+  background-color: transparent;
+  color: var(--foreground);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input:not(:disabled):not(:checked):hover {
+  background-color: var(--card);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:is(:checked, :indeterminate) {
+  border-color: var(--border-strong, var(--input));
+  background-color: color-mix(in srgb, var(--popover) 96%, transparent);
+}
+
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:checked::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--primary-foreground);
+  content: &quot;&quot;;
+  mask: var(--checkmark-image) center / 12px 12px no-repeat;
+  background-color: var(--foreground);
+}
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;checkbox&quot;]:indeterminate::before {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 65%;
+  height: 6.65%;
+  margin: auto;
+  border-radius: var(--radius-full);
+  background: var(--foreground);
+  mask: none;
+  content: &quot;&quot;;
+}
+
+.form-check-input[type=&quot;radio&quot;] {
+  border-radius: var(--radius-full);
+  width: 16px;
+  height: 16px;
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--input);
+}
+
+.form-check-input[type=&quot;radio&quot;]:checked {
+  border: 0;
+  background: radial-gradient(
+    circle,
+    var(--primary-foreground) 0 3px,
+    var(--foreground) 3px
+  );
+  box-shadow: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;]:focus-visible {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-check:not(.form-switch) .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+}
+.form-check:not(.form-switch) .form-check-input[type=&quot;radio&quot;]:disabled,
+.form-check:not(.form-switch)
+  .form-check-input[type=&quot;radio&quot;]:disabled
+  + .form-check-label {
+  opacity: 0.5;
+}
+
+.form-switch .form-check-input:disabled,
+.form-switch .form-check-input:disabled + .form-check-label {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.form-check-label {
+  color: var(--foreground);
+  cursor: var(--cursor-interaction, default);
+}
+
+.form-switch .form-check-input {
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: var(--muted);
+  box-shadow: none;
+  transition: background-color 200ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+.form-switch .form-check-input::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(var(--primary-foreground), var(--foreground));
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+  content: &quot;&quot;;
+  transform: translate(2px, -50%);
+  transition: transform 200ms cubic-bezier(0, 0, 0.2, 1);
+  border-color: #fff;
+  background: #fff;
+}
+
+.form-switch .form-check-input:checked {
+  background: var(--blue);
+}
+
+.form-switch .form-check-input:checked::before {
+  transform: translate(14px, -50%);
+}
+
+.form-switch .form-check-input:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+  outline: none;
+}
+
+.form-range {
+  appearance: none;
+  display: block;
+  width: 100%;
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  accent-color: var(--primary);
+  height: calc(12px + 2 * var(--control-spacing, 12px));
+  min-height: calc(12px + 2 * var(--control-spacing, 12px));
+  outline: none;
+  border-radius: var(--radius-full);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.form-range::-webkit-slider-runnable-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  margin-top: -9px;
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Outline the native track and thumb, preserving the larger input hit area. */
+.form-range:focus-visible::-webkit-slider-runnable-track {
+  outline: 2px auto Highlight;
+  outline-color: -webkit-focus-ring-color;
+}
+
+.form-range::-moz-range-track {
+  background: var(--form-range-track, var(--border));
+  height: 2px;
+  border-radius: var(--radius-full);
+}
+
+.form-range::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  border-color: transparent;
+  background: currentColor;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-range:focus-visible::-moz-range-thumb {
+  outline: 2px solid Highlight;
+  outline-offset: 2px;
+}
+
+.form-range:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.btn:not(.btn-primary, .viz-tile):is(
+  [aria-pressed=&quot;true&quot;],
+  [aria-selected=&quot;true&quot;],
+  .is-selected
+) {
+  border-color: transparent;
+  color: var(--primary-foreground);
+  background: var(--blue);
+}
+
+.btn.viz-tile:is([aria-pressed=&quot;true&quot;], [aria-selected=&quot;true&quot;], .is-selected) {
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
+}
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline-offset: 2px;
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ring);
+}
+
+.viz-carousel-controls :is(button, summary):focus-visible {
+  outline: 2px solid var(--ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* Web recipes are the default, including on renderers without inline style queries. */
+@supports (border-radius: if(style(--corner-shape: round): 1px; else: 2px)) {
+  /* Match the host&#x27;s proportional text-sm scale at every text preference. */
+  .tooltip,
+  .viz-badge,
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 14 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 13 / 14), 1px)
+    );
+  }
+
+  .btn-sm {
+    font-size: if(
+      style(--corner-shape: round): round(
+          nearest,
+          calc(var(--font-size-base) * 12 / 16),
+          1px
+        );
+        else: round(nearest, calc(var(--font-size-base) * 12 / 14), 1px)
+    );
+  }
+
+  .btn,
+  .nav-link,
+  .form-select {
+    border-radius: if(
+      style(--corner-shape: round): var(--radius-full); else: var(--radius-lg)
+    );
+  }
+
+  .form-check:not(.form-switch) .form-check-input[type=&quot;checkbox&quot;] {
+    border-radius: if(
+      style(--corner-shape: round): calc(var(--radius-sm) / 2);
+        else: calc(var(--radius-lg) * 0.4)
+    );
+  }
+
+  .tooltip {
+    font-weight: if(
+      style(--corner-shape: round): 600; else: var(--font-weight-normal)
+    );
+  }
+}
+
+@media (pointer: coarse) {
+  .viz-carousel:has(&gt; .viz-carousel-controls) {
+    min-height: calc(76px + var(--viz-carousel-picker-height, 0px));
+    padding-bottom: 76px;
+  }
+
+  .btn,
+  .nav-link,
+  .viz-carousel-controls button,
+  .viz-carousel-picker &gt; summary,
+  .form-control,
+  .form-select {
+    --btn-size: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  /* Keep small-screen WebKit from zooming when a text field receives focus. */
+  .form-control,
+  .form-select {
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+  .form-control:is(
+    [type=&quot;file&quot;],
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;week&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;color&quot;]
+  ) {
+    height: 44px;
+    min-height: 44px;
+    font-size: max(16px, calc(var(--font-size-base) * 14 / 16));
+    font-size: max(
+      16px,
+      round(nearest, calc(var(--font-size-base) * 14 / 16), 1px)
+    );
+  }
+
+  .form-control[type=&quot;file&quot;]::file-selector-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .form-control-color[type=&quot;color&quot;] {
+    width: 44px;
+    height: 44px;
+  }
+
+  .form-control:is(
+    [type=&quot;date&quot;],
+    [type=&quot;datetime-local&quot;],
+    [type=&quot;month&quot;],
+    [type=&quot;time&quot;],
+    [type=&quot;week&quot;]
+  ) {
+    min-width: 0;
+    max-width: 100%;
+    padding-block: 8px;
+  }
+
+  .form-check {
+    min-height: 44px;
+    padding-inline: 15px;
+  }
+
+  .form-check-input {
+    position: relative;
+  }
+
+  .form-check-input::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    content: &quot;&quot;;
+    transform: translate(-50%, -50%);
+  }
+
+  .form-check-label {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .form-range {
+    height: 44px;
+    touch-action: pan-y;
+  }
+}
+
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#widget &gt; svg {
+  width: 100%;
+}
+
+/* Model-authored chart rules can otherwise stretch icons after these styles load. */
+svg.lucide {
+  display: block;
+  width: var(--icon-size) !important;
+  height: var(--icon-size) !important;
+  flex: none;
+  margin: 0 !important;
+  stroke-width: 1.6;
+}
+
+.text-warning,
+.text-destructive {
+  color: var(--destructive);
+}
+
+html&gt;body{padding:0}&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;script type=&quot;application/json&quot; id=&quot;codex-visualization-widget-state&quot;&gt;__CODEX_VISUALIZATION_WIDGET_STATE__&lt;/script&gt;
+&lt;script&gt;(() =&gt; {
+  const root = document.documentElement;
+  const mediaQuery = globalThis.matchMedia(&quot;(prefers-color-scheme: dark)&quot;);
+  const apply = Reflect.apply;
+  const isArray = Array.isArray;
+  const hasOwn = Object.hasOwn;
+  const parentWindow = globalThis.parent;
+  const stringify = JSON.stringify;
+  const parse = JSON.parse;
+  const encode = TextEncoder.prototype.encode.bind(new TextEncoder());
+  const initialStateElement = document.getElementById(
+    &quot;codex-visualization-widget-state&quot;,
+  );
+  const initialGlobals = parse(initialStateElement?.textContent ?? &quot;{}&quot;);
+  initialStateElement?.remove();
+  /** @type {Record&lt;string, unknown&gt; | null} */
+  let state = initialGlobals.widgetState ?? null;
+  const statePersistence = initialGlobals.statePersistence ?? &quot;none&quot;;
+  let nextStateRequestId = 0;
+  /** @type {Map&lt;number, { resolve: () =&gt; void; reject: (error: Error) =&gt; void; timeout: ReturnType&lt;typeof globalThis.setTimeout&gt;; serializedState: string }&gt;} */
+  const pendingStateWrites = new Map();
+  const persistenceError = () =&gt;
+    Object.assign(
+      new Error(&quot;The host could not persist the widget state update&quot;),
+      {
+        code: -32000,
+        data: { code: &quot;widget_state_persistence_failed&quot;, retryable: false },
+      },
+    );
+  /**
+   * @param {object} prototype
+   * @param {string} property
+   */
+  const getPrototypeGetter = (prototype, property) =&gt; {
+    // oxlint-disable-next-line typescript/unbound-method -- invoked through captured Reflect.apply
+    const getter = Object.getOwnPropertyDescriptor(prototype, property)?.get;
+    if (getter == null) {
+      throw new Error(`Missing ${property} getter`);
+    }
+    return getter;
+  };
+  const getMessageData = getPrototypeGetter(MessageEvent.prototype, &quot;data&quot;);
+  const getMessagePorts = getPrototypeGetter(MessageEvent.prototype, &quot;ports&quot;);
+  const getMessageSource = getPrototypeGetter(MessageEvent.prototype, &quot;source&quot;);
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const addHostMessageListener = MessagePort.prototype.addEventListener;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const postHostMessage = MessagePort.prototype.postMessage;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const startHostPort = MessagePort.prototype.start;
+  // oxlint-disable-next-line typescript/unbound-method -- captured before the untrusted fragment runs
+  const stopMessagePropagation = Event.prototype.stopImmediatePropagation;
+  /** @type {MessagePort | null} */
+  let hostPort = null;
+  const postToHost = (type, payload) =&gt; {
+    if (hostPort != null) {
+      apply(postHostMessage, hostPort, [{ type, ...payload }]);
+    }
+  };
+  const openExternal = ({ href }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;open-external&quot;, { href });
+    }
+  };
+  const sendFollowUpMessage = ({ context, prompt, title }) =&gt; {
+    if (globalThis.navigator.userActivation?.isActive === true) {
+      postToHost(&quot;follow-up&quot;, { context, prompt, title });
+    }
+    return Promise.resolve();
+  };
+  /**
+   * @param {Record&lt;string, unknown&gt; | ((previous: Record&lt;string, unknown&gt; | null) =&gt; Record&lt;string, unknown&gt;)} next
+   * @returns {Promise&lt;void&gt;}
+   */
+  const setWidgetState = async (next) =&gt; {
+    const nextState = typeof next === &quot;function&quot; ? next(state) : next;
+    if (
+      nextState == null ||
+      typeof nextState !== &quot;object&quot; ||
+      isArray(nextState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const inputState = stringify(
+      nextState,
+      (_key, /** @type {unknown} */ value) =&gt; {
+        if (
+          typeof value === &quot;undefined&quot; ||
+          typeof value === &quot;function&quot; ||
+          typeof value === &quot;symbol&quot; ||
+          (typeof value === &quot;number&quot; &amp;&amp; !Number.isFinite(value))
+        ) {
+          throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+        }
+        return value;
+      },
+    );
+    const parsedState = parse(inputState);
+    if (
+      parsedState == null ||
+      typeof parsedState !== &quot;object&quot; ||
+      isArray(parsedState)
+    ) {
+      throw new TypeError(&quot;Widget state must be a JSON object&quot;);
+    }
+    const storedState = {
+      modelContent: null,
+      privateContent: null,
+      ...parsedState,
+    };
+    const serializedState = stringify(storedState);
+    if (encode(serializedState).length &gt; 16 * 1024) {
+      throw new TypeError(
+        &quot;Widget state must be a JSON object of at most 16 KiB&quot;,
+      );
+    }
+    if (
+      hasOwn(storedState, &quot;imageIds&quot;) &amp;&amp;
+      (!isArray(storedState.imageIds) ||
+        storedState.imageIds.some(
+          (/** @type {unknown} */ id) =&gt; typeof id !== &quot;string&quot;,
+        ))
+    ) {
+      throw new TypeError(&quot;Widget state imageIds must be an array of strings&quot;);
+    }
+    if (storedState.imageIds?.length &gt; 0) {
+      throw Object.assign(
+        new TypeError(&quot;Visualization state does not support image attachments&quot;),
+        { code: -32602, data: { code: &quot;images_unsupported&quot; } },
+      );
+    }
+    state = storedState;
+    globalThis.openai.widgetState = state;
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: { widgetState: state } },
+      }),
+    );
+    if (statePersistence === &quot;none&quot;) {
+      throw persistenceError();
+    }
+    const id = ++nextStateRequestId;
+    return new Promise((resolve, reject) =&gt; {
+      const timeout = globalThis.setTimeout(() =&gt; {
+        pendingStateWrites.delete(id);
+        reject(persistenceError());
+      }, 30_000);
+      pendingStateWrites.set(id, { resolve, reject, timeout, serializedState });
+      postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+    });
+  };
+  const mockElement = document.getElementById(&quot;codex-connector-mocks&quot;);
+  const connectorGlobals = {};
+  if (mockElement != null) {
+    const values = new Map(Object.entries(parse(mockElement.textContent)));
+    mockElement.remove();
+    connectorGlobals.visualizationData = {
+      updates: Array.from(values, ([name, value]) =&gt; ({
+        name,
+        revision: 1,
+        state: &quot;ready&quot;,
+        value: { type: &quot;json&quot;, value },
+      })),
+    };
+    connectorGlobals.visualization = {
+      /** @param {string} name @param {(value: unknown) =&gt; void} callback */
+      onData(name, callback) {
+        if (typeof callback !== &quot;function&quot;) {
+          throw new TypeError(&quot;onData requires a callback&quot;);
+        }
+        try {
+          callback(values.get(name));
+        } catch (error) {
+          // oxlint-disable-next-line no-console -- Keep authored callback failures local.
+          console.error(&quot;Live visualization data callback failed&quot;, error);
+        }
+        // A static preview delivers the current fixture once per subscription.
+        return () =&gt; {};
+      },
+    };
+  }
+  const syncTheme = () =&gt; {
+    const theme = mediaQuery.matches ? &quot;dark&quot; : &quot;light&quot;;
+    root.dataset.theme = theme;
+    globalThis.openai = {
+      ...globalThis.openai,
+      ...connectorGlobals,
+      openExternal,
+      sendFollowUpMessage,
+      setWidgetState,
+      theme,
+      visualizationStyleVariables: {},
+      visualizationTheme: theme,
+      widgetState: state,
+      statePersistence,
+      stateModelContext: &quot;none&quot;,
+    };
+    globalThis.dispatchEvent(
+      new CustomEvent(&quot;openai:set_globals&quot;, {
+        detail: { globals: globalThis.openai },
+      }),
+    );
+  };
+  const sendHeight = () =&gt; {
+    postToHost(&quot;height&quot;, {
+      height: Math.ceil(
+        Math.max(
+          document.body.scrollHeight,
+          document.body.getBoundingClientRect().height,
+        ),
+      ),
+    });
+  };
+
+  globalThis.addEventListener(
+    &quot;message&quot;,
+    (event) =&gt; {
+      const data = apply(getMessageData, event, []);
+      const ports = apply(getMessagePorts, event, []);
+      const source = apply(getMessageSource, event, []);
+      if (
+        hostPort != null ||
+        source !== parentWindow ||
+        typeof data !== &quot;object&quot; ||
+        data?.type !== &quot;codex-visualization-initialize&quot; ||
+        !isArray(ports) ||
+        ports.length !== 1
+      ) {
+        return;
+      }
+      apply(stopMessagePropagation, event, []);
+      const nextHostPort = ports[0];
+      try {
+        apply(addHostMessageListener, nextHostPort, [
+          &quot;message&quot;,
+          (event) =&gt; {
+            const data = apply(getMessageData, event, []);
+            if (typeof data === &quot;object&quot; &amp;&amp; data?.type === &quot;measure&quot;) {
+              sendHeight();
+            } else if (
+              typeof data === &quot;object&quot; &amp;&amp;
+              data?.type === &quot;widget-state-result&quot;
+            ) {
+              /** @type {unknown} */
+              const id = data.id;
+              if (typeof id !== &quot;number&quot;) {
+                return;
+              }
+              const pending = pendingStateWrites.get(id);
+              if (pending != null) {
+                pendingStateWrites.delete(id);
+                globalThis.clearTimeout(pending.timeout);
+                if (data.ok === true) {
+                  pending.resolve();
+                } else {
+                  pending.reject(persistenceError());
+                }
+              }
+            }
+          },
+        ]);
+        apply(startHostPort, nextHostPort, []);
+      } catch {
+        return;
+      }
+      hostPort = nextHostPort;
+      for (const [id, { serializedState }] of pendingStateWrites) {
+        postToHost(&quot;widget-state-write&quot;, { id, state: serializedState });
+      }
+      sendHeight();
+    },
+    { capture: true },
+  );
+  document.currentScript?.remove();
+  mediaQuery.addEventListener(&quot;change&quot;, syncTheme);
+  globalThis.addEventListener(&quot;click&quot;, (event) =&gt; {
+    if (event.defaultPrevented) {
+      return;
+    }
+    let element = null;
+    if (event.target instanceof globalThis.Element) {
+      element = event.target;
+    } else if (event.target instanceof globalThis.Node) {
+      element = event.target.parentElement;
+    }
+    const link = element?.closest(&quot;a[href]&quot;);
+    const href = link?.getAttribute(&quot;href&quot;);
+    if (href == null) {
+      return;
+    }
+    if (href.startsWith(&quot;#&quot;)) {
+      let id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch {
+        return;
+      }
+      const target = id.length === 0 ? root : document.getElementById(id);
+      if (
+        target == null ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      event.preventDefault();
+      postToHost(&quot;scroll-to&quot;, {
+        top: target.getBoundingClientRect().top + globalThis.scrollY,
+      });
+      return;
+    }
+    event.preventDefault();
+    openExternal({ href });
+  });
+  new ResizeObserver(sendHeight).observe(document.body);
+  syncTheme();
+})();
+&lt;/script&gt;
+&lt;div id=&quot;arokia-companion-preview&quot;&gt;
+  &lt;div class=&quot;viz-carousel viz-dotted-background&quot; aria-label=&quot;Arokia welcoming companion designs&quot;&gt;
+    &lt;section data-variant=&quot;Apricot &amp; Plum&quot; aria-label=&quot;Apricot and plum design&quot;&gt;&lt;div class=&quot;arokia-design&quot; data-design=&quot;apricot&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+    &lt;section data-variant=&quot;Ivory &amp; Blue&quot; aria-label=&quot;Ivory and blue design&quot; hidden&gt;&lt;div class=&quot;arokia-design&quot; data-design=&quot;blue&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+    &lt;section data-variant=&quot;Rose &amp; Berry&quot; aria-label=&quot;Rose and berry design&quot; hidden&gt;&lt;div class=&quot;arokia-design&quot; data-design=&quot;rose&quot;&gt;&lt;/div&gt;&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;style&gt;
+  #arokia-companion-preview { color-scheme:light dark; }
+  #arokia-companion-preview * { box-sizing:border-box; }
+  #arokia-companion-preview .arokia-design {
+    color-scheme:light;
+    --paper:light-dark(#fff9f4,#211b23); --surface:light-dark(#fffefd,#302733);
+    --ink:light-dark(#34263d,#f9eef8); --quiet:light-dark(#756578,#c2b3c2);
+    --brand:light-dark(#67436c,#d7b1de); --on-brand:light-dark(#ffffff,#302136);
+    --wash:light-dark(#f4e5d9,#3c2c34); --accent:light-dark(#b66b49,#e8ac88);
+    --line:light-dark(#e9dcd5,#514250); --soft:light-dark(#f9f0e8,#352b30);
+    --hero:light-dark(#f5dfcf,#49313b); --radius:24px;
+    font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,sans-serif;
+    color:var(--ink); padding:20px 12px 12px; min-height:1000px;
+  }
+  #arokia-companion-preview [data-design=&quot;blue&quot;] {
+    --paper:light-dark(#f8fafb,#17232b); --surface:light-dark(#ffffff,#22333e);
+    --ink:light-dark(#233b4b,#edf5fa); --quiet:light-dark(#5c7382,#b2c6d2);
+    --brand:light-dark(#315f7b,#a2cbe7); --on-brand:light-dark(#ffffff,#162e3d);
+    --wash:light-dark(#e6eff3,#2a4351); --accent:light-dark(#a16643,#e4b394);
+    --line:light-dark(#dce6eb,#3b5363); --soft:light-dark(#f0f5f7,#243945);
+    --hero:light-dark(#e3edf1,#294352); --radius:14px;
+  }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] {
+    --paper:light-dark(#fff8f8,#2a1d24); --surface:light-dark(#fffdfd,#39272f);
+    --ink:light-dark(#452e38,#faedf2); --quiet:light-dark(#7c626e,#cdb4bf);
+    --brand:light-dark(#88445f,#e5b0c4); --on-brand:light-dark(#ffffff,#3d2030);
+    --wash:light-dark(#f2e3e9,#4a2e3b); --accent:light-dark(#926346,#e8b995);
+    --line:light-dark(#eddde3,#5b3f4b); --soft:light-dark(#fbf0f3,#3c2932);
+    --hero:light-dark(#f4dfe7,#52313f); --radius:30px;
+  }
+  #arokia-companion-preview button,#arokia-companion-preview select { font:inherit; }
+  #arokia-companion-preview button { color:inherit; }
+  #arokia-companion-preview button:disabled { opacity:.5; }
+  #arokia-companion-preview .review-bar { max-width:410px; margin:0 auto 14px; display:flex; gap:5px; flex-wrap:wrap; }
+  #arokia-companion-preview .review-bar button { border:0; padding:10px 13px; border-radius:99px; background:var(--soft); font-size:12px; font-weight:600; min-height:40px; }
+  #arokia-companion-preview .review-bar button[aria-pressed=&quot;true&quot;] { background:var(--brand);color:var(--on-brand); }
+  #arokia-companion-preview .phone { width:100%; max-width:410px; margin:auto; border:1px solid var(--line); border-radius:34px; background:var(--paper); box-shadow:0 14px 45px color-mix(in srgb,var(--ink) 9%,transparent); overflow:clip; }
+  #arokia-companion-preview .status { display:flex; justify-content:space-between; padding:15px 25px 6px;font-size:11px;font-weight:650; }
+  #arokia-companion-preview .status span:last-child { letter-spacing:2px; }
+  #arokia-companion-preview .app { min-height:790px; display:flex; flex-direction:column; }
+  #arokia-companion-preview .brandbar { display:flex; align-items:center; justify-content:space-between; padding:18px 23px;gap:12px; }
+  #arokia-companion-preview .wordmark { font:600 24px Georgia,&quot;Times New Roman&quot;,serif; letter-spacing:-.7px; }
+  #arokia-companion-preview .brand-sub { font-size:10px;letter-spacing:1.4px;text-transform:uppercase;color:var(--quiet);margin-top:4px; }
+  #arokia-companion-preview .round { display:inline-flex;align-items:center;justify-content:center;gap:7px;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--surface);border-radius:50%;font-size:13px; }
+  #arokia-companion-preview .app-main { padding:7px 23px 26px;flex:1; }
+  #arokia-companion-preview .eyebrow { font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:var(--brand);font-weight:700; }
+  #arokia-companion-preview h2 { font:400 33px/1.15 Georgia,&quot;Times New Roman&quot;,serif; letter-spacing:-.8px;margin:10px 0 12px; }
+  #arokia-companion-preview h3 { font:400 23px/1.22 Georgia,&quot;Times New Roman&quot;,serif;letter-spacing:-.3px;margin:0; }
+  #arokia-companion-preview p { font-size:14px;line-height:1.6;margin:0; }
+  #arokia-companion-preview .muted { color:var(--quiet); }
+  #arokia-companion-preview .small { font-size:12px;line-height:1.5; }
+  #arokia-companion-preview .section-label { display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px;gap:10px; }
+  #arokia-companion-preview .section-label strong { font-size:15px; font-weight:650; }
+  #arokia-companion-preview .text-button { border:0;background:transparent;color:var(--brand);font-size:12px;font-weight:650;padding:9px 0;min-height:40px; }
+  #arokia-companion-preview .primary { border:0;background:var(--brand);color:var(--on-brand);padding:15px 18px;border-radius:16px;min-height:50px;font-weight:650;font-size:14px;display:flex;align-items:center;justify-content:center;gap:9px;width:100%; }
+  #arokia-companion-preview .secondary { border:1px solid var(--line);background:var(--surface);padding:13px 15px;border-radius:16px;min-height:48px;font-size:14px;font-weight:600; }
+  #arokia-companion-preview .hero { background:var(--hero); border-radius:var(--radius);padding:24px;margin-top:20px;position:relative; }
+  #arokia-companion-preview .hero h3 { font-size:28px;max-width:260px;margin:13px 0; }
+  #arokia-companion-preview .hero .primary { margin-top:20px; }
+  #arokia-companion-preview .hero-meta { display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--quiet); }
+  #arokia-companion-preview .art-mark { position:absolute;right:20px;top:20px; width:28px;height:28px;color:var(--brand);opacity:.55; }
+  #arokia-companion-preview .activity-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:23px; }
+  #arokia-companion-preview .activity { border:0;background:var(--surface);border-radius:18px;padding:14px 2px 11px;display:flex;align-items:center;flex-direction:column;gap:10px;min-height:82px;font-size:12px;box-shadow:0 2px 0 var(--line); }
+  #arokia-companion-preview .activity svg { color:var(--brand);width:21px;height:21px; }
+  #arokia-companion-preview .chips { display:flex;flex-wrap:wrap;gap:8px; }
+  #arokia-companion-preview .chip { background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:10px 13px;min-height:44px;font-size:12px;display:inline-flex;align-items:center;gap:6px; }
+  #arokia-companion-preview .chip[aria-pressed=&quot;true&quot;] { background:var(--wash);border-color:var(--brand);color:var(--brand);font-weight:650; }
+  #arokia-companion-preview .suggestion { width:100%;text-align:left;display:flex;align-items:center;gap:14px;border:0;border-bottom:1px solid var(--line);background:transparent;padding:16px 0; }
+  #arokia-companion-preview .suggestion .tile { flex:none;width:48px;height:56px;border-radius:14px;background:var(--wash);display:grid;place-items:center;color:var(--brand); }
+  #arokia-companion-preview .suggestion .tile svg { width:21px;height:21px; }
+  #arokia-companion-preview .suggestion strong { display:block;font-size:14px;font-weight:650;line-height:1.45; }
+  #arokia-companion-preview .suggestion .meta { display:block;font-size:11px;color:var(--quiet);margin-top:5px;line-height:1.4; }
+  #arokia-companion-preview .suggestion .chev { margin-left:auto;color:var(--quiet);width:14px;flex:none; }
+  #arokia-companion-preview .plan { padding:20px;border:1px solid var(--line);border-radius:var(--radius);margin-top:10px;background:var(--surface); }
+  #arokia-companion-preview .plan h3 { font-size:22px;margin:8px 0; }
+  #arokia-companion-preview .plan .text-button { display:block; }
+  #arokia-companion-preview .collection-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px; }
+  #arokia-companion-preview .collection-cover { width:100%;text-align:left;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:18px;min-height:175px;display:flex;flex-direction:column;align-items:flex-start;gap:11px; }
+  #arokia-companion-preview .collection-cover .collection-mark { display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--wash);color:var(--brand); }
+  #arokia-companion-preview .collection-cover strong {font:400 20px/1.25 Georgia,serif;letter-spacing:-.2px;}
+  #arokia-companion-preview .collection-cover .small {margin-top:auto;}
+  #arokia-companion-preview .collection-summary {display:flex;gap:9px;flex-wrap:wrap;margin:18px 0;color:var(--quiet);font-size:12px;}
+  #arokia-companion-preview .collection-hero {margin-top:21px;background:var(--hero);padding:24px;border-radius:var(--radius);}
+  #arokia-companion-preview .collection-hero h3 {font-size:29px;margin:14px 0;}
+  #arokia-companion-preview .collection-hero .primary {margin-top:20px;}
+  #arokia-companion-preview .bottom-nav { display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border-top:1px solid var(--line);padding:10px 18px 18px;background:var(--paper); }
+  #arokia-companion-preview .bottom-nav button { border:0;background:transparent;padding:9px 3px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:10px;color:var(--quiet);min-height:48px; }
+  #arokia-companion-preview .bottom-nav button[aria-current=&quot;page&quot;] { color:var(--brand);font-weight:700; }
+  #arokia-companion-preview .bottom-nav svg { width:20px;height:20px; }
+  #arokia-companion-preview .wizard-top { display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;gap:10px; }
+  #arokia-companion-preview .chapters { display:flex;gap:5px;margin:4px 0 25px; }
+  #arokia-companion-preview .chapters span { height:4px;flex:1;background:var(--line);border-radius:9px; }
+  #arokia-companion-preview .chapters span.done { background:var(--brand); }
+  #arokia-companion-preview .choices { display:grid;gap:9px;margin:24px 0; }
+  #arokia-companion-preview .choice { border:1px solid var(--line);background:var(--surface);border-radius:17px;min-height:57px;width:100%;padding:15px 16px;text-align:left;display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.4; }
+  #arokia-companion-preview .choice .check { width:20px;height:20px;border:1px solid var(--line);border-radius:50%;margin-left:auto;flex:none;display:grid;place-items:center;font-size:12px; }
+  #arokia-companion-preview .choice[aria-pressed=&quot;true&quot;] { border-color:var(--brand);background:var(--wash); }
+  #arokia-companion-preview .choice[aria-pressed=&quot;true&quot;] .check { background:var(--brand);color:var(--on-brand);border-color:var(--brand); }
+  #arokia-companion-preview .wizard-footer { margin-top:25px; }
+  #arokia-companion-preview .wizard-footer .text-button { display:block;margin:auto; }
+  #arokia-companion-preview .context-note { background:var(--soft);border-radius:16px;padding:15px;margin-top:19px; }
+  #arokia-companion-preview .context-note strong { font-size:13px; }
+  #arokia-companion-preview .row { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+  #arokia-companion-preview .field-title { margin:23px 0 10px;font-size:13px;font-weight:650; }
+  #arokia-companion-preview blockquote { font:400 22px/1.5 Georgia,&quot;Times New Roman&quot;,serif; padding:0;margin:20px 0 8px; }
+  #arokia-companion-preview blockquote[lang=&quot;ta&quot;] { font-family:system-ui,sans-serif;font-size:17px;line-height:1.9; }
+  #arokia-companion-preview cite { font-size:12px; font-style:normal;color:var(--brand); }
+  #arokia-companion-preview .transcript { border-top:1px solid var(--line);padding-top:17px;margin-top:24px; }
+  #arokia-companion-preview .session-steps { display:grid;gap:16px;margin:27px 0; }
+  #arokia-companion-preview .session-step { display:flex;align-items:center;gap:13px;font-size:14px; }
+  #arokia-companion-preview .session-step span:first-child { width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:var(--wash);color:var(--brand);font-size:12px; }
+  #arokia-companion-preview .session-step .muted { margin-left:auto;font-size:12px; }
+  #arokia-companion-preview .switch-label { display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:14px;margin:16px 0;min-height:44px; }
+  #arokia-companion-preview input[type=&quot;checkbox&quot;] { accent-color:var(--brand);width:20px;height:20px; }
+  #arokia-companion-preview [data-design=&quot;blue&quot;] h2,#arokia-companion-preview [data-design=&quot;blue&quot;] h3 { font-family:ui-sans-serif,system-ui,sans-serif;letter-spacing:-.9px;font-weight:500; }
+  #arokia-companion-preview [data-design=&quot;blue&quot;] .activity-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #arokia-companion-preview [data-design=&quot;blue&quot;] .activity { flex-direction:row;padding:13px 16px;min-height:56px;border-radius:12px;box-shadow:none;border:1px solid var(--line); }
+  #arokia-companion-preview [data-design=&quot;blue&quot;] .hero { border-left:3px solid var(--brand); }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .greeting { text-align:center;padding-top:13px; }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .hero { padding:27px;text-align:center; }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .hero h3 { margin:14px auto; }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .hero-meta { justify-content:center; }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .art-mark { position:static;display:block;margin:0 auto 12px; }
+  #arokia-companion-preview [data-design=&quot;rose&quot;] .activity { background:transparent;border:1px solid var(--line);box-shadow:none;border-radius:99px; }
+  #arokia-companion-preview [data-large=&quot;true&quot;] .choice,#arokia-companion-preview [data-large=&quot;true&quot;] p,#arokia-companion-preview [data-large=&quot;true&quot;] .suggestion strong {font-size:17px;}
+  #arokia-companion-preview [data-large=&quot;true&quot;] .small,#arokia-companion-preview [data-large=&quot;true&quot;] .chip {font-size:14px;}
+  #arokia-companion-preview .design-label { display:flex;align-items:center;justify-content:center;gap:8px;margin:20px auto 0;color:var(--quiet);font-size:12px;flex-wrap:wrap; }
+  #arokia-companion-preview .swatch { width:15px;height:15px;border-radius:50%;background:var(--brand); }
+  #arokia-companion-preview .swatch.soft { background:var(--hero);border:1px solid var(--line); }
+  #arokia-companion-preview .screen-title:focus { outline:none; }
+  @media(max-width:450px) {
+    #arokia-companion-preview .arokia-design { padding:12px 0;min-height:1070px; }
+    #arokia-companion-preview .phone {border-radius:25px;}
+    #arokia-companion-preview .app-main {padding-left:19px;padding-right:19px;}
+    #arokia-companion-preview .brandbar {padding-left:19px;padding-right:19px;}
+    #arokia-companion-preview .hero {padding:21px;}
+    #arokia-companion-preview h2 {font-size:30px;}
+    #arokia-companion-preview .chip {padding-left:11px;padding-right:11px;}
+  }
+&lt;/style&gt;
+&lt;script&gt;
+(() =&gt; {
+  const root = document.getElementById(&#x27;arokia-companion-preview&#x27;);
+  const icon = name =&gt; `&lt;i data-lucide=&quot;${name}&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;`;
+  const escape = value =&gt; String(value).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g, c =&gt; ({&#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;}[c]));
+  const topics = [&#x27;Health &amp; disability&#x27;,&#x27;Family &amp; relationships&#x27;,&#x27;Grief &amp; loss&#x27;,&#x27;Work &amp; studies&#x27;,&#x27;Anxiety &amp; loneliness&#x27;,&#x27;Feeling low&#x27;,&#x27;Gratitude &amp; good news&#x27;,&#x27;Growing in faith&#x27;];
+  const people = [&#x27;Myself&#x27;,&#x27;Someone else&#x27;,&#x27;My family&#x27;,&#x27;Other people or a community&#x27;];
+  const situations = [&#x27;Studying&#x27;,&#x27;Working&#x27;,&#x27;Parenting&#x27;,&#x27;Caring for someone&#x27;,&#x27;Living with a disability&#x27;,&#x27;A season of change&#x27;];
+  const details = {
+    &#x27;Health &amp; disability&#x27;:[&#x27;Everyday life with a disability&#x27;,&#x27;An ongoing health condition&#x27;,&#x27;An appointment or treatment&#x27;,&#x27;Recovery&#x27;,&#x27;Caring for someone&#x27;],
+    &#x27;Family &amp; relationships&#x27;:[&#x27;Feeling connected&#x27;,&#x27;Tension at home&#x27;,&#x27;Parenting&#x27;,&#x27;Living far apart&#x27;,&#x27;Supporting a friend&#x27;],
+    &#x27;Grief &amp; loss&#x27;:[&#x27;A recent loss&#x27;,&#x27;Living with grief&#x27;,&#x27;Remembering someone&#x27;,&#x27;Supporting someone grieving&#x27;],
+    &#x27;Work &amp; studies&#x27;:[&#x27;An exam or interview&#x27;,&#x27;Pressure at work&#x27;,&#x27;Looking for work&#x27;,&#x27;A new beginning&#x27;],
+    &#x27;Anxiety &amp; loneliness&#x27;:[&#x27;Feeling worried&#x27;,&#x27;Feeling alone&#x27;,&#x27;Feeling overwhelmed&#x27;,&#x27;Looking for a quiet moment&#x27;],
+    &#x27;Gratitude &amp; good news&#x27;:[&#x27;An answered prayer&#x27;,&#x27;A new baby&#x27;,&#x27;An achievement&#x27;,&#x27;Recovery&#x27;,&#x27;Everyday gratitude&#x27;],
+    &#x27;Growing in faith&#x27;:[&#x27;Beginning to pray&#x27;,&#x27;Returning to prayer&#x27;,&#x27;Understanding Scripture&#x27;,&#x27;Making space for God&#x27;],
+    &#x27;Feeling low&#x27;:[&#x27;Finding words to pray&#x27;,&#x27;Wanting a quiet moment&#x27;,&#x27;Looking for encouragement&#x27;]
+  };
+  const tamil = {
+    &#x27;A quiet place with Jesus&#x27;:&#x27;இயேசுவுடன் ஓர் அமைதியான நேரம்&#x27;, &#x27;Welcome. Come as you are.&#x27;:&#x27;வரவேற்கிறோம்.&#x27;,
+    &#x27;A little about you will help us find a place to begin.&#x27;:&#x27;உங்களைப் பற்றி அறிந்து, உங்களுக்கேற்ற தொடக்கத்தைத் தேர்ந்தெடுப்போம்.&#x27;,
+    &#x27;Choose your language&#x27;:&#x27;உங்கள் மொழியைத் தேர்ந்தெடுங்கள்&#x27;,&#x27;Let’s begin&#x27;:&#x27;தொடங்குவோம்&#x27;,&#x27;Explore first&#x27;:&#x27;முதலில் பாருங்கள்&#x27;,
+    &#x27;Larger text&#x27;:&#x27;பெரிய எழுத்துகள்&#x27;,&#x27;Your life&#x27;:&#x27;உங்கள் வாழ்க்கை&#x27;,&#x27;What you need&#x27;:&#x27;உங்கள் தேவை&#x27;,&#x27;Your way of praying&#x27;:&#x27;உங்கள் ஜெப நேரம்&#x27;,
+    &#x27;What’s part of your life right now?&#x27;:&#x27;இப்போது உங்கள் வாழ்க்கையில் எவை பொருந்தும்?&#x27;,
+    &#x27;Choose any that fit. You can change these later.&#x27;:&#x27;பொருந்துபவற்றைத் தேர்ந்தெடுங்கள். பின்னர் மாற்றலாம்.&#x27;,
+    &#x27;What’s on your heart?&#x27;:&#x27;உங்கள் உள்ளத்தில் இருப்பது என்ன?&#x27;, &#x27;There’s room for more than one thing.&#x27;:&#x27;ஒன்றுக்கும் மேற்பட்டவற்றைத் தேர்ந்தெடுக்கலாம்.&#x27;,
+    &#x27;Which shall we begin with?&#x27;:&#x27;முதலில் எதற்காக ஜெபிப்போம்?&#x27;, &#x27;We’ll keep your other topics too.&#x27;:&#x27;மற்ற தலைப்புகளும் உங்களுக்காக இருக்கும்.&#x27;,
+    &#x27;A little more, if you’d like.&#x27;:&#x27;விரும்பினால், இன்னும் கொஞ்சம் பகிருங்கள்.&#x27;,
+    &#x27;Who would you like to pray for?&#x27;:&#x27;யாருக்காக ஜெபிக்க விரும்புகிறீர்கள்?&#x27;, &#x27;Choose everyone this topic concerns.&#x27;:&#x27;இந்தத் தலைப்பில் தொடர்புடையவர்களைத் தேர்ந்தெடுங்கள்.&#x27;,
+    &#x27;What would you welcome today?&#x27;:&#x27;இன்று உங்களுக்கு எது உதவியாக இருக்கும்?&#x27;, &#x27;Choose a starting point.&#x27;:&#x27;ஒரு தொடக்கத்தைத் தேர்ந்தெடுங்கள்.&#x27;,
+    &#x27;How familiar does prayer feel?&#x27;:&#x27;உங்கள் ஜெப அனுபவம் எப்படி?&#x27;, &#x27;We can offer as much guidance as you’d like.&#x27;:&#x27;உங்களுக்கு ஏற்ற வழிகாட்டுதலை வழங்குவோம்.&#x27;,
+    &#x27;How would you like to begin?&#x27;:&#x27;எப்படித் தொடங்க விரும்புகிறீர்கள்?&#x27;, &#x27;You can choose differently whenever you return.&#x27;:&#x27;ஒவ்வொரு முறையும் மாற்றித் தேர்ந்தெடுக்கலாம்.&#x27;,
+    &#x27;Next&#x27;:&#x27;அடுத்து&#x27;,&#x27;Back&#x27;:&#x27;பின்செல்&#x27;,&#x27;Skip for now&#x27;:&#x27;இப்போது தவிர்&#x27;,&#x27;Make this my starting point&#x27;:&#x27;இதிலிருந்து தொடங்குவோம்&#x27;,
+    &#x27;Studying&#x27;:&#x27;படிப்பு&#x27;,&#x27;Working&#x27;:&#x27;வேலை&#x27;,&#x27;Parenting&#x27;:&#x27;பெற்றோராக இருப்பது&#x27;,&#x27;Caring for someone&#x27;:&#x27;ஒருவரைக் கவனிப்பது&#x27;,
+    &#x27;Living with a disability&#x27;:&#x27;மாற்றுத்திறனுடன் வாழ்வது&#x27;,&#x27;A season of change&#x27;:&#x27;வாழ்க்கை மாற்றங்கள்&#x27;,
+    &#x27;Health &amp; disability&#x27;:&#x27;உடல்நலம் மற்றும் மாற்றுத்திறன்&#x27;,&#x27;Family &amp; relationships&#x27;:&#x27;குடும்பம் மற்றும் உறவுகள்&#x27;,&#x27;Grief &amp; loss&#x27;:&#x27;துக்கம் மற்றும் இழப்பு&#x27;,
+    &#x27;Work &amp; studies&#x27;:&#x27;வேலை மற்றும் படிப்பு&#x27;,&#x27;Anxiety &amp; loneliness&#x27;:&#x27;கவலை மற்றும் தனிமை&#x27;,&#x27;Gratitude &amp; good news&#x27;:&#x27;நன்றி மற்றும் நற்செய்தி&#x27;,&#x27;Growing in faith&#x27;:&#x27;விசுவாசத்தில் வளர்வது&#x27;,
+    &#x27;Myself&#x27;:&#x27;எனக்காக&#x27;,&#x27;Someone else&#x27;:&#x27;வேறொருவருக்காக&#x27;,&#x27;My family&#x27;:&#x27;என் குடும்பத்திற்காக&#x27;,&#x27;Other people or a community&#x27;:&#x27;மற்றவர்கள் அல்லது சமூகத்திற்காக&#x27;,
+    &#x27;Parent&#x27;:&#x27;பெற்றோர்&#x27;,&#x27;Child&#x27;:&#x27;பிள்ளை&#x27;,&#x27;Spouse&#x27;:&#x27;வாழ்க்கைத்துணை&#x27;,&#x27;Sibling&#x27;:&#x27;சகோதரர் அல்லது சகோதரி&#x27;,&#x27;Friend&#x27;:&#x27;நண்பர்&#x27;,&#x27;Another person&#x27;:&#x27;மற்றொருவர்&#x27;,
+    &#x27;Relationship, if you’d like&#x27;:&#x27;உறவுமுறை — விரும்பினால்&#x27;,&#x27;No names needed.&#x27;:&#x27;பெயர்கள் தேவையில்லை.&#x27;,
+    &#x27;Everyday life with a disability&#x27;:&#x27;மாற்றுத்திறனுடன் அன்றாட வாழ்க்கை&#x27;,&#x27;An ongoing health condition&#x27;:&#x27;தொடரும் உடல்நலப் பிரச்சினை&#x27;,
+    &#x27;An appointment or treatment&#x27;:&#x27;மருத்துவ ஆலோசனை அல்லது சிகிச்சை&#x27;,&#x27;Recovery&#x27;:&#x27;குணமடைதல்&#x27;,
+    &#x27;Feeling connected&#x27;:&#x27;உறவில் நெருக்கம்&#x27;,&#x27;Tension at home&#x27;:&#x27;குடும்பத்தில் சிக்கல்கள்&#x27;,&#x27;Living far apart&#x27;:&#x27;தொலைவில் வாழ்வது&#x27;,&#x27;Supporting a friend&#x27;:&#x27;நண்பருக்கு உதவுவது&#x27;,
+    &#x27;A recent loss&#x27;:&#x27;சமீபத்திய இழப்பு&#x27;,&#x27;Living with grief&#x27;:&#x27;துக்கத்துடன் வாழ்வது&#x27;,&#x27;Remembering someone&#x27;:&#x27;ஒருவரை நினைவுகூர்வது&#x27;,&#x27;Supporting someone grieving&#x27;:&#x27;துக்கத்தில் இருப்பவருக்கு உதவுவது&#x27;,
+    &#x27;An exam or interview&#x27;:&#x27;தேர்வு அல்லது நேர்முகத் தேர்வு&#x27;,&#x27;Pressure at work&#x27;:&#x27;வேலை அழுத்தம்&#x27;,&#x27;Looking for work&#x27;:&#x27;வேலை தேடுவது&#x27;,&#x27;A new beginning&#x27;:&#x27;புதிய தொடக்கம்&#x27;,
+    &#x27;Feeling worried&#x27;:&#x27;கவலையாக இருப்பது&#x27;,&#x27;Feeling alone&#x27;:&#x27;தனிமையாக இருப்பது&#x27;,&#x27;Feeling overwhelmed&#x27;:&#x27;மனம் சோர்வாக இருப்பது&#x27;,&#x27;Looking for a quiet moment&#x27;:&#x27;அமைதியை நாடுவது&#x27;,
+    &#x27;An answered prayer&#x27;:&#x27;பதிலளிக்கப்பட்ட ஜெபம்&#x27;,&#x27;A new baby&#x27;:&#x27;குழந்தையின் பிறப்பு&#x27;,&#x27;An achievement&#x27;:&#x27;ஒரு சாதனை&#x27;,&#x27;Everyday gratitude&#x27;:&#x27;அன்றாட நன்றி&#x27;,
+    &#x27;Beginning to pray&#x27;:&#x27;ஜெபிக்கத் தொடங்குவது&#x27;,&#x27;Returning to prayer&#x27;:&#x27;மீண்டும் ஜெபிப்பது&#x27;,&#x27;Understanding Scripture&#x27;:&#x27;வேதத்தைப் புரிந்துகொள்வது&#x27;,&#x27;Making space for God&#x27;:&#x27;தேவனுக்காக நேரம் ஒதுக்குவது&#x27;,
+    &#x27;Encouragement&#x27;:&#x27;ஊக்கம்&#x27;,&#x27;Space to grieve&#x27;:&#x27;துக்கத்தைப் பகிர நேரம்&#x27;,&#x27;Giving thanks&#x27;:&#x27;நன்றி செலுத்துவது&#x27;,&#x27;Bringing a concern to God&#x27;:&#x27;கவலையை தேவனிடம் ஒப்படைப்பது&#x27;,&#x27;Time with Scripture&#x27;:&#x27;வேதத்துடன் நேரம்&#x27;,
+    &#x27;New to prayer&#x27;:&#x27;ஜெபத்திற்குப் புதியவர்&#x27;,&#x27;Part of everyday life&#x27;:&#x27;அன்றாட வாழ்க்கையின் பகுதி&#x27;,&#x27;Returning after some time&#x27;:&#x27;இடைவேளைக்குப் பின் திரும்புவது&#x27;,&#x27;Unsure where to begin&#x27;:&#x27;எங்கிருந்து தொடங்குவது எனத் தெரியவில்லை&#x27;,
+    &#x27;Listening&#x27;:&#x27;கேட்பது&#x27;,&#x27;Reading&#x27;:&#x27;வாசிப்பது&#x27;,&#x27;Either&#x27;:&#x27;இரண்டும்&#x27;,&#x27;A little time today&#x27;:&#x27;இன்று சிறிது நேரம்&#x27;,&#x27;2 min&#x27;:&#x27;2 நிமி&#x27;,&#x27;5 min&#x27;:&#x27;5 நிமி&#x27;,&#x27;10 min&#x27;:&#x27;10 நிமி&#x27;,&#x27;20 min&#x27;:&#x27;20 நிமி&#x27;,
+    &#x27;A place to begin&#x27;:&#x27;தொடங்க ஓர் இடம்&#x27;,&#x27;Chosen with your answers in mind.&#x27;:&#x27;உங்கள் பதில்களுக்கு ஏற்ற தேர்வுகள்.&#x27;,
+    &#x27;See my suggestions&#x27;:&#x27;எனக்கானவற்றைப் பார்&#x27;,&#x27;Edit my answers&#x27;:&#x27;பதில்களை மாற்று&#x27;,&#x27;Your starting focus&#x27;:&#x27;உங்கள் தொடக்கத் தலைப்பு&#x27;,
+    &#x27;Good morning.&#x27;:&#x27;காலை வணக்கம்.&#x27;,&#x27;There’s space for you here.&#x27;:&#x27;உங்களுக்காக ஓர் அமைதியான நேரம்.&#x27;,
+    &#x27;For you today&#x27;:&#x27;இன்று உங்களுக்காக&#x27;,&#x27;A prayer for this moment&#x27;:&#x27;இந்த நேரத்திற்கான ஜெபம்&#x27;,&#x27;Strength for the day ahead&#x27;:&#x27;இன்றைய நாளுக்கான பெலன்&#x27;,
+    &#x27;A moment of thanksgiving&#x27;:&#x27;நன்றி செலுத்த ஓர் நேரம்&#x27;,&#x27;A quiet moment with Scripture&#x27;:&#x27;வேதத்துடன் ஓர் அமைதியான நேரம்&#x27;,
+    &#x27;Begin here&#x27;:&#x27;இங்கே தொடங்குங்கள்&#x27;,&#x27;Preview session&#x27;:&#x27;நேரத்தைப் பார்&#x27;,&#x27;Pray&#x27;:&#x27;ஜெபம்&#x27;,&#x27;Meditate&#x27;:&#x27;தியானம்&#x27;,&#x27;Listen&#x27;:&#x27;கேளுங்கள்&#x27;,&#x27;Read&#x27;:&#x27;வாசியுங்கள்&#x27;,
+    &#x27;On your heart&#x27;:&#x27;உங்கள் உள்ளத்தில்&#x27;,&#x27;Change&#x27;:&#x27;மாற்று&#x27;,&#x27;For all your topics&#x27;:&#x27;அனைத்துத் தலைப்புகளும்&#x27;,&#x27;All topics&#x27;:&#x27;அனைத்தும்&#x27;,
+    &#x27;Something for you&#x27;:&#x27;உங்களுக்காக&#x27;,&#x27;Walk with this over time&#x27;:&#x27;தொடர்ந்து ஜெபிக்க&#x27;,&#x27;Optional journey&#x27;:&#x27;விருப்பப் பயணம்&#x27;,
+    &#x27;Seven days of prayer&#x27;:&#x27;ஏழு நாள் ஜெபம்&#x27;,&#x27;Drawing Near&#x27;:&#x27;தேவனிடம் நெருங்குதல்&#x27;,&#x27;Begin a little at a time, at your own pace.&#x27;:&#x27;உங்கள் நேரத்திற்கு ஏற்றபடி சிறிது சிறிதாகத் தொடங்குங்கள்.&#x27;,
+    &#x27;View the plan&#x27;:&#x27;திட்டத்தைப் பார்&#x27;,&#x27;Continue your plan&#x27;:&#x27;திட்டத்தைத் தொடருங்கள்&#x27;,&#x27;Day 1 of 7&#x27;:&#x27;7 நாட்களில் நாள் 1&#x27;,
+    &#x27;Home&#x27;:&#x27;முகப்பு&#x27;,&#x27;Explore&#x27;:&#x27;தேடுங்கள்&#x27;,&#x27;Me&#x27;:&#x27;நான்&#x27;,&#x27;Choose what you need today.&#x27;:&#x27;இன்று உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள்.&#x27;,
+    &#x27;Any length&#x27;:&#x27;எந்த நேரமும்&#x27;,&#x27;Topic&#x27;:&#x27;தலைப்பு&#x27;,&#x27;Format&#x27;:&#x27;வகை&#x27;,&#x27;Time&#x27;:&#x27;நேரம்&#x27;,&#x27;For you&#x27;:&#x27;உங்களுக்காக&#x27;,&#x27;No matching sessions&#x27;:&#x27;பொருத்தமானவை இல்லை&#x27;,
+    &#x27;Try another length or topic.&#x27;:&#x27;வேறு நேரம் அல்லது தலைப்பைத் தேர்ந்தெடுங்கள்.&#x27;,
+    &#x27;A prayer for someone you care about&#x27;:&#x27;நீங்கள் நேசிப்பவருக்கான ஜெபம்&#x27;,&#x27;Bringing your family to God&#x27;:&#x27;குடும்பத்திற்காக தேவனிடம் ஜெபம்&#x27;,
+    &#x27;Rest for the weary&#x27;:&#x27;சோர்ந்தவர்களுக்கு இளைப்பாறுதல்&#x27;,&#x27;A reading for a new day&#x27;:&#x27;புதிய நாளுக்கான வாசிப்பு&#x27;,&#x27;Giving thanks together&#x27;:&#x27;சேர்ந்து நன்றி செலுத்துவோம்&#x27;,
+    &#x27;Quiet prayer&#x27;:&#x27;அமைதியான ஜெபம்&#x27;,&#x27;Guided reflection&#x27;:&#x27;வழிநடத்தும் தியானம்&#x27;,&#x27;Scripture audio&#x27;:&#x27;வேத ஒலி&#x27;,&#x27;Scripture reading&#x27;:&#x27;வேத வாசிப்பு&#x27;,
+    &#x27;Your preferences&#x27;:&#x27;உங்கள் விருப்பங்கள்&#x27;,&#x27;Your answers can change as life changes.&#x27;:&#x27;வாழ்க்கை மாறும்போது பதில்களையும் மாற்றலாம்.&#x27;,
+    &#x27;Content language&#x27;:&#x27;உள்ளடக்க மொழி&#x27;,&#x27;Revisit my answers&#x27;:&#x27;என் பதில்களை மாற்று&#x27;,&#x27;Your topics&#x27;:&#x27;உங்கள் தலைப்புகள்&#x27;,
+    &#x27;Plan preview&#x27;:&#x27;திட்ட முன்னோட்டம்&#x27;,&#x27;A short session each day. Return whenever you’re ready.&#x27;:&#x27;ஒவ்வொரு நாளும் சிறிய நேரம். உங்களுக்கு ஏற்றபோது திரும்புங்கள்.&#x27;,
+    &#x27;Start seven days&#x27;:&#x27;ஏழு நாட்களைத் தொடங்கு&#x27;,&#x27;Browse without joining&#x27;:&#x27;சேராமல் பாருங்கள்&#x27;,&#x27;Day&#x27;:&#x27;நாள்&#x27;,&#x27;Begin with Scripture&#x27;:&#x27;வேதத்துடன் தொடங்குதல்&#x27;,
+    &#x27;Bring your concerns to God&#x27;:&#x27;கவலைகளை தேவனிடம் ஒப்படைத்தல்&#x27;,&#x27;Make room for gratitude&#x27;:&#x27;நன்றிக்கு நேரம் ஒதுக்குதல்&#x27;,&#x27;Keep walking in prayer&#x27;:&#x27;ஜெபத்தில் தொடருதல்&#x27;,
+    &#x27;Return to Home&#x27;:&#x27;முகப்புக்குத் திரும்பு&#x27;,&#x27;Opening Scripture&#x27;:&#x27;தொடக்க வசனம்&#x27;,&#x27;Reflection&#x27;:&#x27;சிந்தனை&#x27;,&#x27;Guided prayer&#x27;:&#x27;வழிநடத்தும் ஜெபம்&#x27;,&#x27;Silence&#x27;:&#x27;அமைதி&#x27;,&#x27;Closing prayer&#x27;:&#x27;நிறைவு ஜெபம்&#x27;,
+    &#x27;A little about you&#x27;:&#x27;உங்களைப் பற்றி&#x27;,&#x27;A prayer for today&#x27;:&#x27;இன்றைக்கான ஜெபம்&#x27;,&#x27;A prayer for your family&#x27;:&#x27;உங்கள் குடும்பத்திற்கான ஜெபம்&#x27;,
+    &#x27;A prayer for a friend&#x27;:&#x27;நண்பருக்கான ஜெபம்&#x27;,&#x27;A prayer for your community&#x27;:&#x27;உங்கள் சமூகத்திற்கான ஜெபம்&#x27;,
+    &#x27;A prayer in a time of grief&#x27;:&#x27;துக்க நேரத்தில் ஜெபம்&#x27;,&#x27;A moment before the exam&#x27;:&#x27;தேர்வுக்கு முன் ஓர் நேரம்&#x27;,
+    &#x27;Bringing your worries to God&#x27;:&#x27;கவலைகளை தேவனிடம் ஒப்படைத்தல்&#x27;,&#x27;Making room for prayer&#x27;:&#x27;ஜெபத்திற்கு நேரம் ஒதுக்குதல்&#x27;,
+    &#x27;A quiet reflection in grief&#x27;:&#x27;துக்கத்தில் அமைதியான சிந்தனை&#x27;,&#x27;Courage for your next step&#x27;:&#x27;அடுத்த அடிக்கான தைரியம்&#x27;,
+    &#x27;A moment to be still&#x27;:&#x27;அமைதியாக இருக்க ஓர் நேரம்&#x27;,&#x27;A reading for today&#x27;:&#x27;இன்றைக்கான வாசிப்பு&#x27;,
+    &#x27;Chosen for your starting focus&#x27;:&#x27;உங்கள் தொடக்கத் தலைப்பிற்கு ஏற்றவை&#x27;,
+    &#x27;Design preview · audio is not recorded.&#x27;:&#x27;வடிவமைப்பு முன்னோட்டம் · ஒலி பதிவு செய்யப்படவில்லை.&#x27;,
+    &#x27;Sample session · content awaits review.&#x27;:&#x27;மாதிரி நேரம் · உள்ளடக்கம் மதிப்பாய்வுக்காக உள்ளது.&#x27;,
+    &#x27;Saved on this preview only.&#x27;:&#x27;இந்த முன்னோட்டத்தில் மட்டும்.&#x27;, &#x27;Current focus&#x27;:&#x27;இப்போதைய தலைப்பு&#x27;,&#x27;Start here&#x27;:&#x27;இங்கே தொடங்கு&#x27;,
+    &#x27;Share only what feels comfortable.&#x27;:&#x27;நீங்கள் விரும்புவதை மட்டும் பகிருங்கள்.&#x27;,
+    &#x27;Feeling low&#x27;:&#x27;மனம் சோர்வாக இருப்பது&#x27;,&#x27;Finding words to pray&#x27;:&#x27;ஜெபிக்க வார்த்தைகளைத் தேடுவது&#x27;,&#x27;Wanting a quiet moment&#x27;:&#x27;அமைதியான நேரத்தை விரும்புவது&#x27;,&#x27;Looking for encouragement&#x27;:&#x27;ஊக்கத்தை நாடுவது&#x27;,
+    &#x27;Ready-made for your day&#x27;:&#x27;உங்கள் நாளுக்கான தேர்வுகள்&#x27;,&#x27;A place for what’s on your heart.&#x27;:&#x27;உங்கள் உள்ளத்தில் இருப்பதற்கேற்ற தேர்வுகள்.&#x27;,
+    &#x27;Collections chosen around what you shared.&#x27;:&#x27;நீங்கள் பகிர்ந்தவற்றிற்கு ஏற்ற தொகுப்புகள்.&#x27;,
+    &#x27;Chosen for you&#x27;:&#x27;உங்களுக்கான தேர்வு&#x27;,&#x27;Open collection&#x27;:&#x27;தொகுப்பைத் திற&#x27;,&#x27;Your collections&#x27;:&#x27;உங்களுக்கான தொகுப்புகள்&#x27;,
+    &#x27;Browse every theme&#x27;:&#x27;அனைத்துத் தலைப்புகளும்&#x27;,&#x27;Find a specific session&#x27;:&#x27;குறிப்பிட்ட ஒன்றைத் தேடு&#x27;,
+    &#x27;When your heart feels heavy&#x27;:&#x27;மனம் பாரமாக இருக்கும்போது&#x27;,&#x27;A moment to give thanks&#x27;:&#x27;நன்றி செலுத்த ஓர் நேரம்&#x27;,
+    &#x27;Praying for those you love&#x27;:&#x27;நேசிப்பவர்களுக்காக ஜெபம்&#x27;,&#x27;When life feels uncertain&#x27;:&#x27;வாழ்க்கையில் நிச்சயமின்மை&#x27;,
+    &#x27;Comfort in grief&#x27;:&#x27;துக்கத்தில் ஆறுதல்&#x27;,&#x27;Courage for what’s ahead&#x27;:&#x27;எதிர்காலத்திற்கான தைரியம்&#x27;,&#x27;Time with Jesus&#x27;:&#x27;இயேசுவுடன் நேரம்&#x27;,
+    &#x27;For health and everyday strength&#x27;:&#x27;உடல்நலத்திற்கும் அன்றாட பெலனுக்கும்&#x27;,
+    &#x27;Prayers, reflections, listening and reading.&#x27;:&#x27;ஜெபங்கள், தியானங்கள், ஒலி மற்றும் வாசிப்பு.&#x27;,
+    &#x27;Choose one for today. Return to the others whenever you like.&#x27;:&#x27;இன்றைக்கு ஒன்றைத் தேர்ந்தெடுங்கள். மற்றவற்றிற்கு எப்போது வேண்டுமானாலும் திரும்பலாம்.&#x27;,
+    &#x27;No enrolment needed&#x27;:&#x27;சேர்க்கை தேவையில்லை&#x27;,&#x27;Ready to begin&#x27;:&#x27;தொடங்கத் தயார்&#x27;,&#x27;Browse sessions&#x27;:&#x27;அனைத்தையும் பார்&#x27;,
+    &#x27;Longer listening&#x27;:&#x27;நீண்ட நேர ஒலி&#x27;,&#x27;Words of Jesus, read slowly&#x27;:&#x27;இயேசுவின் வார்த்தைகள் — மெதுவான வாசிப்பு&#x27;,
+    &#x27;Scripture for a quiet evening&#x27;:&#x27;அமைதியான மாலைக்கான வேத வாசிப்பு&#x27;,&#x27;60 min&#x27;:&#x27;60 நிமி&#x27;,&#x27;90 min&#x27;:&#x27;90 நிமி&#x27;,&#x27;30 min&#x27;:&#x27;30 நிமி&#x27;,&#x27;120 min&#x27;:&#x27;120 நிமி&#x27;,
+    &#x27;A prayer when words are hard to find&#x27;:&#x27;வார்த்தைகள் கிடைக்காதபோது ஓர் ஜெபம்&#x27;,&#x27;A little time with Jesus&#x27;:&#x27;இயேசுவுடன் சிறிது நேரம்&#x27;,
+    &#x27;For all your days&#x27;:&#x27;உங்கள் எல்லா நாட்களுக்கும்&#x27;,&#x27;Topic match&#x27;:&#x27;தலைப்பின் அடிப்படையில்&#x27;,
+    &#x27;Pray along&#x27;:&#x27;சேர்ந்து ஜெபியுங்கள்&#x27;,&#x27;Your own prayer&#x27;:&#x27;உங்கள் சொந்த ஜெபம்&#x27;,&#x27;Scripture readings&#x27;:&#x27;வேத வாசிப்புகள்&#x27;,&#x27;Continuous listening&#x27;:&#x27;தொடர்ச்சியான ஒலி&#x27;,
+    &#x27;Read at your own pace&#x27;:&#x27;உங்கள் நேரத்திற்கு ஏற்றபடி வாசியுங்கள்&#x27;
+  };
+  const catalogue = [
+    {title:&#x27;A prayer for someone you care about&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:5,topic:&#x27;Health &amp; disability&#x27;,icon:&#x27;heart-handshake&#x27;},
+    {title:&#x27;Bringing your family to God&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:5,topic:&#x27;Family &amp; relationships&#x27;,icon:&#x27;users&#x27;},
+    {title:&#x27;A moment of thanksgiving&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:2,topic:&#x27;Gratitude &amp; good news&#x27;,icon:&#x27;sun&#x27;},
+    {title:&#x27;Strength for the day ahead&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:10,topic:&#x27;Health &amp; disability&#x27;,icon:&#x27;sprout&#x27;},
+    {title:&#x27;Rest for the weary&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:5,topic:&#x27;Health &amp; disability&#x27;,icon:&#x27;headphones&#x27;},
+    {title:&#x27;A reading for a new day&#x27;,kind:&#x27;Read&#x27;,description:&#x27;Scripture reading&#x27;,time:2,topic:&#x27;Growing in faith&#x27;,icon:&#x27;book-open&#x27;},
+    {title:&#x27;Giving thanks together&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:5,topic:&#x27;Gratitude &amp; good news&#x27;,icon:&#x27;sun&#x27;},
+    {title:&#x27;A quiet moment with Scripture&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:5,topic:&#x27;Growing in faith&#x27;,icon:&#x27;leaf&#x27;},
+    {title:&#x27;A prayer in a time of grief&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:5,topic:&#x27;Grief &amp; loss&#x27;,icon:&#x27;heart-handshake&#x27;},
+    {title:&#x27;A quiet reflection in grief&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:10,topic:&#x27;Grief &amp; loss&#x27;,icon:&#x27;leaf&#x27;},
+    {title:&#x27;A moment before the exam&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:2,topic:&#x27;Work &amp; studies&#x27;,icon:&#x27;book-open&#x27;},
+    {title:&#x27;Courage for your next step&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:5,topic:&#x27;Work &amp; studies&#x27;,icon:&#x27;sprout&#x27;},
+    {title:&#x27;Bringing your worries to God&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:5,topic:&#x27;Anxiety &amp; loneliness&#x27;,icon:&#x27;heart-handshake&#x27;},
+    {title:&#x27;A moment to be still&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:10,topic:&#x27;Anxiety &amp; loneliness&#x27;,icon:&#x27;leaf&#x27;},
+    {title:&#x27;Making room for prayer&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Quiet prayer&#x27;,time:5,topic:&#x27;Growing in faith&#x27;,icon:&#x27;sprout&#x27;},
+    ...[&#x27;Family &amp; relationships&#x27;,&#x27;Grief &amp; loss&#x27;,&#x27;Work &amp; studies&#x27;,&#x27;Anxiety &amp; loneliness&#x27;].flatMap(topic=&gt;[
+      {title:&#x27;Rest for the weary&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:5,topic,icon:&#x27;headphones&#x27;},
+      {title:&#x27;A reading for today&#x27;,kind:&#x27;Read&#x27;,description:&#x27;Scripture reading&#x27;,time:2,topic,icon:&#x27;book-open&#x27;}
+    ]),
+    {title:&#x27;A reading for today&#x27;,kind:&#x27;Read&#x27;,description:&#x27;Scripture reading&#x27;,time:2,topic:&#x27;Health &amp; disability&#x27;,icon:&#x27;book-open&#x27;},
+    {title:&#x27;A moment of thanksgiving&#x27;,kind:&#x27;Read&#x27;,description:&#x27;Scripture reading&#x27;,time:2,topic:&#x27;Gratitude &amp; good news&#x27;,icon:&#x27;book-open&#x27;},
+    {title:&#x27;Make room for gratitude&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:5,topic:&#x27;Gratitude &amp; good news&#x27;,icon:&#x27;sun&#x27;},
+    {title:&#x27;Rest for the weary&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:5,topic:&#x27;Growing in faith&#x27;,icon:&#x27;headphones&#x27;},
+    {title:&#x27;Bringing your family to God&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:10,topic:&#x27;Family &amp; relationships&#x27;,icon:&#x27;users&#x27;},
+    {title:&#x27;A prayer when words are hard to find&#x27;,kind:&#x27;Pray&#x27;,description:&#x27;Guided prayer&#x27;,time:2,topic:&#x27;Feeling low&#x27;,icon:&#x27;heart-handshake&#x27;},
+    {title:&#x27;A little time with Jesus&#x27;,kind:&#x27;Meditate&#x27;,description:&#x27;Guided reflection&#x27;,time:5,topic:&#x27;Feeling low&#x27;,icon:&#x27;leaf&#x27;},
+    {title:&#x27;Rest for the weary&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:30,topic:&#x27;Feeling low&#x27;,icon:&#x27;headphones&#x27;},
+    {title:&#x27;A reading for today&#x27;,kind:&#x27;Read&#x27;,description:&#x27;Scripture reading&#x27;,time:2,topic:&#x27;Feeling low&#x27;,icon:&#x27;book-open&#x27;},
+    {title:&#x27;Words of Jesus, read slowly&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:60,topic:&#x27;Growing in faith&#x27;,icon:&#x27;headphones&#x27;},
+    {title:&#x27;Scripture for a quiet evening&#x27;,kind:&#x27;Listen&#x27;,description:&#x27;Scripture audio&#x27;,time:90,topic:&#x27;Growing in faith&#x27;,icon:&#x27;moon&#x27;}
+  ];
+  const collections = {
+    &#x27;Health &amp; disability&#x27;:{title:&#x27;For health and everyday strength&#x27;,icon:&#x27;sprout&#x27;},
+    &#x27;Family &amp; relationships&#x27;:{title:&#x27;Praying for those you love&#x27;,icon:&#x27;users&#x27;},
+    &#x27;Grief &amp; loss&#x27;:{title:&#x27;Comfort in grief&#x27;,icon:&#x27;heart-handshake&#x27;},
+    &#x27;Work &amp; studies&#x27;:{title:&#x27;Courage for what’s ahead&#x27;,icon:&#x27;book-open&#x27;},
+    &#x27;Anxiety &amp; loneliness&#x27;:{title:&#x27;When life feels uncertain&#x27;,icon:&#x27;leaf&#x27;},
+    &#x27;Feeling low&#x27;:{title:&#x27;When your heart feels heavy&#x27;,icon:&#x27;heart-handshake&#x27;},
+    &#x27;Gratitude &amp; good news&#x27;:{title:&#x27;A moment to give thanks&#x27;,icon:&#x27;sun&#x27;},
+    &#x27;Growing in faith&#x27;:{title:&#x27;Time with Jesus&#x27;,icon:&#x27;book-open&#x27;}
+  };
+  const titles = {apricot:&#x27;Apricot &amp; Plum · warm and conversational&#x27;,blue:&#x27;Ivory &amp; Blue · clear and spacious&#x27;,rose:&#x27;Rose &amp; Berry · gentle and reflective&#x27;};
+  const saved = window.openai?.widgetState?.privateContent || {};
+  const instances = [];
+  root.querySelectorAll(&#x27;.arokia-design&#x27;).forEach((el,index) =&gt; {
+    const s = {view:&#x27;explore&#x27;,step:0,lang:&#x27;en&#x27;,large:false,situations:[],topics:[&#x27;Health &amp; disability&#x27;,&#x27;Family &amp; relationships&#x27;,&#x27;Gratitude &amp; good news&#x27;],focus:&#x27;Health &amp; disability&#x27;,details:{},people:{&#x27;Health &amp; disability&#x27;:[&#x27;Someone else&#x27;],&#x27;Family &amp; relationships&#x27;:[&#x27;My family&#x27;]},relation:{&#x27;Health &amp; disability&#x27;:&#x27;Friend&#x27;},recipientIndex:0,need:&#x27;Encouragement&#x27;,experience:&#x27;&#x27;,format:&#x27;Listening&#x27;,time:5,activity:&#x27;Pray&#x27;,filterTopic:&#x27;For you&#x27;,filterTime:0,enrolled:false,session:null,browse:false,collectionTopic:&#x27;Health &amp; disability&#x27;};
+    if ([&#x27;home&#x27;,&#x27;explore&#x27;,&#x27;onboarding&#x27;,&#x27;me&#x27;].includes(saved.view)) s.view=saved.view;
+    const t = str =&gt; s.lang===&#x27;ta&#x27; ? (tamil[str] || str) : str;
+    const chip = (label,action,value,active) =&gt; `&lt;button type=&quot;button&quot; class=&quot;chip cursor-interaction&quot; data-action=&quot;${action}&quot; data-value=&quot;${escape(value)}&quot; aria-pressed=&quot;${!!active}&quot;&gt;${escape(t(label))}&lt;/button&gt;`;
+    const choice = (label,action,value,active) =&gt; `&lt;button type=&quot;button&quot; class=&quot;choice cursor-interaction&quot; data-action=&quot;${action}&quot; data-value=&quot;${escape(value)}&quot; aria-pressed=&quot;${!!active}&quot;&gt;&lt;span&gt;${escape(t(label))}&lt;/span&gt;&lt;span class=&quot;check&quot; aria-hidden=&quot;true&quot;&gt;${active?&#x27;✓&#x27;:&#x27;&#x27;}&lt;/span&gt;&lt;/button&gt;`;
+    const primary = (label,action) =&gt; `&lt;button type=&quot;button&quot; class=&quot;primary cursor-interaction&quot; data-action=&quot;${action}&quot;&gt;${escape(t(label))}${icon(&#x27;arrow-right&#x27;)}&lt;/button&gt;`;
+    const nextFooter = (label=&#x27;Next&#x27;,allowSkip=true) =&gt; `&lt;div class=&quot;wizard-footer&quot;&gt;${primary(label,&#x27;next&#x27;)}${allowSkip?`&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;skip&quot;&gt;${t(&#x27;Skip for now&#x27;)}&lt;/button&gt;`:&#x27;&#x27;}&lt;/div&gt;`;
+    const topicFocus = () =&gt; s.focus || s.topics[0] || &#x27;Growing in faith&#x27;;
+    const getPlan = () =&gt; topicFocus()===&#x27;Growing in faith&#x27;?&#x27;Drawing Near&#x27;:&#x27;Seven days of prayer&#x27;;
+    function heroItem() {
+      const focus=topicFocus(), recipients=s.people[focus]||[];
+      const found=s.need===&#x27;Giving thanks&#x27;?catalogue[2]:s.format===&#x27;Reading&#x27;?(catalogue.find(x=&gt;x.topic===focus&amp;&amp;x.kind===&#x27;Read&#x27;)||catalogue[5]):catalogue.find(x=&gt;x.topic===focus&amp;&amp;x.kind===&#x27;Pray&#x27;)||catalogue[7];
+      let title=found.title;
+      if(found.kind===&#x27;Pray&#x27; &amp;&amp; s.need!==&#x27;Giving thanks&#x27;) {
+        if(recipients.includes(&#x27;My family&#x27;)) title=&#x27;A prayer for your family&#x27;;
+        else if(recipients.includes(&#x27;Someone else&#x27;))title=s.relation[focus]===&#x27;Friend&#x27;?&#x27;A prayer for a friend&#x27;:&#x27;A prayer for someone you care about&#x27;;
+        else if(recipients.includes(&#x27;Other people or a community&#x27;))title=&#x27;A prayer for your community&#x27;;
+        else if(focus===&#x27;Health &amp; disability&#x27;)title=&#x27;A prayer for today&#x27;;
+      }
+      return {...found,title,time:s.time};
+    }
+    function row(item) {
+      return `&lt;button type=&quot;button&quot; class=&quot;suggestion cursor-interaction&quot; data-action=&quot;session&quot; data-value=&quot;${catalogue.indexOf(item)}&quot;&gt;&lt;span class=&quot;tile&quot;&gt;${icon(item.icon)}&lt;/span&gt;&lt;span&gt;&lt;strong&gt;${t(item.title)}&lt;/strong&gt;&lt;span class=&quot;meta&quot;&gt;${t(item.description)} · ${t(item.time+&#x27; min&#x27;)}&lt;/span&gt;&lt;/span&gt;&lt;span class=&quot;chev&quot;&gt;${icon(&#x27;chevron-right&#x27;)}&lt;/span&gt;&lt;/button&gt;`;
+    }
+    function scripture() {
+      return s.lang===&#x27;ta&#x27;?`&lt;blockquote lang=&quot;ta&quot;&gt;வருத்தப்பட்டுப் பாரஞ்சுமக்கிறவர்களே நீங்கள் எல்லாரும் என்னிடத்தில் வாருங்கள்; நான் உங்களுக்கு இளைப்பாருதல் தருவேன்.&lt;/blockquote&gt;&lt;cite&gt;மத்தேயு 11:28 · தமிழ் OV&lt;/cite&gt;`:`&lt;blockquote&gt;“Come unto me, all ye that labour and are heavy laden, and I will give you rest.”&lt;/blockquote&gt;&lt;cite&gt;Matthew 11:28 · KJV&lt;/cite&gt;`;
+    }
+    function nav() {
+      return `&lt;nav class=&quot;bottom-nav&quot; aria-label=&quot;${t(&#x27;Explore&#x27;)}&quot;&gt;${[[&#x27;home&#x27;,&#x27;house&#x27;,&#x27;Home&#x27;],[&#x27;explore&#x27;,&#x27;compass&#x27;,&#x27;Explore&#x27;],[&#x27;me&#x27;,&#x27;user-round&#x27;,&#x27;Me&#x27;]].map(([view,ico,label])=&gt;`&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;${view}&quot; ${s.view===view?&#x27;aria-current=&quot;page&quot;&#x27;:&#x27;&#x27;}&gt;${icon(ico)}${t(label)}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/nav&gt;`;
+    }
+    function activities() {
+      return `&lt;div class=&quot;activity-grid&quot;&gt;${[[&#x27;Pray&#x27;,&#x27;heart-handshake&#x27;],[&#x27;Meditate&#x27;,&#x27;leaf&#x27;],[&#x27;Listen&#x27;,&#x27;headphones&#x27;],[&#x27;Read&#x27;,&#x27;book-open&#x27;]].map(([a,i])=&gt;`&lt;button type=&quot;button&quot; class=&quot;activity cursor-interaction&quot; data-action=&quot;activity&quot; data-value=&quot;${a}&quot;&gt;${icon(i)}&lt;span&gt;${t(a)}&lt;/span&gt;&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;
+    }
+    function top() {
+      return `&lt;div class=&quot;brandbar&quot;&gt;&lt;div&gt;&lt;div class=&quot;wordmark&quot;&gt;Arokia&lt;span style=&quot;color:var(--accent)&quot;&gt;.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;brand-sub&quot;&gt;${t(&#x27;A quiet place with Jesus&#x27;)}&lt;/div&gt;&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;round cursor-interaction&quot; data-action=&quot;language&quot; aria-label=&quot;${t(&#x27;Content language&#x27;)}&quot;&gt;${s.lang===&#x27;ta&#x27;?&#x27;EN&#x27;:&#x27;தமிழ்&#x27;}&lt;/button&gt;&lt;/div&gt;`;
+    }
+    function onboarding() {
+      if(s.step===0) return `&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Start here&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(&#x27;Welcome. Come as you are.&#x27;)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;A little about you will help us find a place to begin.&#x27;)}&lt;/p&gt;&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;Choose your language&#x27;)}&lt;/div&gt;&lt;div class=&quot;choices&quot;&gt;${choice(&#x27;English&#x27;,&#x27;lang&#x27;,&#x27;en&#x27;,s.lang===&#x27;en&#x27;)}${choice(&#x27;தமிழ்&#x27;,&#x27;lang&#x27;,&#x27;ta&#x27;,s.lang===&#x27;ta&#x27;)}&lt;/div&gt;&lt;label class=&quot;switch-label&quot;&gt;&lt;span&gt;${t(&#x27;Larger text&#x27;)}&lt;/span&gt;&lt;input type=&quot;checkbox&quot; data-action=&quot;large&quot; ${s.large?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/label&gt;&lt;div class=&quot;context-note&quot;&gt;&lt;p class=&quot;small&quot;&gt;${t(&#x27;Share only what feels comfortable.&#x27;)}&lt;/p&gt;&lt;/div&gt;${nextFooter(&#x27;Let’s begin&#x27;,false)}&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;home&quot;&gt;${t(&#x27;Explore first&#x27;)}&lt;/button&gt;`;
+      let title=&#x27;&#x27;,subtitle=&#x27;&#x27;,body=&#x27;&#x27;,chapter=1;
+      if(s.step===1) {title=&#x27;What’s part of your life right now?&#x27;;subtitle=&#x27;Choose any that fit. You can change these later.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${situations.map(x=&gt;choice(x,&#x27;situation&#x27;,x,s.situations.includes(x))).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===2) {title=&#x27;What’s on your heart?&#x27;;subtitle=&#x27;There’s room for more than one thing.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${topics.map(x=&gt;choice(x,&#x27;topic&#x27;,x,s.topics.includes(x))).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===3) {title=&#x27;Which shall we begin with?&#x27;;subtitle=&#x27;We’ll keep your other topics too.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${s.topics.map(x=&gt;choice(x,&#x27;focus&#x27;,x,topicFocus()===x)).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===4) {title=&#x27;A little more, if you’d like.&#x27;;subtitle=topicFocus();body=`&lt;div class=&quot;choices&quot;&gt;${(details[topicFocus()]||[]).map(x=&gt;choice(x,&#x27;detail&#x27;,x,(s.details[topicFocus()]||[]).includes(x))).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===5) {
+        const topic=s.topics[s.recipientIndex]||topicFocus();
+        title=&#x27;Who would you like to pray for?&#x27;;subtitle=&#x27;Choose everyone this topic concerns.&#x27;;
+        const selected=s.people[topic]||[];
+        body=`&lt;div class=&quot;context-note&quot;&gt;&lt;strong&gt;${t(topic)}&lt;/strong&gt;&lt;p class=&quot;small muted&quot;&gt;${s.recipientIndex+1} / ${Math.max(s.topics.length,1)}&lt;/p&gt;&lt;/div&gt;&lt;div class=&quot;choices&quot;&gt;${people.map(x=&gt;choice(x,&#x27;person&#x27;,x,selected.includes(x))).join(&#x27;&#x27;)}&lt;/div&gt;${selected.includes(&#x27;Someone else&#x27;)?`&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;Relationship, if you’d like&#x27;)}&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${[&#x27;Parent&#x27;,&#x27;Child&#x27;,&#x27;Spouse&#x27;,&#x27;Sibling&#x27;,&#x27;Friend&#x27;,&#x27;Another person&#x27;].map(x=&gt;chip(x,&#x27;relation&#x27;,x,s.relation[topic]===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;small muted&quot; style=&quot;margin-top:12px&quot;&gt;${t(&#x27;No names needed.&#x27;)}&lt;/p&gt;`:&#x27;&#x27;}`;
+      }
+      if(s.step===6) {chapter=2;title=&#x27;What would you welcome today?&#x27;;subtitle=&#x27;Choose a starting point.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${[&#x27;Encouragement&#x27;,&#x27;Space to grieve&#x27;,&#x27;Giving thanks&#x27;,&#x27;Bringing a concern to God&#x27;,&#x27;Time with Scripture&#x27;].map(x=&gt;choice(x,&#x27;need&#x27;,x,s.need===x)).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===7) {chapter=2;title=&#x27;How familiar does prayer feel?&#x27;;subtitle=&#x27;We can offer as much guidance as you’d like.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${[&#x27;New to prayer&#x27;,&#x27;Part of everyday life&#x27;,&#x27;Returning after some time&#x27;,&#x27;Unsure where to begin&#x27;].map(x=&gt;choice(x,&#x27;experience&#x27;,x,s.experience===x)).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===8) {chapter=3;title=&#x27;How would you like to begin?&#x27;;subtitle=&#x27;You can choose differently whenever you return.&#x27;;body=`&lt;div class=&quot;choices&quot;&gt;${[&#x27;Listening&#x27;,&#x27;Reading&#x27;,&#x27;Either&#x27;].map(x=&gt;choice(x,&#x27;format&#x27;,x,s.format===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;A little time today&#x27;)}&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${[2,5,10,20].map(x=&gt;chip(x+&#x27; min&#x27;,&#x27;time&#x27;,x,s.time===x)).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      if(s.step===9) {chapter=3;title=&#x27;A place to begin&#x27;;subtitle=&#x27;Chosen with your answers in mind.&#x27;;body=`&lt;div class=&quot;context-note&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Your starting focus&#x27;)}&lt;/div&gt;&lt;h3 style=&quot;margin:10px 0&quot;&gt;${t(topicFocus())}&lt;/h3&gt;&lt;p class=&quot;small&quot;&gt;${(s.people[topicFocus()]||[]).map(t).join(&#x27; · &#x27;)}&lt;/p&gt;&lt;p class=&quot;small muted&quot;&gt;${t(s.format)} · ${t(s.time+&#x27; min&#x27;)}&lt;/p&gt;&lt;/div&gt;${scripture()}&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Your topics&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${s.topics.map(x=&gt;`&lt;span class=&quot;chip&quot;&gt;${t(x)}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;`;}
+      return `&lt;div class=&quot;wizard-top&quot;&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;back&quot;&gt;← ${t(&#x27;Back&#x27;)}&lt;/button&gt;&lt;span class=&quot;eyebrow&quot;&gt;${t([&#x27;&#x27;,&#x27;Your life&#x27;,&#x27;What you need&#x27;,&#x27;Your way of praying&#x27;][chapter])}&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;chapters&quot; aria-label=&quot;${chapter} / 3&quot;&gt;${[1,2,3].map(x=&gt;`&lt;span class=&quot;${x&lt;=chapter?&#x27;done&#x27;:&#x27;&#x27;}&quot;&gt;&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(title)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(subtitle)}&lt;/p&gt;${body}${nextFooter(s.step===9?&#x27;See my suggestions&#x27;:s.step===8?&#x27;Make this my starting point&#x27;:&#x27;Next&#x27;,s.step!==9)}`;
+    }
+    function home() {
+      const focus=topicFocus();
+      const focusItems=catalogue.filter(x=&gt;x.topic===focus);
+      const featured=heroItem();
+      const heroTitle=featured.title;
+      return `&lt;div class=&quot;greeting&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;For you today&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(&#x27;Good morning.&#x27;)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;There’s space for you here.&#x27;)}&lt;/p&gt;&lt;/div&gt;${s.enrolled?`&lt;div class=&quot;plan&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Day 1 of 7&#x27;)}&lt;/div&gt;&lt;h3&gt;${t(getPlan())}&lt;/h3&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;session&quot; data-value=&quot;0&quot;&gt;${t(&#x27;Continue your plan&#x27;)} →&lt;/button&gt;&lt;/div&gt;`:&#x27;&#x27;}&lt;div class=&quot;hero&quot;&gt;&lt;span class=&quot;art-mark&quot;&gt;${icon(s.need===&#x27;Giving thanks&#x27;?&#x27;sun&#x27;:&#x27;sprout&#x27;)}&lt;/span&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Begin here&#x27;)}&lt;/div&gt;&lt;h3&gt;${t(heroTitle)}&lt;/h3&gt;&lt;div class=&quot;hero-meta&quot;&gt;&lt;span&gt;${t(s.format===&#x27;Reading&#x27;?&#x27;Scripture reading&#x27;:&#x27;Guided prayer&#x27;)}&lt;/span&gt;&lt;span&gt;·&lt;/span&gt;&lt;span&gt;${t(s.time+&#x27; min&#x27;)}&lt;/span&gt;&lt;/div&gt;${primary(&#x27;Preview session&#x27;,&#x27;hero-session&#x27;)}&lt;/div&gt;${activities()}&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;On your heart&#x27;)}&lt;/strong&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;edit&quot;&gt;${t(&#x27;Change&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${s.topics.map(x=&gt;chip(x,&#x27;home-focus&#x27;,x,focus===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Something for you&#x27;)}&lt;/strong&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;explore&quot;&gt;${t(&#x27;Explore&#x27;)} →&lt;/button&gt;&lt;/div&gt;${(focusItems.length?focusItems:catalogue.filter(x=&gt;x.topic===&#x27;Growing in faith&#x27;)).slice(0,2).map(row).join(&#x27;&#x27;)}${!s.enrolled?`&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Walk with this over time&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;plan&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Optional journey&#x27;)} · 7 ${s.lang===&#x27;ta&#x27;?&#x27;நாட்கள்&#x27;:&#x27;days&#x27;}&lt;/div&gt;&lt;h3&gt;${t(getPlan())}&lt;/h3&gt;&lt;p class=&quot;small muted&quot;&gt;${t(&#x27;Begin a little at a time, at your own pace.&#x27;)}&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;plan&quot;&gt;${t(&#x27;View the plan&#x27;)} →&lt;/button&gt;&lt;/div&gt;`:&#x27;&#x27;}`;
+    }
+    function collectionCard(topic) {
+      const c=collections[topic];
+      return `&lt;button type=&quot;button&quot; class=&quot;collection-cover cursor-interaction&quot; data-action=&quot;collection&quot; data-value=&quot;${escape(topic)}&quot;&gt;&lt;span class=&quot;collection-mark&quot;&gt;${icon(c.icon)}&lt;/span&gt;&lt;strong&gt;${t(c.title)}&lt;/strong&gt;&lt;span class=&quot;small muted&quot;&gt;${t(topic)} →&lt;/span&gt;&lt;/button&gt;`;
+    }
+    function explore() {
+      if(s.browse)return browse();
+      const focus=topicFocus(),c=collections[focus];
+      const personal=[...new Set([...s.topics,&#x27;Growing in faith&#x27;])].filter(x=&gt;x!==focus);
+      return `&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Ready-made for your day&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(&#x27;Explore&#x27;)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;Collections chosen around what you shared.&#x27;)}&lt;/p&gt;&lt;div class=&quot;collection-hero&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Chosen for you&#x27;)} · ${t(focus)}&lt;/div&gt;&lt;h3&gt;${t(c.title)}&lt;/h3&gt;&lt;p class=&quot;small&quot;&gt;${t(&#x27;Prayers, reflections, listening and reading.&#x27;)}&lt;/p&gt;&lt;button type=&quot;button&quot; class=&quot;primary cursor-interaction&quot; data-action=&quot;collection&quot; data-value=&quot;${escape(focus)}&quot;&gt;${t(&#x27;Open collection&#x27;)}${icon(&#x27;arrow-right&#x27;)}&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Your collections&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;collection-grid&quot;&gt;${personal.map(collectionCard).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Longer listening&#x27;)}&lt;/strong&gt;&lt;/div&gt;${catalogue.filter(x=&gt;x.kind===&#x27;Listen&#x27;&amp;&amp;x.time&gt;=60).map(row).join(&#x27;&#x27;)}&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Browse every theme&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${topics.map(x=&gt;chip(x,&#x27;collection&#x27;,x,false)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;browse&quot;&gt;${t(&#x27;Find a specific session&#x27;)} →&lt;/button&gt;`;
+    }
+    function collection() {
+      const topic=s.collectionTopic,c=collections[topic];
+      const items=[&#x27;Pray&#x27;,&#x27;Meditate&#x27;,&#x27;Listen&#x27;,&#x27;Read&#x27;].map(kind=&gt;catalogue.find(x=&gt;x.topic===topic&amp;&amp;x.kind===kind)).filter(Boolean);
+      return `&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;explore&quot;&gt;← ${t(&#x27;Explore&#x27;)}&lt;/button&gt;&lt;div class=&quot;collection-hero&quot;&gt;&lt;div class=&quot;eyebrow&quot;&gt;${t(topic)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(c.title)}&lt;/h2&gt;&lt;p class=&quot;small&quot;&gt;${t(&#x27;Choose one for today. Return to the others whenever you like.&#x27;)}&lt;/p&gt;&lt;div class=&quot;collection-summary&quot;&gt;&lt;span&gt;${t(&#x27;No enrolment needed&#x27;)}&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Ready to begin&#x27;)}&lt;/strong&gt;&lt;/div&gt;${items.map(row).join(&#x27;&#x27;)}&lt;div class=&quot;context-note&quot;&gt;&lt;p class=&quot;small muted&quot;&gt;${t(&#x27;Sample session · content awaits review.&#x27;)}&lt;/p&gt;&lt;/div&gt;`;
+    }
+    function browse() {
+      let items=catalogue.filter(x=&gt;x.kind===s.activity);
+      if(s.filterTime) items=items.filter(x=&gt;x.time&lt;=s.filterTime);
+      if(s.filterTopic===&#x27;For you&#x27;) items=items.filter(x=&gt;s.topics.includes(x.topic)||x.topic===&#x27;Growing in faith&#x27;);
+      else if(s.filterTopic!==&#x27;All topics&#x27;) items=items.filter(x=&gt;x.topic===s.filterTopic);
+      return `&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;For all your topics&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(&#x27;Explore&#x27;)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;Choose what you need today.&#x27;)}&lt;/p&gt;&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;Format&#x27;)}&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${[&#x27;Pray&#x27;,&#x27;Meditate&#x27;,&#x27;Listen&#x27;,&#x27;Read&#x27;].map(x=&gt;chip(x,&#x27;explore-activity&#x27;,x,s.activity===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;Time&#x27;)}&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${chip(&#x27;Any length&#x27;,&#x27;filter-time&#x27;,0,!s.filterTime)}${[2,5,10,20].map(x=&gt;chip(x+&#x27; min&#x27;,&#x27;filter-time&#x27;,x,s.filterTime===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;field-title&quot;&gt;${t(&#x27;Topic&#x27;)}&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${[&#x27;For you&#x27;,&#x27;All topics&#x27;,...s.topics].map(x=&gt;chip(x,&#x27;filter-topic&#x27;,x,s.filterTopic===x)).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(s.activity)}&lt;/strong&gt;&lt;span class=&quot;small muted&quot;&gt;${items.length}&lt;/span&gt;&lt;/div&gt;${items.length?items.map(row).join(&#x27;&#x27;):`&lt;div class=&quot;context-note&quot;&gt;&lt;strong&gt;${t(&#x27;No matching sessions&#x27;)}&lt;/strong&gt;&lt;p class=&quot;small muted&quot;&gt;${t(&#x27;Try another length or topic.&#x27;)}&lt;/p&gt;&lt;/div&gt;`}`;
+    }
+    function me() {
+      return `&lt;div class=&quot;eyebrow&quot;&gt;${t(&#x27;Your preferences&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(&#x27;A little about you&#x27;)}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;Your answers can change as life changes.&#x27;)}&lt;/p&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Your topics&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${s.topics.map(x=&gt;`&lt;span class=&quot;chip&quot;&gt;${t(x)}&lt;/span&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;edit&quot;&gt;${t(&#x27;Revisit my answers&#x27;)} →&lt;/button&gt;&lt;div class=&quot;section-label&quot;&gt;&lt;strong&gt;${t(&#x27;Content language&#x27;)}&lt;/strong&gt;&lt;/div&gt;&lt;div class=&quot;chips&quot;&gt;${chip(&#x27;English&#x27;,&#x27;lang&#x27;,&#x27;en&#x27;,s.lang===&#x27;en&#x27;)}${chip(&#x27;தமிழ்&#x27;,&#x27;lang&#x27;,&#x27;ta&#x27;,s.lang===&#x27;ta&#x27;)}&lt;/div&gt;&lt;label class=&quot;switch-label&quot;&gt;&lt;span&gt;${t(&#x27;Larger text&#x27;)}&lt;/span&gt;&lt;input type=&quot;checkbox&quot; data-action=&quot;large&quot; ${s.large?&#x27;checked&#x27;:&#x27;&#x27;}&gt;&lt;/label&gt;`;
+    }
+    function plan() {
+      return `&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;home&quot;&gt;← ${t(&#x27;Back&#x27;)}&lt;/button&gt;&lt;div class=&quot;eyebrow&quot; style=&quot;margin-top:20px&quot;&gt;${t(&#x27;Plan preview&#x27;)} · 7 ${s.lang===&#x27;ta&#x27;?&#x27;நாட்கள்&#x27;:&#x27;days&#x27;}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(getPlan())}&lt;/h2&gt;&lt;p class=&quot;muted&quot;&gt;${t(&#x27;A short session each day. Return whenever you’re ready.&#x27;)}&lt;/p&gt;&lt;div class=&quot;session-steps&quot;&gt;${[&#x27;Begin with Scripture&#x27;,&#x27;Bring your concerns to God&#x27;,&#x27;Make room for gratitude&#x27;,&#x27;Keep walking in prayer&#x27;].map((x,i)=&gt;`&lt;div class=&quot;session-step&quot;&gt;&lt;span&gt;${i===3?&#x27;4–7&#x27;:i+1}&lt;/span&gt;&lt;span&gt;${t(x)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;p class=&quot;small muted&quot; style=&quot;margin-bottom:22px&quot;&gt;${t(&#x27;Sample session · content awaits review.&#x27;)}&lt;/p&gt;${primary(&#x27;Start seven days&#x27;,&#x27;enrol&#x27;)}&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;home&quot;&gt;${t(&#x27;Browse without joining&#x27;)}&lt;/button&gt;`;
+    }
+    function session() {
+      const item=s.session||catalogue[0];
+      const steps={Pray:[&#x27;Opening Scripture&#x27;,&#x27;Pray along&#x27;,&#x27;Your own prayer&#x27;,&#x27;Closing prayer&#x27;],Meditate:[&#x27;Opening Scripture&#x27;,&#x27;Reflection&#x27;,&#x27;Silence&#x27;,&#x27;Closing prayer&#x27;],Listen:[&#x27;Scripture readings&#x27;,&#x27;Continuous listening&#x27;],Read:[&#x27;Read at your own pace&#x27;]}[item.kind]||[];
+      return `&lt;button type=&quot;button&quot; class=&quot;text-button cursor-interaction&quot; data-action=&quot;view&quot; data-value=&quot;explore&quot;&gt;← ${t(&#x27;Explore&#x27;)}&lt;/button&gt;&lt;div class=&quot;eyebrow&quot; style=&quot;margin-top:20px&quot;&gt;${t(item.description)} · ${t(item.time+&#x27; min&#x27;)}&lt;/div&gt;&lt;h2 class=&quot;screen-title&quot;&gt;${t(item.title)}&lt;/h2&gt;${scripture()}&lt;div class=&quot;session-steps&quot;&gt;${steps.map((x,i)=&gt;`&lt;div class=&quot;session-step&quot;&gt;&lt;span&gt;${i+1}&lt;/span&gt;&lt;span&gt;${t(x)}&lt;/span&gt;&lt;/div&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;context-note&quot;&gt;&lt;p class=&quot;small&quot;&gt;${t(item.kind===&#x27;Read&#x27;?&#x27;Sample session · content awaits review.&#x27;:&#x27;Design preview · audio is not recorded.&#x27;)}&lt;/p&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:24px&quot;&gt;${primary(&#x27;Return to Home&#x27;,&#x27;go-home&#x27;)}&lt;/div&gt;`;
+    }
+    function remember() {
+      if(window.openai?.setWidgetState) window.openai.setWidgetState({modelContent:{prototype:&#x27;Arokia v2 companion&#x27;,design:el.dataset.design},privateContent:{view:[&#x27;home&#x27;,&#x27;explore&#x27;,&#x27;onboarding&#x27;,&#x27;me&#x27;].includes(s.view)?s.view:&#x27;home&#x27;}}).catch(()=&gt;{});
+    }
+    function render() {
+      el.dataset.large=String(s.large);
+      const content= s.view===&#x27;onboarding&#x27;?onboarding():s.view===&#x27;home&#x27;?home():s.view===&#x27;explore&#x27;?explore():s.view===&#x27;collection&#x27;?collection():s.view===&#x27;me&#x27;?me():s.view===&#x27;plan&#x27;?plan():session();
+      el.innerHTML=`&lt;div class=&quot;review-bar&quot; aria-label=&quot;Preview screens&quot;&gt;${[[&#x27;onboarding&#x27;,&#x27;First visit&#x27;],[&#x27;home&#x27;,&#x27;Home&#x27;],[&#x27;explore&#x27;,&#x27;Explore&#x27;]].map(([v,label])=&gt;`&lt;button type=&quot;button&quot; class=&quot;cursor-interaction&quot; data-action=&quot;preview-view&quot; data-value=&quot;${v}&quot; aria-pressed=&quot;${s.view===v}&quot;&gt;${label}&lt;/button&gt;`).join(&#x27;&#x27;)}&lt;/div&gt;&lt;div class=&quot;phone&quot; lang=&quot;${s.lang}&quot;&gt;&lt;div class=&quot;status&quot; aria-hidden=&quot;true&quot;&gt;&lt;span&gt;9:41&lt;/span&gt;&lt;span&gt;••• ▰&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;app&quot;&gt;${top()}&lt;main class=&quot;app-main&quot;&gt;${content}&lt;/main&gt;${s.view===&#x27;onboarding&#x27;?&#x27;&#x27;:nav()}&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;design-label&quot;&gt;&lt;span class=&quot;swatch&quot;&gt;&lt;/span&gt;&lt;span class=&quot;swatch soft&quot;&gt;&lt;/span&gt;&lt;span&gt;${titles[el.dataset.design]}&lt;/span&gt;&lt;/div&gt;`;
+      if(s.view===&#x27;home&#x27;) {
+        const focus=topicFocus();
+        const context=[...(s.details[focus]||[]),...(s.people[focus]||[])].map(t).join(&#x27; · &#x27;);
+        if(context) {
+          const note=document.createElement(&#x27;p&#x27;);note.className=&#x27;small muted&#x27;;note.textContent=context;note.style.marginTop=&#x27;12px&#x27;;
+          el.querySelector(&#x27;.hero-meta&#x27;).after(note);
+        }
+        el.querySelector(&#x27;.hero-meta span&#x27;).textContent=t(heroItem().description);
+      }
+      if(globalThis.lucide) lucide.createIcons({attrs:{width:18,height:18}});
+      root.dispatchEvent(new Event(&#x27;arokia-render&#x27;));
+    }
+    function advance(skip=false) {
+      if(s.step===2) {
+        if(!s.topics.length) s.topics=[&#x27;Growing in faith&#x27;];
+        if(!s.topics.includes(s.focus)) s.focus=s.topics[0];
+      }
+      if(s.step===3 &amp;&amp; skip) s.focus=s.topics[0];
+      if(s.step===5 &amp;&amp; !skip &amp;&amp; s.recipientIndex&lt;s.topics.length-1) {s.recipientIndex++;return;}
+      if(s.step===9) {s.view=&#x27;home&#x27;;return;}
+      s.step++;
+      if(s.step===3 &amp;&amp; s.topics.length===1) s.step=4;
+      if(s.step===5) s.recipientIndex=0;
+    }
+    el.addEventListener(&#x27;click&#x27;,event=&gt;{
+      const btn=event.target.closest(&#x27;button[data-action]&#x27;); if(!btn||!el.contains(btn))return;
+      const a=btn.dataset.action,v=btn.dataset.value;
+      if(a===&#x27;view&#x27;||a===&#x27;preview-view&#x27;) {s.view=v;if(v===&#x27;explore&#x27;)s.browse=false;if(v===&#x27;onboarding&#x27;){s.step=0;s.situations=[];s.topics=[];s.focus=&#x27;&#x27;;s.details={};s.people={};s.relation={};s.need=&#x27;Encouragement&#x27;;s.experience=&#x27;&#x27;;s.enrolled=false;}remember();}
+      if(a===&#x27;language&#x27;)s.lang=s.lang===&#x27;en&#x27;?&#x27;ta&#x27;:&#x27;en&#x27;;
+      if(a===&#x27;lang&#x27;)s.lang=v;
+      if(a===&#x27;next&#x27;||a===&#x27;skip&#x27;)advance(a===&#x27;skip&#x27;);
+      if(a===&#x27;back&#x27;) {if(s.step===5&amp;&amp;s.recipientIndex&gt;0)s.recipientIndex--;else {s.step=Math.max(0,s.step-1);if(s.step===3&amp;&amp;s.topics.length===1)s.step=2;}}
+      if(a===&#x27;situation&#x27;)s.situations=s.situations.includes(v)?s.situations.filter(x=&gt;x!==v):[...s.situations,v];
+      if(a===&#x27;topic&#x27;) {s.topics=s.topics.includes(v)?s.topics.filter(x=&gt;x!==v):[...s.topics,v];if(!s.topics.includes(s.focus))s.focus=s.topics[0]||&#x27;&#x27;;}
+      if(a===&#x27;focus&#x27;||a===&#x27;home-focus&#x27;)s.focus=v;
+      if(a===&#x27;detail&#x27;) {const q=topicFocus(),arr=s.details[q]||[];s.details[q]=arr.includes(v)?arr.filter(x=&gt;x!==v):[...arr,v];}
+      if(a===&#x27;person&#x27;) {const q=s.topics[s.recipientIndex]||topicFocus(),arr=s.people[q]||[];s.people[q]=arr.includes(v)?arr.filter(x=&gt;x!==v):[...arr,v];}
+      if(a===&#x27;relation&#x27;)s.relation[s.topics[s.recipientIndex]||topicFocus()]=v;
+      if([&#x27;need&#x27;,&#x27;experience&#x27;,&#x27;format&#x27;].includes(a))s[a]=v;
+      if(a===&#x27;time&#x27;)s.time=Number(v);
+      if(a===&#x27;activity&#x27;) {s.view=&#x27;explore&#x27;;s.activity=v;s.browse=true;remember();}
+      if(a===&#x27;collection&#x27;) {s.collectionTopic=v;s.view=&#x27;collection&#x27;;}
+      if(a===&#x27;browse&#x27;)s.browse=true;
+      if(a===&#x27;explore-activity&#x27;)s.activity=v;
+      if(a===&#x27;filter-topic&#x27;)s.filterTopic=v;
+      if(a===&#x27;filter-time&#x27;)s.filterTime=Number(v);
+      if(a===&#x27;edit&#x27;) {s.view=&#x27;onboarding&#x27;;s.step=2;}
+      if(a===&#x27;plan&#x27;)s.view=&#x27;plan&#x27;;
+      if(a===&#x27;enrol&#x27;) {s.enrolled=true;s.view=&#x27;home&#x27;;}
+      if(a===&#x27;session&#x27;) {s.session=catalogue[Number(v)]||catalogue[0];s.view=&#x27;session&#x27;;}
+      if(a===&#x27;hero-session&#x27;) {s.session=heroItem();s.view=&#x27;session&#x27;;}
+      if(a===&#x27;go-home&#x27;)s.view=&#x27;home&#x27;;
+      render();
+      const replacement=[...el.querySelectorAll(&#x27;button[data-action]&#x27;)].find(x=&gt;x.dataset.action===a&amp;&amp;x.dataset.value===v);
+      if(replacement)replacement.focus({preventScroll:true});
+    });
+    el.addEventListener(&#x27;change&#x27;,event=&gt;{if(event.target.dataset.action===&#x27;large&#x27;){s.large=event.target.checked;render();}});
+    render();
+    if(globalThis.Tweak) {
+      const controls={accent:el.dataset.design===&#x27;apricot&#x27;?&#x27;#67436c&#x27;:el.dataset.design===&#x27;blue&#x27;?&#x27;#315f7b&#x27;:&#x27;#88445f&#x27;,radius:el.dataset.design===&#x27;blue&#x27;?14:el.dataset.design===&#x27;rose&#x27;?30:24,large:false};
+      const tweak=new Tweak({container:el,onChange:()=&gt;{el.style.setProperty(&#x27;--brand&#x27;,controls.accent);el.style.setProperty(&#x27;--on-brand&#x27;,&#x27;#ffffff&#x27;);el.style.setProperty(&#x27;--radius&#x27;,controls.radius+&#x27;px&#x27;);s.large=controls.large;el.dataset.large=String(s.large);}});
+      tweak.addColorPicker(controls,&#x27;accent&#x27;,{label:&#x27;Accent colour&#x27;,reference:&#x27;--brand&#x27;});
+      tweak.addSlider(controls,&#x27;radius&#x27;,{label:&#x27;Card corners&#x27;,min:8,max:32,unit:&#x27;px&#x27;});
+      tweak.addToggle(controls,&#x27;large&#x27;,{label:&#x27;Larger text&#x27;});
+    }
+    instances.push({s,render});
+  });
+  window.addEventListener(&#x27;openai:set_globals&#x27;,event=&gt;{
+    const view=event.detail?.globals?.widgetState?.privateContent?.view;
+    if([&#x27;home&#x27;,&#x27;explore&#x27;,&#x27;onboarding&#x27;,&#x27;me&#x27;].includes(view))instances.forEach(x=&gt;{x.s.view=view;x.render();});
+  });
+})();
+&lt;/script&gt;
+
+&lt;script src=&quot;https://unpkg.com/@floating-ui/core@1.7.3/dist/floating-ui.core.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;https://unpkg.com/@floating-ui/dom@1.7.4/dist/floating-ui.dom.umd.min.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  if (window.FloatingUIDOM == null) {
+    return;
+  }
+  const { autoUpdate, computePosition, flip, offset, shift, size } =
+    window.FloatingUIDOM;
+  const tooltipPlacements = new Set([&quot;top&quot;, &quot;right&quot;, &quot;bottom&quot;, &quot;left&quot;]);
+  const tooltipId = `codex-visualization-tooltip-${
+    window.crypto?.randomUUID?.() ?? Date.now().toString(36)
+  }`;
+  const tooltipGap = 5;
+  const hoverDelay = 700;
+  const skipDelay = 300;
+  let activeTrigger = null;
+  let pendingTrigger = null;
+  let tooltip = null;
+  let openTimeout = null;
+  let autoUpdateCleanup = null;
+  let positionRequest = 0;
+  let skipDelayUntil = 0;
+  let lastPointerWasTouch = false;
+  let pinnedByTouch = false;
+
+  const getTrigger = (event) =&gt; {
+    for (const target of event.composedPath()) {
+      if (target?.nodeType === Node.ELEMENT_NODE) {
+        const trigger = target.closest(&quot;[data-tooltip]&quot;);
+        if (trigger) return trigger;
+      }
+    }
+    return null;
+  };
+  const containsTarget = (trigger, target) =&gt;
+    target?.nodeType != null &amp;&amp; trigger.contains(target);
+  const getContent = (trigger) =&gt;
+    trigger.getAttribute(&quot;data-tooltip&quot;)?.trim() ?? &quot;&quot;;
+  const getPlacement = (trigger) =&gt; {
+    const placement = trigger.getAttribute(&quot;data-tooltip-placement&quot;);
+    return tooltipPlacements.has(placement) ? placement : &quot;top&quot;;
+  };
+  const getTooltip = () =&gt; {
+    if (tooltip == null) {
+      tooltip = document.createElement(&quot;div&quot;);
+      tooltip.id = tooltipId;
+      tooltip.className = &quot;tooltip&quot;;
+      tooltip.setAttribute(&quot;role&quot;, &quot;tooltip&quot;);
+    }
+    return tooltip;
+  };
+  const setDescribedBy = (trigger, described) =&gt; {
+    const ids = new Set(
+      (trigger.getAttribute(&quot;aria-describedby&quot;) ?? &quot;&quot;)
+        .split(/\s+/)
+        .filter(Boolean),
+    );
+    if (described) {
+      ids.add(tooltipId);
+    } else {
+      ids.delete(tooltipId);
+    }
+    if (ids.size === 0) {
+      trigger.removeAttribute(&quot;aria-describedby&quot;);
+    } else {
+      trigger.setAttribute(&quot;aria-describedby&quot;, [...ids].join(&quot; &quot;));
+    }
+  };
+  const clearOpenTimeout = () =&gt; {
+    if (openTimeout != null) {
+      window.clearTimeout(openTimeout);
+      openTimeout = null;
+    }
+    pendingTrigger = null;
+  };
+  const closeTooltip = (activateSkipDelay = true) =&gt; {
+    clearOpenTimeout();
+    pinnedByTouch = false;
+    positionRequest += 1;
+    autoUpdateCleanup?.();
+    autoUpdateCleanup = null;
+    if (activeTrigger == null) {
+      return;
+    }
+    setDescribedBy(activeTrigger, false);
+    activeTrigger = null;
+    tooltip?.remove();
+    if (activateSkipDelay) {
+      skipDelayUntil = Date.now() + skipDelay;
+    }
+  };
+  const updatePosition = (trigger, floating) =&gt; {
+    const request = ++positionRequest;
+    void computePosition(trigger, floating, {
+      middleware: [
+        offset(tooltipGap),
+        flip({ padding: tooltipGap }),
+        shift({ padding: tooltipGap }),
+        size({
+          padding: tooltipGap,
+          apply({ availableHeight, availableWidth, elements }) {
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-width&quot;,
+              `${Math.max(0, availableWidth)}px`,
+            );
+            elements.floating.style.setProperty(
+              &quot;--tooltip-available-height&quot;,
+              `${Math.max(0, availableHeight)}px`,
+            );
+          },
+        }),
+      ],
+      placement: getPlacement(trigger),
+      strategy: &quot;fixed&quot;,
+    })
+      .then(({ x, y }) =&gt; {
+        if (activeTrigger !== trigger || request !== positionRequest) {
+          return;
+        }
+        const scale = window.devicePixelRatio || 1;
+        floating.style.transform = `translate(${Math.round(x * scale) / scale}px, ${Math.round(y * scale) / scale}px)`;
+        floating.style.visibility = &quot;visible&quot;;
+      })
+      .catch(() =&gt; {
+        if (activeTrigger === trigger &amp;&amp; request === positionRequest) {
+          closeTooltip(false);
+        }
+      });
+  };
+  const openTooltip = (trigger) =&gt; {
+    const content = getContent(trigger);
+    if (!trigger.isConnected || content.length === 0) {
+      return;
+    }
+    clearOpenTimeout();
+    if (activeTrigger === trigger) {
+      return;
+    }
+    closeTooltip();
+    const floating = getTooltip();
+    floating.textContent = content;
+    floating.style.visibility = &quot;hidden&quot;;
+    floating.style.transform = &quot;translate(0, 0)&quot;;
+    document.body.appendChild(floating);
+    activeTrigger = trigger;
+    setDescribedBy(trigger, true);
+    autoUpdateCleanup = autoUpdate(trigger, floating, () =&gt; {
+      updatePosition(trigger, floating);
+    });
+  };
+  const requestOpen = (trigger, immediate = false) =&gt; {
+    if (
+      getContent(trigger).length === 0 ||
+      activeTrigger === trigger ||
+      pendingTrigger === trigger
+    ) {
+      return;
+    }
+    clearOpenTimeout();
+    pendingTrigger = trigger;
+    const delay =
+      immediate || activeTrigger != null || Date.now() &lt; skipDelayUntil
+        ? 0
+        : hoverDelay;
+    if (delay === 0) {
+      openTooltip(trigger);
+      return;
+    }
+    openTimeout = window.setTimeout(() =&gt; {
+      openTimeout = null;
+      pendingTrigger = null;
+      openTooltip(trigger);
+    }, delay);
+  };
+  const handlePointerOpen = (event) =&gt; {
+    if (event.pointerType === &quot;touch&quot;) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    requestOpen(trigger);
+  };
+  const handlePointer = (event) =&gt; {
+    lastPointerWasTouch =
+      event.type === &quot;pointerdown&quot; &amp;&amp; event.pointerType === &quot;touch&quot;;
+  };
+  const handleTouchClick = (event) =&gt; {
+    const isTouch = event.pointerType === &quot;touch&quot; || lastPointerWasTouch;
+    lastPointerWasTouch = false;
+    if (!isTouch || event.detail === 0) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (
+      trigger == null ||
+      !trigger.isConnected ||
+      getContent(trigger).length === 0 ||
+      (pinnedByTouch &amp;&amp; activeTrigger === trigger)
+    ) {
+      if (pinnedByTouch) {
+        closeTooltip();
+      }
+      return;
+    }
+    openTooltip(trigger);
+    pinnedByTouch = activeTrigger === trigger;
+    window.setTimeout(() =&gt; {
+      if (activeTrigger === trigger &amp;&amp; !trigger.isConnected) {
+        closeTooltip(false);
+      }
+    }, 0);
+  };
+  const handleLeave = (event) =&gt; {
+    if (pinnedByTouch) {
+      return;
+    }
+    const trigger = getTrigger(event);
+    if (trigger == null || containsTarget(trigger, event.relatedTarget)) {
+      return;
+    }
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handleFocusIn = (event) =&gt; {
+    const trigger = getTrigger(event);
+    if (trigger?.matches(&quot;:focus-visible&quot;)) {
+      requestOpen(trigger, true);
+    }
+  };
+  const handleKeyDown = (event) =&gt; {
+    if (event.key === &quot;Escape&quot;) {
+      closeTooltip();
+    }
+  };
+  const handleContextMenu = (event) =&gt; {
+    lastPointerWasTouch = false;
+    const trigger = getTrigger(event);
+    if (activeTrigger === trigger || pendingTrigger === trigger) {
+      closeTooltip();
+    }
+  };
+  const handlers = {
+    pointerover: handlePointerOpen,
+    pointerdown: handlePointer,
+    pointercancel: handlePointer,
+    click: handleTouchClick,
+    pointerout: handleLeave,
+    focusin: handleFocusIn,
+    focusout: handleLeave,
+    keydown: handleKeyDown,
+    contextmenu: handleContextMenu,
+  };
+  const roots = new Map();
+  const handledEvents = new WeakSet();
+  const handleEvent = (event) =&gt; {
+    if (handledEvents.has(event)) return;
+    handledEvents.add(event);
+    handlers[event.type](event);
+  };
+  const discoverRoots = (node) =&gt; {
+    if (node.shadowRoot) listen(node.shadowRoot);
+    for (const element of node.querySelectorAll(&quot;*&quot;)) {
+      if (element.shadowRoot) listen(element.shadowRoot);
+    }
+  };
+  const listen = (root) =&gt; {
+    if (roots.has(root)) return;
+    for (const type of Object.keys(handlers)) root.addEventListener(type, handleEvent);
+    const observer = new window.MutationObserver((records) =&gt; {
+      for (const { addedNodes } of records) {
+        for (const node of addedNodes) {
+          if (node.nodeType === Node.ELEMENT_NODE) discoverRoots(node);
+        }
+      }
+      for (const [root, cleanup] of roots) {
+        if (root.host &amp;&amp; !root.host.isConnected) {
+          cleanup();
+          roots.delete(root);
+        }
+      }
+      if (activeTrigger &amp;&amp; !activeTrigger.isConnected) closeTooltip(false);
+    });
+    observer.observe(root, { childList: true, subtree: true });
+    roots.set(root, () =&gt; {
+      observer.disconnect();
+      for (const type of Object.keys(handlers)) root.removeEventListener(type, handleEvent);
+    });
+    discoverRoots(root);
+  };
+  const destroy = () =&gt; {
+    closeTooltip(false);
+    lastPointerWasTouch = false;
+    for (const cleanup of roots.values()) cleanup();
+    roots.clear();
+    tooltip = null;
+  };
+
+  // Events between children of one shadow root never reach the document.
+  listen(document);
+  window.addEventListener(&quot;pagehide&quot;, destroy, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-tabs&quot;&gt;
+(() =&gt; {
+  const selector = &#x27;.nav[role=&quot;tablist&quot;] [role=&quot;tab&quot;]&#x27;;
+  const disabled = &#x27;:disabled,[aria-disabled=&quot;true&quot;]&#x27;;
+  const selectTab = (selected) =&gt; {
+    const panelId = selected.getAttribute(&quot;aria-controls&quot;);
+    for (const tab of selected.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;)) {
+      const active = tab === selected;
+      tab.classList.toggle(&quot;active&quot;, active);
+      tab.setAttribute(&quot;aria-selected&quot;, String(active));
+      const id = tab.getAttribute(&quot;aria-controls&quot;);
+      const panel = id &amp;&amp; document.getElementById(id);
+      if (panel != null) {
+        panel.hidden = id !== panelId;
+        if (!panel.hidden &amp;&amp; selected.id) {
+          panel.setAttribute(&quot;aria-labelledby&quot;, selected.id);
+        }
+      }
+    }
+  };
+  const interact = (event) =&gt; {
+    const tab = event.target?.closest?.(selector);
+    if (event.defaultPrevented || tab == null || tab.matches(disabled)) {
+      return;
+    }
+    if (event.type === &quot;click&quot;) {
+      selectTab(tab);
+      return;
+    }
+    const tabs = Array.from(
+      tab.closest(&#x27;[role=&quot;tablist&quot;]&#x27;).querySelectorAll(&#x27;[role=&quot;tab&quot;]&#x27;),
+    ).filter((candidate) =&gt; !candidate.matches(disabled));
+    const current = tabs.indexOf(tab);
+    let next;
+    if (event.key === &quot;ArrowRight&quot; || event.key === &quot;ArrowDown&quot;) {
+      next = (current + 1) % tabs.length;
+    } else if (event.key === &quot;ArrowLeft&quot; || event.key === &quot;ArrowUp&quot;) {
+      next = (current + tabs.length - 1) % tabs.length;
+    } else if (event.key === &quot;Home&quot;) {
+      next = 0;
+    } else if (event.key === &quot;End&quot;) {
+      next = tabs.length - 1;
+    } else {
+      return;
+    }
+    event.preventDefault();
+    tabs[next].focus();
+    selectTab(tabs[next]);
+  };
+
+  for (const list of document.querySelectorAll(&#x27;.nav[role=&quot;tablist&quot;]&#x27;)) {
+    const selected =
+      list.querySelector(&#x27;[role=&quot;tab&quot;][aria-selected=&quot;true&quot;]&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;].active&#x27;) ??
+      list.querySelector(&#x27;[role=&quot;tab&quot;]&#x27;);
+    if (selected != null) {
+      selectTab(selected);
+    }
+  }
+  document.addEventListener(&quot;click&quot;, interact);
+  document.addEventListener(&quot;keydown&quot;, interact);
+  window.addEventListener(&quot;pagehide&quot;, () =&gt; {
+    document.removeEventListener(&quot;click&quot;, interact);
+    document.removeEventListener(&quot;keydown&quot;, interact);
+  }, { once: true });
+})();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-carousel&quot;&gt;
+  (() =&gt; {
+    for (const root of document.querySelectorAll(&quot;.viz-carousel&quot;)) {
+      const panels = Array.from(
+        root.querySelectorAll(&quot;:scope &gt; [data-variant]&quot;),
+      );
+      if (panels.length === 0) {
+        continue;
+      }
+      root.setAttribute(&quot;role&quot;, &quot;group&quot;);
+      panels.forEach((panel, index) =&gt; {
+        panel.hidden = index !== 0;
+        panel.setAttribute(&quot;role&quot;, &quot;group&quot;);
+        if (!panel.hasAttribute(&quot;aria-label&quot;)) {
+          panel.setAttribute(&quot;aria-label&quot;, panel.dataset.variant);
+        }
+      });
+      root.dataset.activeVariant = panels[0].dataset.variant;
+      if (panels.length === 1) {
+        continue;
+      }
+
+      const controls = document.createElement(&quot;div&quot;);
+      controls.className = &quot;viz-carousel-controls&quot;;
+      // Portable copy of the settings dropdown&#x27;s legacy glyph; no 14px icon-package preset matches it.
+      // https://github.com/openai/openai/blob/master/codex/codex-apps/webview/src/icons/chevron.svg
+      controls.innerHTML = `
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-previous cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-left&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;
+      &lt;details class=&quot;viz-carousel-picker&quot;&gt;
+        &lt;summary class=&quot;cursor-interaction&quot;&gt;
+          &lt;span class=&quot;viz-carousel-count tabular-nums&quot;&gt;&lt;/span&gt;
+          &lt;span class=&quot;viz-carousel-name&quot;&gt;&lt;/span&gt;
+          &lt;svg class=&quot;viz-carousel-caret&quot; width=&quot;14&quot; height=&quot;14&quot; viewBox=&quot;0 0 20 21&quot; fill=&quot;none&quot; aria-hidden=&quot;true&quot; focusable=&quot;false&quot;&gt;
+            &lt;path d=&quot;M15.2793 7.71101C15.539 7.45131 15.961 7.45131 16.2207 7.71101C16.4804 7.97071 16.4804 8.39272 16.2207 8.65242L10.4707 14.4024C10.211 14.6621 9.78902 14.6621 9.52932 14.4024L3.77932 8.65242L3.69436 8.54792C3.52385 8.28979 3.55205 7.93828 3.77932 7.71101C4.00659 7.48374 4.3581 7.45554 4.61623 7.62605L4.72073 7.71101L10 12.9903L15.2793 7.71101Z&quot; fill=&quot;currentColor&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;0.6&quot; /&gt;
+          &lt;/svg&gt;
+        &lt;/summary&gt;
+        &lt;div class=&quot;viz-carousel-options&quot;&gt;&lt;/div&gt;
+      &lt;/details&gt;
+      &lt;button type=&quot;button&quot; class=&quot;viz-carousel-next cursor-interaction&quot;&gt;&lt;i data-lucide=&quot;chevron-right&quot; aria-hidden=&quot;true&quot;&gt;&lt;/i&gt;&lt;/button&gt;`;
+      const previous = controls.querySelector(&quot;.viz-carousel-previous&quot;);
+      const next = controls.querySelector(&quot;.viz-carousel-next&quot;);
+      const picker = controls.querySelector(&quot;.viz-carousel-picker&quot;);
+      const summary = picker.querySelector(&quot;summary&quot;);
+      const count = controls.querySelector(&quot;.viz-carousel-count&quot;);
+      const name = controls.querySelector(&quot;.viz-carousel-name&quot;);
+      const options = controls.querySelector(&quot;.viz-carousel-options&quot;);
+      const status = document.createElement(&quot;span&quot;);
+      status.className = &quot;sr-only&quot;;
+      status.setAttribute(&quot;role&quot;, &quot;status&quot;);
+      status.setAttribute(&quot;aria-live&quot;, &quot;polite&quot;);
+      status.setAttribute(&quot;aria-atomic&quot;, &quot;true&quot;);
+      previous.setAttribute(
+        &quot;aria-label&quot;,
+        root.dataset.previousLabel ?? &quot;Previous variant&quot;,
+      );
+      next.setAttribute(&quot;aria-label&quot;, root.dataset.nextLabel ?? &quot;Next variant&quot;);
+
+      let active = 0;
+      let mousePointerId = null;
+      let summaryPointerHandled = false;
+      summary.addEventListener(&quot;pointerdown&quot;, (event) =&gt; {
+        summaryPointerHandled =
+          event.pointerType === &quot;mouse&quot; &amp;&amp; event.button === 0 &amp;&amp; !event.ctrlKey;
+        if (!summaryPointerHandled) {
+          return;
+        }
+        event.preventDefault();
+        summary.focus({ preventScroll: true });
+        picker.open = !picker.open;
+        mousePointerId = picker.open ? event.pointerId : null;
+      });
+      summary.addEventListener(&quot;click&quot;, (event) =&gt; {
+        if (summaryPointerHandled &amp;&amp; event.detail &gt; 0) {
+          event.preventDefault();
+        }
+      });
+      const choices = panels.map((panel, index) =&gt; {
+        const choice = document.createElement(&quot;button&quot;);
+        choice.type = &quot;button&quot;;
+        choice.className = &quot;cursor-interaction&quot;;
+        choice.textContent = panel.dataset.variant;
+        choice.addEventListener(&quot;click&quot;, () =&gt; {
+          select(index);
+          summary.focus();
+        });
+        choice.addEventListener(&quot;pointerup&quot;, (event) =&gt; {
+          if (
+            picker.open &amp;&amp;
+            event.pointerType === &quot;mouse&quot; &amp;&amp;
+            event.button === 0 &amp;&amp;
+            event.pointerId === mousePointerId
+          ) {
+            choice.click();
+          }
+        });
+        options.appendChild(choice);
+        return choice;
+      });
+      const select = (index) =&gt; {
+        const changed = active !== index;
+        active = index;
+        panels.forEach((panel, position) =&gt; {
+          panel.hidden = position !== active;
+          choices[position].setAttribute(
+            &quot;aria-current&quot;,
+            String(position === active),
+          );
+        });
+        root.dataset.activeVariant = panels[active].dataset.variant;
+        count.textContent = `${active + 1} / ${panels.length}`;
+        name.textContent = panels[active].dataset.variant;
+        picker.open = false;
+        mousePointerId = null;
+        if (changed) {
+          status.textContent = `${count.textContent}: ${name.textContent}`;
+        }
+      };
+      previous.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + panels.length - 1) % panels.length),
+      );
+      next.addEventListener(&quot;click&quot;, () =&gt;
+        select((active + 1) % panels.length),
+      );
+      picker.addEventListener(&quot;keydown&quot;, (event) =&gt; {
+        if (event.key === &quot;Escape&quot; &amp;&amp; picker.open) {
+          event.preventDefault();
+          picker.open = false;
+          mousePointerId = null;
+          summary.focus();
+          return;
+        }
+        if (event.altKey || event.ctrlKey || event.metaKey) {
+          return;
+        }
+        const index = choices.indexOf(document.activeElement);
+        let nextIndex;
+        if (event.key === &quot;ArrowDown&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + 1) % choices.length;
+        } else if (event.key === &quot;ArrowUp&quot;) {
+          nextIndex = index &lt; 0 ? active : (index + choices.length - 1) % choices.length;
+        } else if (picker.open &amp;&amp; event.key === &quot;Home&quot;) {
+          nextIndex = 0;
+        } else if (picker.open &amp;&amp; event.key === &quot;End&quot;) {
+          nextIndex = choices.length - 1;
+        } else {
+          return;
+        }
+        event.preventDefault();
+        picker.open = true;
+        choices[nextIndex].focus();
+      });
+      picker.addEventListener(&quot;focusout&quot;, (event) =&gt; {
+        if (!picker.contains(event.relatedTarget)) {
+          picker.open = false;
+          mousePointerId = null;
+        }
+      });
+      const dismiss = (event) =&gt; {
+        if (!summary.contains(event.target)) {
+          mousePointerId = null;
+        }
+        if (!picker.contains(event.target)) {
+          picker.open = false;
+        }
+      };
+      const endPointerSelection = () =&gt; {
+        mousePointerId = null;
+      };
+      const sizePicker = () =&gt; {
+        root.style.setProperty(
+          &quot;--viz-carousel-picker-height&quot;,
+          `${picker.open ? options.offsetHeight : 0}px`,
+        );
+      };
+      picker.addEventListener(&quot;toggle&quot;, sizePicker);
+      window.addEventListener(&quot;resize&quot;, sizePicker);
+      document.addEventListener(&quot;pointerdown&quot;, dismiss);
+      document.addEventListener(&quot;pointerup&quot;, endPointerSelection);
+      document.addEventListener(&quot;pointercancel&quot;, endPointerSelection);
+      window.addEventListener(&quot;blur&quot;, endPointerSelection);
+      window.addEventListener(
+        &quot;pagehide&quot;,
+        () =&gt; {
+          document.removeEventListener(&quot;pointerdown&quot;, dismiss);
+          document.removeEventListener(&quot;pointerup&quot;, endPointerSelection);
+          document.removeEventListener(&quot;pointercancel&quot;, endPointerSelection);
+          window.removeEventListener(&quot;blur&quot;, endPointerSelection);
+          window.removeEventListener(&quot;resize&quot;, sizePicker);
+        },
+        { once: true },
+      );
+      root.append(controls, status);
+      select(0);
+    }
+  })();
+&lt;/script&gt;
+&lt;script id=&quot;codex-visualization-lucide&quot; async src=&quot;https://unpkg.com/lucide@1.17.0/dist/umd/lucide.js&quot;&gt;&lt;/script&gt;
+&lt;script&gt;
+(() =&gt; {
+  const initialize = () =&gt; {
+    globalThis.lucide?.createIcons({ attrs: { width: 16, height: 16 } });
+  };
+  if (globalThis.lucide != null) {
+    initialize();
+    return;
+  }
+  document
+    .getElementById(&quot;codex-visualization-lucide&quot;)
+    ?.addEventListener(&quot;load&quot;, initialize, { once: true });
+})();
+&lt;/script&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+
+<script>(() => {
+  const frame = document.getElementById("codex-visualization");
+  if (!(frame instanceof HTMLIFrameElement)) {
+    return;
+  }
+  const isShare = document.documentElement.classList.contains(
+    "visualization-share-root",
+  );
+  let viewportHeight = globalThis.innerHeight;
+  let sizeFingerprint = null;
+  let sizeWriteTimeout;
+  let lastSize = null;
+  let pendingSize = null;
+  const storageKey = `codex:visualization-widget-state-v2:${JSON.stringify([
+    globalThis.location.pathname,
+    globalThis.location.search,
+  ])}`;
+  const sizeStorageKey = `${storageKey}:share-size-v1`;
+  const parseState = (serializedState) => {
+    if (
+      typeof serializedState !== "string" ||
+      new TextEncoder().encode(serializedState).length > 16 * 1024
+    ) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    /** @type {unknown} */
+    const state = JSON.parse(serializedState);
+    if (
+      state == null ||
+      typeof state !== "object" ||
+      Array.isArray(state) ||
+      ("imageIds" in state &&
+        (!Array.isArray(state.imageIds) || state.imageIds.length > 0))
+    ) {
+      throw new TypeError("Widget state must be a JSON object");
+    }
+    const storedState = { modelContent: null, privateContent: null, ...state };
+    const canonicalState = JSON.stringify(
+      storedState,
+      (_key, /** @type {unknown} */ value) => {
+        if (typeof value === "number" && !Number.isFinite(value)) {
+          throw new TypeError("Widget state must contain finite numbers");
+        }
+        return value;
+      },
+    );
+    if (new TextEncoder().encode(canonicalState).length > 16 * 1024) {
+      throw new TypeError(
+        "Widget state must be a JSON object of at most 16 KiB",
+      );
+    }
+    return storedState;
+  };
+  let storage = null;
+  let state = null;
+  try {
+    const localStorage = globalThis.localStorage;
+    const probeKey = `${storageKey}:probe`;
+    localStorage.setItem(probeKey, "1");
+    localStorage.removeItem(probeKey);
+    storage = localStorage;
+    const savedState = storage.getItem(storageKey);
+    if (savedState != null) {
+      try {
+        state = parseState(savedState);
+      } catch {
+        // Invalid saved state does not disable future writes.
+      }
+    }
+  } catch {
+    storage = null;
+  }
+  const persistSize = () => {
+    globalThis.clearTimeout(sizeWriteTimeout);
+    if (pendingSize == null) {
+      return;
+    }
+    try {
+      storage?.setItem(sizeStorageKey, pendingSize);
+    } catch {
+      // A denied or full cache must not affect the visualization.
+    }
+    pendingSize = null;
+  };
+  if (isShare) {
+    globalThis.addEventListener("pagehide", persistSize);
+  }
+  const initialGlobals = {
+    widgetState: state,
+    statePersistence: storage == null ? "none" : "local",
+  };
+
+  const channel = new MessageChannel();
+  channel.port1.addEventListener("message", (event) => {
+    const data = event.data;
+    if (typeof data !== "object" || data == null) {
+      return;
+    }
+    if (data.type === "widget-state-write") {
+      if (!Number.isSafeInteger(data.id) || data.id <= 0) {
+        return;
+      }
+      let ok = false;
+      try {
+        if (storage != null) {
+          const state = parseState(data.state);
+          storage.setItem(storageKey, JSON.stringify(state));
+          ok = true;
+        }
+      } catch {
+        // Storage denial, quota limits, and invalid state return a failed receipt.
+      }
+      channel.port1.postMessage({
+        type: "widget-state-result",
+        id: data.id,
+        ok,
+      });
+      return;
+    }
+    if (data.type === "height") {
+      const height = data.height;
+      if (
+        typeof height !== "number" ||
+        !Number.isFinite(height) ||
+        height < 0
+      ) {
+        return;
+      }
+      if (height <= 10_000) {
+        const width = isShare && storage != null ? frame.clientWidth : null;
+        frame.style.height = Math.ceil(height) + "px";
+        if (isShare && storage != null) {
+          const size = JSON.stringify({
+            fingerprint: sizeFingerprint,
+            width,
+            viewportHeight: globalThis.innerHeight,
+            dark: globalThis.matchMedia("(prefers-color-scheme: dark)").matches,
+            scale: globalThis.devicePixelRatio,
+            height: Math.ceil(height),
+          });
+          if (size !== lastSize) {
+            lastSize = size;
+            pendingSize = size;
+            globalThis.clearTimeout(sizeWriteTimeout);
+            sizeWriteTimeout = globalThis.setTimeout(persistSize, 100);
+          }
+        }
+      }
+      if (isShare) {
+        // Keep unusually tall content accessible without accepting an unbounded height.
+        if (height > 10_000 && Number.parseFloat(frame.style.height) === 0) {
+          frame.style.removeProperty("height");
+        }
+        frame.scrolling = height > 10_000 ? "auto" : "no";
+        document.documentElement.classList.add("visualization-share-ready");
+      }
+      return;
+    }
+    if (data.type === "scroll-to") {
+      const top = data.top;
+      if (
+        typeof top === "number" &&
+        Number.isFinite(top) &&
+        top >= 0 &&
+        globalThis.navigator.userActivation?.isActive === true
+      ) {
+        globalThis.scrollTo({
+          top: Math.ceil(
+            globalThis.scrollY + frame.getBoundingClientRect().top + top,
+          ),
+        });
+      }
+      return;
+    }
+    if (data.type === "open-external") {
+      const rawHref = data.href;
+      if (typeof rawHref !== "string") {
+        return;
+      }
+      let href;
+      try {
+        const url = new URL(rawHref, document.baseURI);
+        if (url.protocol !== "https:") {
+          return;
+        }
+        href = url.href;
+      } catch {
+        return;
+      }
+      if (globalThis.navigator.userActivation?.isActive === true) {
+        const anchor = document.createElement("a");
+        anchor.href = href;
+        anchor.rel = "noopener noreferrer";
+        anchor.target = "_blank";
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+      }
+      return;
+    }
+    if (data.type === "follow-up") {
+      const prompt = data.prompt;
+      if (
+        typeof prompt !== "string" ||
+        globalThis.navigator.userActivation?.isActive !== true
+      ) {
+        return;
+      }
+      const title = data.title;
+      globalThis.prompt(typeof title === "string" ? title : prompt, prompt);
+    }
+  });
+  channel.port1.start();
+  const srcdoc = frame.dataset.srcdoc;
+  if (srcdoc == null) {
+    return;
+  }
+  globalThis.addEventListener("resize", () => {
+    const height = Number.parseFloat(frame.style.height);
+    if (!isShare && (!Number.isFinite(height) || height <= viewportHeight)) {
+      frame.style.removeProperty("height");
+    }
+    viewportHeight = globalThis.innerHeight;
+    channel.port1.postMessage({ type: "measure" });
+  });
+  frame.addEventListener(
+    "load",
+    () => {
+      frame.contentWindow?.postMessage(
+        { type: "codex-visualization-initialize" },
+        "*",
+        [channel.port2],
+      );
+    },
+    { once: true },
+  );
+  // Match the trusted bootstrap element, not the same text in an authored title.
+  const frameHtml = srcdoc.replace(
+    '<script type="application/json" id="codex-visualization-widget-state">__CODEX_VISUALIZATION_WIDGET_STATE__<\/script>',
+    () =>
+      '<script type="application/json" id="codex-visualization-widget-state">' +
+      JSON.stringify(initialGlobals).replaceAll("<", "\\u003c") +
+      "<\/script>",
+  );
+  if (isShare && storage != null) {
+    // Fingerprint the rendered document, including restored widget state, without
+    // storing its content. This is a layout cache, not a security identity.
+    let hash = 5381;
+    for (let index = 0; index < frameHtml.length; index += 1) {
+      hash = (hash * 33 + frameHtml.charCodeAt(index)) % 4_294_967_296;
+    }
+    sizeFingerprint = hash.toString(36);
+    try {
+      const size = JSON.parse(storage.getItem(sizeStorageKey) ?? "null");
+      if (
+        size?.fingerprint === sizeFingerprint &&
+        size.width === frame.clientWidth &&
+        size.viewportHeight === globalThis.innerHeight &&
+        size.dark ===
+          globalThis.matchMedia("(prefers-color-scheme: dark)").matches &&
+        size.scale === globalThis.devicePixelRatio &&
+        typeof size.height === "number" &&
+        Number.isFinite(size.height) &&
+        size.height >= 0 &&
+        size.height <= 10_000
+      ) {
+        frame.style.height = size.height + "px";
+      }
+    } catch {
+      // Ignore missing or invalid cache entries and measure the live frame.
+    }
+  }
+  frame.srcdoc = frameHtml;
+  delete frame.dataset.srcdoc;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+# generated: 2026-04-26
+# last_updated: 2026-06-08
+# project: arokia
+# project_key: NOKEY
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: 2026-04-26
+last_updated: 2026-07-07 # PR #33: Story 5-3 done → Epic 5 complete (Sunday attendance tracker)
+project: arokia
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 1: Foundation, Developer Tooling & Technical Spikes
+  # ─────────────────────────────────────────────────────────────────
+  epic-1: in-progress
+  1-1-project-scaffold-and-developer-experience-setup: done
+  1-2-supabase-schema-and-database-migrations: done
+  1-3-expo-sqlite-and-tamil-ov-bible-data-bundle: done
+  1-4-service-layer-domain-types-and-zustand-store-skeletons: done
+  1-5-github-actions-ci-eas-build-profiles-and-sentry: done
+  # DEFERRED-VALIDATION GATE — CLEARED for Story 4-3 (2026-07-07): RNTP background + lockscreen +
+  # offline cache all validated on physical device (iPhone / iOS 26.5). See docs/SPIKE_RNTP.md +
+  # docs/SPIKES_VALIDATION.md. Two build fixes surfaced + merged (UIBackgroundModes PR #18,
+  # downloadTrack PR #20). Call-interruption handler is coded (RemoteDuck) — 60s device confirm still
+  # pending, low risk. STILL deferred (NOT 4-3 blockers): SPIKE-3 AAC/.m4a transcode (needs ffmpeg),
+  # SPIKE-5 Razorpay (gates Epic 6).
+  1-6-react-native-track-player-background-audio-spike: done # device-validated 2026-07-07: background + lockscreen PASS. Call-interruption quick-verify pending (handler coded)
+  1-7-tamil-rendering-aac-format-offline-cache-and-razorpay-device-spikes: in-progress # SPIKE-1 Tamil + SPIKE-4 offline PASS on device 2026-07-07; SPIKE-3 AAC + SPIKE-5 Razorpay still deferred (not 4-3 blockers)
+  1-8-elevenlabs-audio-generation-script: done # PR #11 (2026-07-07): generate-audio.ts + generate-and-upload-audio.ts (batch); English quotes voiced (Brian), in-app play-from-list working. Follow-ups: Tamil voice (Brian's Tamil pronunciation poor), .m4a transcode (needs ffmpeg), full English batch, device gate for background/lockscreen
+  epic-1-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 2: Opening Vow, Integrity Layer & About
+  # ─────────────────────────────────────────────────────────────────
+  epic-2: done # merged PR #6 2026-07-06; FOLLOW-UPS: 2.4 acknowledgment email (FR31) not built (needs Resend + Edge Function); privacy copy is legal-draft, needs legal review before store submission
+  2-1-opening-vow-first-launch-gate: done
+  2-2-returning-user-re-acknowledgment-and-vow-state-management: done
+  2-3-about-page-and-privacy-policy: done
+  2-4-theological-concern-submission-form: done # form + anon insert done; automated ack email (FR31) deferred to email-provider fast-follow
+  epic-2-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 3: Scripture — The Word
+  # ─────────────────────────────────────────────────────────────────
+  epic-3: done # merged PR #6 2026-07-06; 50 red-letter Tamil quotes seeded live to Supabase
+  3-1-versetext-component-and-scripture-attribution-invariant: done
+  3-2-jesus-quotes-browser: done
+  3-3-scripture-content-search: done
+  3-4-content-seeding-50-jesus-quotes: done
+  epic-3-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 4: Triune Daily Practice — The Walk
+  # ─────────────────────────────────────────────────────────────────
+  epic-4: in-progress
+  4-1-triune-home-screen-mind-body-soul-navigation: done # PR #15 (2026-07-07)
+  4-2-meditation-library-browse-by-practice-path-and-emotional-state: done # PR #15 (2026-07-07): path-specific categories (Mind=emotional, Body/Soul=own sets). DB CHECK widening + Lectio route + duration deferred (see deferred-work.md)
+  4-3-audio-player-core-playback-with-background-and-lockscreen-controls: done # PR #22 (2026-07-07): PlayerBar + PlayerControls + full player + meditation_started; device-tested on iPhone. Device NFR measurements (500ms/150MB) + UI polish pending desktop pass
+
+  4-4-audio-player-sleep-timer-speed-control-and-bible-hand-off: done # PR #25 (2026-07-07): sleep timer + speed + Bible hand-off. Bible resource=ERV-TA placeholder; YouVersion Tamil O.V. deferred to Story 4-6 (see deferred-work.md). Device behaviour pending
+  4-5-offline-content-download-progressive-cache-and-manual-download: done # PR #27 (2026-07-07): persisted cache manifest, auto-download on play, prefetch next 2, manual downloadWeek. iOS container-path + size-estimate caveats in deferred-work. Device size/timing pending
+  4-6-meditation-content-seeding-21-tracks: backlog
+  4-7-app-launch-performance-and-cold-start-validation: backlog
+  epic-4-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 5: Share & Community Seed
+  # ─────────────────────────────────────────────────────────────────
+  epic-5: done # merged PR #33 2026-07-07 (5-3); all Epic 5 stories complete
+  5-1-verse-card-generation-versecardview-component: done # PR #29 (2026-07-07): branded ref-forwarding VerseCardView + captureVerseCard (react-native-view-shot). PNG capture pending device rebuild (native module)
+  5-2-share-to-whatsapp-and-system-share-sheet: done # PR #30 (2026-07-07): shareVerseCard (view-shot PNG + expo-sharing) on verse screen; share_triggered logged. Native capture/share pending device rebuild
+  5-3-optional-sunday-church-attendance-tracker: done # PR #33 (2026-07-07): SundayTracker + prefsStore attendance; ta+en i18n; tsc+lint clean. Device persist-check pending desktop (JS-only, no rebuild)
+  epic-5-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 6: Glass-Wall Donations & Pay-It-Forward
+  # ─────────────────────────────────────────────────────────────────
+  epic-6: backlog
+  6-1-razorpay-donation-flow-one-time-and-recurring: backlog
+  6-2-razorpay-webhook-atomic-donation-record-and-pay-it-forward-allocation: backlog
+  6-3-glass-wall-budget-generation-script-and-in-app-display: backlog
+  6-4-donation-summary-and-pay-it-forward-beneficiary-management: backlog
+  epic-6-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────────
+  # Epic 7: Operator Tools & Content Governance
+  # ─────────────────────────────────────────────────────────────────
+  epic-7: backlog
+  7-1-content-management-via-supabase-admin-full-review-pipeline: backlog
+  7-2-theological-correction-per-track-audio-regeneration-and-public-disclosure: backlog
+  7-3-operator-weekly-operations-workflow-validation: backlog
+  epic-7-retrospective: optional
