@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>உங்கள் மனதில்</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none;flex-shrink:0}
+.top{font-size:16px;color:#67436c;text-decoration:none;padding:10px 0}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font:inherit;font-size:18px;color:#2b2230;text-align:left;cursor:pointer;flex-shrink:0}
+.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c}
+.more{justify-content:center;border-style:dashed;color:#67436c}
+.seg{flex:1;height:5px;border-radius:3px;background:#e4d6dc}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:16px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<a class="top" href="Main.dc.html">‹ பின் செல்</a>
+<span style="font-size:16px;color:#5f5462">1 / {{total}}</span>
+<a class="top" href="Feeling.dc.html">தவிர்</a>
+</div>
+<div style="display:flex;gap:6px"><span class="seg" style="background:#67436c"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+<div style="display:flex;align-items:flex-start;gap:10px">
+<h1 class="s" style="margin:0;flex:1;font-size:26px;line-height:1.45;font-weight:600">இன்று உங்கள் மனதில் என்ன இருக்கிறது?</h1>
+<button aria-label="கேளுங்கள்" style="width:44px;height:44px;border-radius:22px;border:1px solid #e8d9ce;background:#fff;color:#67436c;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+</div>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#5f5462">அதற்கான வேத வசனங்களைக் கண்டுபிடிப்போம். உங்கள் பதில் இந்த போனிலேயே இருக்கும்.</p>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
+<button class="{{c.health}}" onClick="{{p.health}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg>உடல்நலம், வலி</button>
+<button class="{{c.stress}}" onClick="{{p.stress}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8h12a3 3 0 1 0-3-3M3 16h15a3 3 0 1 1-3 3M3 12h18"/></svg>மன அழுத்தம், கவலை</button>
+<button class="{{c.family}}" onClick="{{p.family}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M15 20c0-2 1.5-4 4-4"/></svg>குடும்பம்</button>
+<button class="{{c.marriage}}" onClick="{{p.marriage}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/></svg>திருமணம்</button>
+<button class="{{c.thanks}}" onClick="{{p.thanks}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/></svg>நன்றி</button>
+<button class="{{c.low}}" onClick="{{p.low}}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/></svg>மனம் சோர்வாக இருக்கிறது</button>
+<sc-if value="{{more}}" hint-placeholder-val="{{ false }}">
+<button class="{{c.work}}" onClick="{{p.work}}">வேலை, படிப்பு</button>
+<button class="{{c.protect}}" onClick="{{p.protect}}">பாதுகாப்பு</button>
+<button class="{{c.guide}}" onClick="{{p.guide}}">வழிநடத்துதல்</button>
+<button class="{{c.forgive}}" onClick="{{p.forgive}}">மன்னிப்பு</button>
+<button class="{{c.grief}}" onClick="{{p.grief}}">துக்கம்</button>
+<button class="{{c.alone}}" onClick="{{p.alone}}">தனிமை</button>
+<button class="{{c.money}}" onClick="{{p.money}}">பணம்</button>
+<button class="{{c.closer}}" onClick="{{p.closer}}">ஆண்டவரிடம் நெருங்கி வர</button>
+<button class="{{c.pray}}" onClick="{{p.pray}}">ஜெபிக்க மட்டும் விரும்புகிறேன்</button>
+</sc-if>
+<button class="opt more" onClick="{{toggleMore}}">{{moreLabel}}</button>
+</div>
+<a class="btn" href="{{next}}">தொடர்க</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { picked: 'health', more: false }; }
+  renderVals() {
+    const ids = ['health','stress','family','marriage','thanks','low','work','protect','guide','forgive','grief','alone','money','closer','pray'];
+    const asks = ['health','stress','family','marriage','work','protect','money','grief'];
+    const c = {}, p = {};
+    ids.forEach((id) => { c[id] = this.state.picked === id ? 'opt sel' : 'opt'; p[id] = () => this.setState({ picked: id }); });
+    const ask = asks.indexOf(this.state.picked) > -1;
+    return {
+      c, p, more: this.state.more, total: ask ? 6 : 5,
+      moreLabel: this.state.more ? 'குறைவாகக் காட்டு' : 'மேலும் தலைப்புகள்',
+      toggleMore: () => this.setState({ more: !this.state.more }),
+      next: ask ? 'ForWhom.dc.html' : 'Feeling.dc.html'
+    };
+  }
+}
+</script>
+</body>
+</html>

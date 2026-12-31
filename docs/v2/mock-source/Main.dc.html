@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<title>வரவேற்பு</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600&amp;family=Noto+Serif+Tamil:wght@500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#67436c}a:hover{color:#4f3254}
+.s{font-family:'Noto Serif Tamil',Georgia,serif}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:14px;background:#67436c;color:#fff;font-size:18px;font-weight:600;text-decoration:none}
+.lnk{display:block;text-align:center;font-size:16px;color:#67436c;text-decoration:none;padding:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:0 16px;box-sizing:border-box;border:1px solid #e8d9ce;border-radius:14px;background:#fff;font:inherit;font-size:18px;color:#2b2230;text-align:left;cursor:pointer}
+.sel{border:2px solid #67436c;background:#f1e6f3;color:#67436c}
+.tg{width:52px;height:32px;border-radius:16px;border:none;padding:3px;cursor:pointer;display:flex;flex-shrink:0}
+.knob{width:26px;height:26px;border-radius:13px;background:#fff}
+</style>
+</helmet>
+<div style="width:390px;height:980px;box-sizing:border-box;padding:28px 24px 24px;background:#fff9f4;font-family:'Noto Sans Tamil',system-ui,sans-serif;color:#2b2230;display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;align-items:center;justify-content:space-between">
+<div>
+<div class="s" style="font-size:26px;font-weight:600;color:#67436c">Arokia</div>
+<div style="font-size:15px;color:#5f5462">இயேசுவோடு ஓர் அமைதியான இடம்</div>
+</div>
+<button aria-label="இந்தத் திரையைக் கேளுங்கள்" style="display:flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:22px;border:1px solid #e8d9ce;background:#fff;color:#67436c;font:inherit;font-size:15px;cursor:pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>கேளுங்கள்</button>
+</div>
+<h1 class="s" style="margin:0;font-size:28px;line-height:1.45;font-weight:600">வரவேற்கிறோம். நீங்கள் இருக்கிறபடியே வாருங்கள்.</h1>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#5f5462">உங்களைப் பற்றி கொஞ்சம் சொன்னால், எங்கே தொடங்கலாம் என்று கண்டுபிடிக்க உதவும்.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:16px;font-weight:600">மொழி</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<button class="{{taCls}}" onClick="{{pickTa}}">தமிழ்</button>
+<a class="opt" lang="en" href="EnMain.dc.html" style="text-decoration:none">English</a>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:18px">பெரிய எழுத்து<button class="tg" aria-label="பெரிய எழுத்து" aria-pressed="{{big}}" onClick="{{toggleBig}}" style="background:{{bigBg}};justify-content:{{bigJ}}"><span class="knob"></span></button></div>
+<div style="display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:18px">எல்லாவற்றையும் சத்தமாகப் படி<button class="tg" aria-label="சத்தமாகப் படி" aria-pressed="{{aloud}}" onClick="{{toggleAloud}}" style="background:{{aloudBg}};justify-content:{{aloudJ}}"><span class="knob"></span></button></div>
+</div>
+<div style="background:#f4e5d9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.6">
+<div>ஆரோக்கியா நீங்கள் ஜெபிக்க உதவுகிறது. இது இயேசு அல்ல; அவரையே சுட்டிக்காட்டுகிறது.</div>
+<div style="color:#5f5462">உங்கள் பதில்கள் இந்த போனிலேயே இருக்கும். கணக்கு தேவையில்லை.</div>
+</div>
+<div style="flex-grow:1"></div>
+<a class="btn" href="Heart.dc.html">தொடங்குவோம்</a>
+<a class="lnk" href="HomeEmpty.dc.html">முதலில் சுற்றிப் பாருங்கள்</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":980}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { lang: 'ta', big: false, aloud: false }; }
+  renderVals() {
+    const s = this.state;
+    return {
+      taCls: s.lang === 'ta' ? 'opt sel' : 'opt', enCls: s.lang === 'en' ? 'opt sel' : 'opt',
+      pickTa: () => this.setState({ lang: 'ta' }), pickEn: () => this.setState({ lang: 'en' }),
+      big: s.big ? 'true' : 'false', bigBg: s.big ? '#67436c' : '#d9cbd1', bigJ: s.big ? 'flex-end' : 'flex-start',
+      aloud: s.aloud ? 'true' : 'false', aloudBg: s.aloud ? '#67436c' : '#d9cbd1', aloudJ: s.aloud ? 'flex-end' : 'flex-start',
+      toggleBig: () => this.setState({ big: !s.big }), toggleAloud: () => this.setState({ aloud: !s.aloud })
+    };
+  }
+}
+</script>
+</body>
+</html>
