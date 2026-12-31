@@ -1,36 +1,41 @@
 installation:
-  version: 6.3.0
+  version: 6.12.4
   installDate: 2026-04-24T06:54:22.427Z
-  lastUpdated: 2026-04-24T06:54:22.427Z
+  lastUpdated: 2026-12-31T11:22:20.655Z
+  installShims: true
 modules:
   - name: core
-    version: 6.3.0
+    version: 6.12.4
     installDate: 2026-04-24T06:54:16.789Z
-    lastUpdated: 2026-04-24T06:54:22.367Z
+    lastUpdated: 2026-12-31T11:22:20.654Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmm
-    version: 6.3.0
+    version: 6.12.4
     installDate: 2026-04-24T06:54:16.863Z
-    lastUpdated: 2026-04-24T06:54:22.368Z
+    lastUpdated: 2026-12-31T11:22:20.654Z
     source: built-in
     npmPackage: null
     repoUrl: null
   - name: bmb
-    version: 1.6.0
+    version: v1.8.1
     installDate: 2026-04-24T06:54:18.002Z
-    lastUpdated: 2026-04-24T06:54:22.397Z
+    lastUpdated: 2026-12-31T11:22:20.655Z
     source: external
     npmPackage: bmad-builder
     repoUrl: https://github.com/bmad-code-org/bmad-builder
+    channel: pinned
+    sha: 3410d952eafe621f31fcdf4dd5efb2b06690a306
   - name: tea
-    version: 1.14.0
+    version: v1.27.2
     installDate: 2026-04-24T06:54:19.772Z
-    lastUpdated: 2026-04-24T06:54:22.427Z
+    lastUpdated: 2026-12-31T11:22:20.655Z
     source: external
     npmPackage: bmad-method-test-architecture-enterprise
     repoUrl: https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise
+    channel: pinned
+    sha: d99ad29c62697c152e3393351406686d5bcd323c
 ides:
   - claude-code
   - codex
